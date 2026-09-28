@@ -13,7 +13,8 @@
     "db:seed:mock": "npx tsx prisma/seed-mock-data.ts",
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
-    "setup": "npm run db:push && npm run db:seed"
+    "setup": "npm run db:push && npm run db:seed",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
