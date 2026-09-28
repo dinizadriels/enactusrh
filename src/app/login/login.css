@@ -1,0 +1,666 @@
+/* ==========================================================================
+   ESTUS LAYOUT COM PALETA E IDENTIDADE VISUAL ENACTUS BRASIL
+   Cores: Roxo Enactus (#6f1476), Amarelo Ouro (#ffc222), Branco e Cinza Claro
+   ========================================================================== */
+
+.estus-auth-page {
+  min-height: 100dvh;
+  background: #ffffff !important;
+  color: var(--color-dark, #30333c);
+  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.estus-auth-header {
+  position: relative;
+  z-index: 10;
+  height: 80px;
+  max-width: 1560px;
+  width: 100%;
+  padding: 0 32px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.estus-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--color-dark, #30333c);
+  transition: opacity 0.2s;
+}
+
+.estus-auth-brand:hover {
+  opacity: 0.9;
+}
+
+.estus-auth-brand-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.estus-auth-wordmark {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #30333c;
+}
+
+.estus-auth-brand-dot {
+  color: var(--enactus-yellow, #ffc222);
+}
+
+.estus-auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c757d;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.estus-auth-back-link:hover {
+  color: var(--enactus-purple, #6f1476);
+  transform: translateX(-2px);
+}
+
+.estus-auth-back-link i {
+  color: var(--enactus-yellow, #ffc222);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL EM 2 COLUNAS (ESTILO ESTUS)
+   ========================================================================== */
+.estus-auth-layout {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  max-width: 1380px;
+  width: 100%;
+  padding: 0 24px 32px;
+  margin: 0 auto;
+  flex: 1;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   PAINEL ESQUERDO: SHOWCASE (STORY) — IDENTIDADE VISUAL ENACTUS
+   ========================================================================== */
+.estus-auth-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 1024 / 940;
+  max-height: 700px;
+  background-color: var(--enactus-purple-dark);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+.estus-story-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   PAINEL DIREITO: FORMULÁRIO (ACCESS) — DESIGN CLEAN CLARO
+   ========================================================================== */
+.estus-auth-access {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px clamp(24px, 4vw, 64px);
+}
+
+.estus-form-wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Tabs Estilo Estus com cores Enactus */
+.estus-auth-tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 34px;
+}
+
+.estus-auth-tab-btn {
+  position: relative;
+  padding: 0 0 14px;
+  background: none;
+  border: none;
+  color: #6c757d;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.estus-auth-tab-btn:hover {
+  color: var(--enactus-purple, #6f1476);
+}
+
+.estus-auth-tab-btn.active {
+  color: var(--enactus-purple, #6f1476);
+}
+
+.estus-auth-tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--enactus-yellow, #ffc222);
+  box-shadow: 0 0 10px rgba(255, 194, 34, 0.9);
+  border-radius: 2px;
+}
+
+/* Cabeçalho do Formulário */
+.estus-auth-intro {
+  margin-bottom: 26px;
+}
+
+.estus-auth-intro-tag {
+  color: var(--enactus-purple, #6f1476);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.estus-auth-title {
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  margin: 0 0 8px;
+  color: var(--color-dark, #30333c);
+}
+
+.estus-auth-title span {
+  color: var(--enactus-yellow, #ffc222);
+}
+
+.estus-auth-subtitle {
+  color: #6c757d;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Alertas e Banners de Status */
+.estus-alert-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin-bottom: 22px;
+}
+
+.estus-alert-banner.error {
+  border-left: 4px solid #dc3545;
+  background: #fff5f5;
+  color: #c92a2a;
+}
+
+.estus-alert-banner.success {
+  border-left: 4px solid #198754;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.estus-alert-banner.info {
+  border-left: 4px solid var(--enactus-purple, #6f1476);
+  background: var(--enactus-purple-subtle, #f9f1fa);
+  color: var(--enactus-purple, #6f1476);
+}
+
+.estus-alert-banner i {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Campos de Formulário */
+.estus-field {
+  margin-bottom: 20px;
+}
+
+.estus-field-label {
+  display: block;
+  color: var(--color-dark, #30333c);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+
+.estus-field-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.estus-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.estus-field-link {
+  color: #6c757d;
+  font-size: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.estus-field-link:hover,
+.estus-field-link:focus {
+  color: var(--enactus-purple, #6f1476);
+  outline: none;
+}
+
+.estus-tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  background: #1f2937;
+  color: #f9fafb;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.25), 0 0 1px 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+  text-align: left;
+}
+
+.estus-tooltip-wrap:hover .estus-tooltip-bubble,
+.estus-tooltip-wrap:focus-within .estus-tooltip-bubble,
+.estus-tooltip-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.estus-tooltip-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 14px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #1f2937 transparent transparent transparent;
+}
+
+.estus-tooltip-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.estus-tooltip-content i {
+  color: var(--enactus-yellow, #ffc222);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.estus-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.estus-input-icon {
+  position: absolute;
+  left: 17px;
+  color: #adb5bd;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.estus-input {
+  width: 100%;
+  height: 52px;
+  border: 1.5px solid #dee2e6;
+  border-radius: 12px;
+  padding: 0 48px;
+  background: #ffffff;
+  color: var(--color-dark, #30333c);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.estus-input::placeholder {
+  color: #adb5bd;
+}
+
+.estus-input:focus {
+  border-color: var(--enactus-purple, #6f1476);
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(111, 20, 118, 0.12);
+}
+
+.estus-input-wrap:focus-within .estus-input-icon {
+  color: var(--enactus-purple, #6f1476);
+}
+
+.estus-visibility-btn {
+  position: absolute;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  color: #adb5bd;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.estus-visibility-btn:hover {
+  color: var(--enactus-purple, #6f1476);
+}
+
+/* Linha de Opções */
+.estus-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 24px;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.estus-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+.estus-checkbox {
+  accent-color: var(--enactus-purple, #6f1476);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Botão de Envio Pílula Estus com Cor Enactus */
+.estus-submit-btn {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 8px;
+  border: none;
+  background: var(--enactus-purple);
+  color: #fff;
+  font-size: 0.86rem;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  box-shadow: none;
+}
+
+.estus-submit-btn:hover:not(:disabled) {
+  background: var(--enactus-purple-dark);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.estus-submit-btn i {
+  color: inherit;
+}
+
+.estus-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Card de Credenciais Autorizadas */
+.estus-demo-box {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(111, 20, 118, 0.12);
+  background: var(--enactus-purple-subtle, #f9f1fa);
+}
+
+.estus-demo-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--enactus-purple, #6f1476);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.estus-demo-header i {
+  color: var(--enactus-yellow-hover, #e5ac18);
+}
+
+.estus-demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.estus-demo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(111, 20, 118, 0.08);
+}
+
+.estus-demo-item span {
+  font-size: 0.68rem;
+  color: #6c757d;
+  font-weight: 600;
+}
+
+.estus-demo-item code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--enactus-purple, #6f1476);
+  font-weight: 700;
+}
+
+.estus-autofill-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 20, 118, 0.2);
+  background: #ffffff;
+  color: var(--enactus-purple, #6f1476);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.estus-autofill-btn:hover {
+  background: var(--enactus-yellow-light, #fff8e5);
+  border-color: var(--enactus-yellow, #ffc222);
+  color: var(--enactus-purple-dark, #4f0a55);
+  transform: translateY(-1px);
+}
+
+.estus-autofill-btn i {
+  color: var(--enactus-yellow-hover, #e5ac18);
+}
+
+/* Aba Secundária: Informações */
+.estus-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.estus-info-item {
+  display: flex;
+  gap: 14px;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.estus-info-item i {
+  color: var(--enactus-purple, #6f1476);
+  font-size: 1.15rem;
+  margin-top: 2px;
+}
+
+.estus-info-text strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-dark, #30333c);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.estus-info-text p {
+  font-size: 0.78rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Rodapé do Form */
+.estus-auth-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: #6c757d;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .estus-auth-layout {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    padding: 0 20px 24px;
+  }
+
+  .estus-auth-story {
+    display: none;
+  }
+
+  .estus-auth-access {
+    padding: 16px 0 32px;
+  }
+
+  .estus-auth-header {
+    padding: 0 20px;
+    height: 72px;
+  }
+}
+/* A quiet editorial identity, using type and the team's own colors. */
+.estus-auth-header { max-width: 1280px; }
+.estus-auth-layout { max-width: 1240px; gap: 64px; padding-bottom: 40px; }
+.estus-auth-story { display: block; padding: 0; aspect-ratio: 1; border-color: #e8dfea; }
+.estus-auth-access { padding: 20px; }
+.estus-auth-intro { margin-bottom: 32px; }
+.estus-auth-intro-tag { color: #6f1476; font-size: 10px; font-weight: 500; margin-bottom: 16px; }
+.estus-auth-title { font-size: 34px; font-weight: 550; margin-bottom: 13px; }
+.estus-auth-subtitle { font-size: 14px; color: #796d7d; }
+.estus-field-label { font-weight: 500; font-size: 12px; }
+.estus-input { border-radius: 8px; border-width: 1px; font-size: 16px; }
+.estus-input::placeholder { font-size: 13px; }
+.estus-input:focus { border-color: #8e1f96; box-shadow: 0 0 0 3px #6f147615; }
+.estus-auth-back-link { font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; min-height: 44px; }
+.estus-auth-back-link i { color: #6f1476; }
+.estus-auth-footer { text-align: left; font-size: 10px; margin-top: 36px; line-height: 1.8; }
+.estus-field-link { min-height: 32px; }
+.estus-visibility-btn { width: 44px; height: 44px; }
+@media (prefers-reduced-motion: no-preference) { .estus-form-wrap { animation: portal-enter 350ms ease both; } }
+@media (max-width: 1024px) {
+  .estus-auth-story { display: none; }
+  .estus-auth-layout { display: flex; align-items: flex-start; padding: 48px 24px; }
+  .estus-auth-access { width: 100%; padding: 0; }
+}
+@media (max-width: 420px) {
+  .estus-auth-brand-img { max-width: 135px; }
+  .estus-auth-header { gap: 10px; }
+  .estus-auth-back-link { font-size: 11px; gap: 6px; }
+  .estus-auth-title { font-size: 30px; }
+}

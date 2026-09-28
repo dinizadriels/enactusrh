@@ -1,0 +1,216 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// USUÁRIOS DO SISTEMA (autenticação RH)
+// ============================================================
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  name      String
+  password  String   // bcrypt hash
+  role      String   @default("membro")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions  Session[]
+
+  @@map("users")
+}
+
+// ============================================================
+// SESSÕES (rastreamento de login ativo)
+// ============================================================
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("sessions")
+}
+
+// ============================================================
+// MEMBROS DO TIME (gestão de pessoas)
+// ============================================================
+model Member {
+  id             Int      @id @default(autoincrement())
+  name           String
+  role           String
+  department     String
+  departmentName String
+  course         String
+  semester       String
+  entryDate      String
+  collegeEntryDate String? @default("")
+  birthDate      String?  @default("")
+  rg             String?  @default("")
+  cpf            String?  @default("")
+  raca           String?  @default("")
+  genero         String?  @default("")
+  orientacaoSexual String? @default("")
+  deficiencia    String?  @default("")
+  hobby          String   @default("")
+  curiosity      String   @default("")
+  status         String   @default("Ativo")
+  email          String   @default("")
+  phone          String   @default("")
+  linkedin       String   @default("")
+  avatarClass    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  documents  MemberDocument[]
+  feedbacks  MemberFeedback[]
+  attendance MemberAttendance?
+
+  @@map("members")
+}
+
+model MemberDocument {
+  id       Int     @id @default(autoincrement())
+  memberId Int
+  member   Member  @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  name     String
+  type     String
+  date     String
+  size     String
+  fileUrl  String? @db.Text
+
+  @@map("member_documents")
+}
+
+model MemberFeedback {
+  id       Int    @id @default(autoincrement())
+  memberId Int
+  member   Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  date     String
+  author   String
+  text     String @db.Text
+
+  @@map("member_feedbacks")
+}
+
+model MemberAttendance {
+  id         Int    @id @default(autoincrement())
+  memberId   Int    @unique
+  member     Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  percentage String
+  present    Int
+  total      Int
+  courses    Int    @default(0)
+  notes      String @default("")
+
+  @@map("member_attendance")
+}
+
+// ============================================================
+// COMUNICADOS
+// ============================================================
+model Comunicado {
+  id           Int      @id @default(autoincrement())
+  title        String
+  category     String
+  categoryName String
+  date         String
+  priority     String   @default("Normal")
+  author       String
+  authorAvatar String   @default("")
+  summary      String
+  content      String   @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("comunicados")
+}
+
+// ============================================================
+// EVENTOS / CALENDÁRIO
+// ============================================================
+model Event {
+  id           Int      @id @default(autoincrement())
+  title        String
+  day          String
+  month        String
+  timeLocation String
+  tag          String
+  isUrgent     Boolean  @default(false)
+  description  String   @db.Text @default("")
+  createdAt    DateTime @default(now())
+
+  @@map("events")
+}
+
+// ============================================================
+// POPs — Procedimentos Operacionais Padrão
+// ============================================================
+model POP {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  title       String
+  responsible String
+  objective   String   @db.Text
+  steps       String[] // array de strings
+  documents   String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("pops")
+}
+
+// ============================================================
+// DOCUMENTOS / MODELOS OFICIAIS DO REPOSITÓRIO DE RH
+// ============================================================
+model RepositoryDoc {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @db.Text
+  meta        String   // Ex: "Modelo PDF • 210 KB"
+  icon        String   @default("fas fa-file-pdf")
+  fileType    String   @default("PDF")
+  fileUrl     String?  @db.Text
+  linkUrl     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("repository_docs")
+}
+
+// ============================================================
+// PROCESSO SELETIVO — ETAPAS E ÁREAS
+// ============================================================
+model ProcessoEtapa {
+  id          Int      @id @default(autoincrement())
+  stepNumber  String   // "01", "02", etc.
+  title       String
+  description String   @db.Text
+  order       Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("processo_etapas")
+}
+
+model ProcessoArea {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @db.Text
+  icon        String   @default("fas fa-users")
+  order       Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("processo_areas")
+}

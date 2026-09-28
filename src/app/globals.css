@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "./style.css";
+@import "./refinements.css";
+
+html,
+body {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+}
