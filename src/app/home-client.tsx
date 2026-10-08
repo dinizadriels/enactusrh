@@ -11,6 +11,7 @@ import type { PublicPortalData } from "@/lib/public-portal";
 
 interface HomeClientProps { authenticated: boolean; initialDbData: PublicPortalData | null; }
 export function HomeClient({ authenticated, initialDbData }: HomeClientProps) {
+  const members = initialDbData?.members ?? [];
   const comunicados = initialDbData?.comunicados ?? [];
   const events = initialDbData?.events ?? [];
   const processoEtapas = initialDbData?.processoEtapas ?? [];
@@ -28,7 +29,7 @@ export function HomeClient({ authenticated, initialDbData }: HomeClientProps) {
   useEffect(() => {
     clearPrivateBrowserCache();
     const handleScroll = () => {
-      for (const id of ["inicio", "comunicados", "calendario", "processo-seletivo"]) {
+      for (const id of ["inicio", "time", "comunicados", "calendario", "processo-seletivo"]) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= window.scrollY + 200 && el.offsetTop + el.offsetHeight > window.scrollY + 200) setActiveSection(id);
       }
@@ -102,7 +103,7 @@ export function HomeClient({ authenticated, initialDbData }: HomeClientProps) {
               <p>Um lugar para acompanhar as novidades, conhecer as pessoas e fazer parte do dia a dia da Enactus.</p>
               <div className="portal-hero-actions">
                 <a href="#comunicados" className="btn portal-primary">Ver comunicados <ArrowRight size={18} /></a>
-                <a href="#processo-seletivo" className="portal-text-link">Faça parte do time <ArrowUpRight size={17} /></a>
+                <a href="#time" className="portal-text-link">Conheça o time <ArrowUpRight size={17} /></a>
               </div>
             </div>
             <figure className="portal-hero-image">
@@ -115,6 +116,34 @@ export function HomeClient({ authenticated, initialDbData }: HomeClientProps) {
               <a href="#processo-seletivo"><Users size={21} strokeWidth={1.5} /><div><strong>Construa com a gente</strong><span>Conheça o processo seletivo</span></div><ArrowUpRight size={18} /></a>
             </nav>
           <div className="portal-hero-bottom"><span>Recursos humanos · Feito para o nosso time</span><a href="#comunicados">Explore o portal <ArrowRight size={15} /></a></div>
+        </div>
+      </section>
+
+      <section className="section" id="time" aria-labelledby="public-team-title">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-left">
+              <div className="section-eyebrow">Quem faz acontecer</div>
+              <h2 className="section-title" id="public-team-title">Nosso time</h2>
+              <p className="section-desc">Conheça as pessoas que constroem a Enactus com a gente.</p>
+            </div>
+          </div>
+          {members.length ? (
+            <ul className="public-team-grid">
+              {members.map(member => (
+                <li key={member.id} className="public-team-card">
+                  <span className="public-team-avatar" aria-hidden="true">
+                    {member.name.trim().split(/\s+/).filter(Boolean).filter((_, index, parts) => index === 0 || index === parts.length - 1).map(part => part[0]).join("").toUpperCase()}
+                  </span>
+                  <div>
+                    <h3>{member.name}</h3>
+                    <p>{member.role}</p>
+                    <span className="public-team-department">{member.departmentName}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="section-desc">Em breve, conheça os integrantes do nosso time por aqui.</p>}
         </div>
       </section>
 

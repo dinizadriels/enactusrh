@@ -7,6 +7,7 @@ import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 
 const links = [
   { id: "inicio", label: "Início" },
+  { id: "time", label: "Nosso time" },
   { id: "comunicados", label: "Comunicados" },
   { id: "calendario", label: "Agenda" },
   { id: "processo-seletivo", label: "Faça parte" },
