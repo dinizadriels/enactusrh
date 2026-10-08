@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { AdminClient } from "./admin-client";
-import { getCurrentUser } from "@/app/actions/auth";
+import { getStaffUser } from "@/lib/staff-access";
+import { redirect } from "next/navigation";
 import { getDatabaseDataAction } from "@/app/actions/crud";
 
 export const dynamic = "force-dynamic";
@@ -13,10 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const [user, dbRes] = await Promise.all([
-    getCurrentUser(),
-    getDatabaseDataAction().catch(() => null),
-  ]);
+  const user = await getStaffUser();
+  if (!user) redirect("/");
+  const dbRes = await getDatabaseDataAction().catch(() => null);
   return <AdminClient initialUser={user} initialDbData={dbRes?.data || null} />;
 }
 

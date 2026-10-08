@@ -1,3 +1,4 @@
+import { clearPrivateBrowserCache } from "./clear-private-cache";
 import {
   Member,
   Comunicado,
@@ -9,11 +10,8 @@ import {
   ProcessoAreaItem,
 } from "./types";
 import {
-  INITIAL_MEMBERS,
   INITIAL_COMUNICADOS,
   INITIAL_EVENTS,
-  INITIAL_POPS,
-  INITIAL_REPOSITORY_DOCS,
   INITIAL_PROCESSO_ETAPAS,
   INITIAL_PROCESSO_AREAS,
 } from "@/data/seed-data";
@@ -32,49 +30,16 @@ const STORAGE_KEYS = {
   USER_ROLE: "rh_user_role",
 };
 
-export const AppStorage = {
-  getMembers: (): Member[] => {
-    if (typeof window === "undefined") return INITIAL_MEMBERS;
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.MEMBERS);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(INITIAL_MEMBERS));
-        return INITIAL_MEMBERS;
-      }
-      const parsed: Member[] = JSON.parse(data);
-      // Limpeza de mock data legada caso ainda persista no navegador do usuário
-      const mockNames = [
-        "Prof. Dr. Marcos Andrade",
-        "Lucas Almeida",
-        "Beatriz Silva",
-        "Gabriel Santos",
-        "Juliana Rocha",
-        "Thiago Oliveira",
-        "Mariana Costa",
-        "Felipe Mendes",
-        "Isabella Torres",
-        "Gabriel Ribeiro",
-        "Matheus Costa",
-        "Juliana Mendes",
-        "Larissa Faria",
-      ];
-      const cleaned = parsed.filter(
-        (m) => !mockNames.includes(m.name) || m.name === "Camilly Meira"
-      );
-      if (cleaned.length !== parsed.length) {
-        localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(cleaned));
-        return cleaned;
-      }
-      return parsed;
-    } catch {
-      return INITIAL_MEMBERS;
-    }
-  },
+let privateMembers: Member[] = [];
+let privatePOPs: POPItem[] = [];
+let privateRepositoryDocs: RepositoryDocItem[] = [];
 
-  saveMembers: (members: Member[], silent = false) => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(members));
-    if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
+export const AppStorage = {
+  getMembers: (): Member[] => { clearPrivateBrowserCache(); return privateMembers; },
+  saveMembers: (items: Member[], silent = false) => {
+    clearPrivateBrowserCache();
+    privateMembers = items;
+    if (typeof window !== "undefined" && !silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
   getComunicados: (): Comunicado[] => {
@@ -117,44 +82,18 @@ export const AppStorage = {
     if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
-  getPOPs: (): POPItem[] => {
-    if (typeof window === "undefined") return INITIAL_POPS;
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.POPS);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.POPS, JSON.stringify(INITIAL_POPS));
-        return INITIAL_POPS;
-      }
-      return JSON.parse(data);
-    } catch {
-      return INITIAL_POPS;
-    }
+  getPOPs: (): POPItem[] => { clearPrivateBrowserCache(); return privatePOPs; },
+  savePOPs: (items: POPItem[], silent = false) => {
+    clearPrivateBrowserCache();
+    privatePOPs = items;
+    if (typeof window !== "undefined" && !silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
-  savePOPs: (pops: POPItem[], silent = false) => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem(STORAGE_KEYS.POPS, JSON.stringify(pops));
-    if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
-  },
-
-  getRepositoryDocs: (): RepositoryDocItem[] => {
-    if (typeof window === "undefined") return INITIAL_REPOSITORY_DOCS;
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.REPO_DOCS);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.REPO_DOCS, JSON.stringify(INITIAL_REPOSITORY_DOCS));
-        return INITIAL_REPOSITORY_DOCS;
-      }
-      return JSON.parse(data);
-    } catch {
-      return INITIAL_REPOSITORY_DOCS;
-    }
-  },
-
-  saveRepositoryDocs: (docs: RepositoryDocItem[], silent = false) => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem(STORAGE_KEYS.REPO_DOCS, JSON.stringify(docs));
-    if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
+  getRepositoryDocs: (): RepositoryDocItem[] => { clearPrivateBrowserCache(); return privateRepositoryDocs; },
+  saveRepositoryDocs: (items: RepositoryDocItem[], silent = false) => {
+    clearPrivateBrowserCache();
+    privateRepositoryDocs = items;
+    if (typeof window !== "undefined" && !silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
   getProcessoEtapas: (): ProcessoEtapaItem[] => {
@@ -199,10 +138,13 @@ export const AppStorage = {
 
   resetAll: () => {
     if (typeof window === "undefined") return;
-    localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(INITIAL_MEMBERS));
+    privateMembers = [];
+    privatePOPs = [];
+    privateRepositoryDocs = [];
+    clearPrivateBrowserCache();
     localStorage.setItem(STORAGE_KEYS.COMUNICADOS, JSON.stringify(INITIAL_COMUNICADOS));
     localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(INITIAL_EVENTS));
-    localStorage.setItem(STORAGE_KEYS.POPS, JSON.stringify(INITIAL_POPS));
+
     window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
@@ -265,6 +207,10 @@ export const AppStorage = {
   },
 
   logout: () => {
+    privateMembers = [];
+    privatePOPs = [];
+    privateRepositoryDocs = [];
+    clearPrivateBrowserCache();
     if (typeof window === "undefined") return;
     sessionStorage.removeItem(STORAGE_KEYS.AUTH);
     sessionStorage.removeItem(STORAGE_KEYS.USER_NAME);

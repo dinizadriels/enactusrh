@@ -1,17 +1,17 @@
 import { HomeClient } from "./home-client";
-import { getCurrentUser } from "@/app/actions/auth";
-import { getDatabaseDataAction } from "@/app/actions/crud";
+import { getStaffUser } from "@/lib/staff-access";
+import { getPublicPortalData } from "@/lib/public-portal";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
   const [user, dbRes] = await Promise.all([
-    getCurrentUser(),
-    getDatabaseDataAction().catch(() => null),
+    getStaffUser(),
+    getPublicPortalData().catch(() => null),
   ]);
 
-  return <HomeClient initialUser={user} initialDbData={dbRes?.data || null} />;
+  return <HomeClient authenticated={!!user} initialDbData={dbRes} />;
 }
 
 

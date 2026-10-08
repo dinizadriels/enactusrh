@@ -3,19 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
-import type { AuthUser } from "@/lib/types";
+
 
 const links = [
   { id: "inicio", label: "Início" },
   { id: "comunicados", label: "Comunicados" },
-  { id: "pastas", label: "Nosso time" },
   { id: "calendario", label: "Agenda" },
   { id: "processo-seletivo", label: "Faça parte" },
 ];
 
-export function PortalHeader({ activeSection, user, onLogout }: {
+export function PortalHeader({ activeSection, authenticated, onLogout }: {
   activeSection: string;
-  user: AuthUser | null;
+  authenticated: boolean;
   onLogout: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -43,10 +42,10 @@ export function PortalHeader({ activeSection, user, onLogout }: {
           {links.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <Link className="portal-access" href={user ? "/admin" : "/login"} onClick={() => setOpen(false)}>
-            {user ? "Meu painel" : "Acesso RH"}<ArrowUpRight size={16} aria-hidden="true" />
+          <Link className="portal-access" href={authenticated ? "/admin" : "/login"} onClick={() => setOpen(false)}>
+            {authenticated ? "Meu painel" : "Acesso RH"}<ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-          {user && <button className="portal-signout" aria-label="Encerrar sessão" onClick={onLogout}><LogOut size={18} /></button>}
+          {authenticated && <button className="portal-signout" aria-label="Encerrar sessão" onClick={onLogout}><LogOut size={18} /></button>}
         </nav>
         <button ref={toggle} className="portal-menu-toggle" aria-expanded={open} aria-controls="portal-navigation" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
           {open ? <X size={22} /> : <Menu size={22} />}

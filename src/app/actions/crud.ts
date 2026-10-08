@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
+import { requireStaffAccess } from "@/lib/staff-access";
 import {
   Member,
   DocumentItem,
@@ -66,6 +67,7 @@ function formatCPF(cpf?: string | null): string {
 // ============================================================
 export async function getDatabaseDataAction() {
   try {
+    await requireStaffAccess();
     const [
       dbMembers,
       dbComunicados,
@@ -244,6 +246,7 @@ export async function getDatabaseDataAction() {
 // ============================================================
 export async function saveMemberAction(memberData: Partial<Member> & { name: string; role: string }) {
   try {
+    await requireStaffAccess();
     let resultId: number;
     let existing = null;
     if (memberData.id && memberData.id < 1000000000) {
@@ -343,6 +346,7 @@ export async function saveMemberAction(memberData: Partial<Member> & { name: str
 
 export async function deleteMemberAction(memberId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.member.findUnique({
       where: { id: memberId },
     });
@@ -367,6 +371,7 @@ export async function saveMemberDocumentAction(
   docData: { id?: number; name: string; type: string; date?: string; size?: string; fileUrl?: string }
 ) {
   try {
+    await requireStaffAccess();
     let resultDoc;
     if (docData.id && docData.id < 1000000000) {
       // Atualizar existente
@@ -403,6 +408,7 @@ export async function saveMemberDocumentAction(
 
 export async function deleteMemberDocumentAction(docId: number) {
   try {
+    await requireStaffAccess();
     await prisma.memberDocument.delete({
       where: { id: docId },
     });
@@ -422,6 +428,7 @@ export async function saveMemberFeedbackAction(
   fbData: { id?: number; author: string; text: string; date?: string }
 ) {
   try {
+    await requireStaffAccess();
     let resultFb;
     if (fbData.id && fbData.id < 1000000000) {
       resultFb = await prisma.memberFeedback.update({
@@ -452,6 +459,7 @@ export async function saveMemberFeedbackAction(
 
 export async function deleteMemberFeedbackAction(feedbackId: number) {
   try {
+    await requireStaffAccess();
     await prisma.memberFeedback.delete({
       where: { id: feedbackId },
     });
@@ -471,6 +479,7 @@ export async function saveMemberAttendanceAction(
   attData: { present: number; total: number; courses?: number; percentage: string; notes?: string }
 ) {
   try {
+    await requireStaffAccess();
     const updated = await prisma.memberAttendance.upsert({
       where: { memberId },
       update: {
@@ -502,6 +511,7 @@ export async function saveMemberAttendanceAction(
 // ============================================================
 export async function saveComunicadoAction(comData: Partial<Comunicado> & { title: string; content: string }) {
   try {
+    await requireStaffAccess();
     let resultCom;
     if (comData.id && comData.id < 1000000000) {
       resultCom = await prisma.comunicado.update({
@@ -543,6 +553,7 @@ export async function saveComunicadoAction(comData: Partial<Comunicado> & { titl
 
 export async function deleteComunicadoAction(comId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.comunicado.findUnique({ where: { id: comId } });
     if (existing) {
       await prisma.comunicado.delete({
@@ -562,6 +573,7 @@ export async function deleteComunicadoAction(comId: number) {
 // ============================================================
 export async function saveEventAction(eventData: Partial<EventItem> & { title: string }) {
   try {
+    await requireStaffAccess();
     let resultEvt;
     if (eventData.id && eventData.id < 1000000000) {
       resultEvt = await prisma.event.update({
@@ -599,6 +611,7 @@ export async function saveEventAction(eventData: Partial<EventItem> & { title: s
 
 export async function deleteEventAction(eventId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.event.findUnique({ where: { id: eventId } });
     if (existing) {
       await prisma.event.delete({
@@ -618,6 +631,7 @@ export async function deleteEventAction(eventId: number) {
 // ============================================================
 export async function savePopAction(popData: Partial<POPItem> & { code: string; title: string }) {
   try {
+    await requireStaffAccess();
     let resultPop;
     const existing = await prisma.pOP.findUnique({
       where: { code: popData.code },
@@ -656,6 +670,7 @@ export async function savePopAction(popData: Partial<POPItem> & { code: string; 
 
 export async function deletePopAction(popId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.pOP.findUnique({ where: { id: popId } });
     if (existing) {
       await prisma.pOP.delete({
@@ -675,6 +690,7 @@ export async function deletePopAction(popId: number) {
 // ============================================================
 export async function saveRepositoryDocAction(docData: Partial<RepositoryDocItem> & { title: string }) {
   try {
+    await requireStaffAccess();
     let resultDoc;
     if (docData.id && docData.id < 1000000000) {
       resultDoc = await prisma.repositoryDoc.update({
@@ -712,6 +728,7 @@ export async function saveRepositoryDocAction(docData: Partial<RepositoryDocItem
 
 export async function deleteRepositoryDocAction(docId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.repositoryDoc.findUnique({ where: { id: docId } });
     if (existing) {
       await prisma.repositoryDoc.delete({
@@ -731,6 +748,7 @@ export async function deleteRepositoryDocAction(docId: number) {
 // ============================================================
 export async function saveProcessoEtapaAction(etapaData: Partial<ProcessoEtapaItem> & { title: string }) {
   try {
+    await requireStaffAccess();
     let resultEtapa;
     if (etapaData.id && etapaData.id < 1000000000) {
       resultEtapa = await prisma.processoEtapa.update({
@@ -762,6 +780,7 @@ export async function saveProcessoEtapaAction(etapaData: Partial<ProcessoEtapaIt
 
 export async function deleteProcessoEtapaAction(etapaId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.processoEtapa.findUnique({ where: { id: etapaId } });
     if (existing) {
       await prisma.processoEtapa.delete({
@@ -778,6 +797,7 @@ export async function deleteProcessoEtapaAction(etapaId: number) {
 
 export async function saveProcessoAreaAction(areaData: Partial<ProcessoAreaItem> & { title: string }) {
   try {
+    await requireStaffAccess();
     let resultArea;
     if (areaData.id && areaData.id < 1000000000) {
       resultArea = await prisma.processoArea.update({
@@ -809,6 +829,7 @@ export async function saveProcessoAreaAction(areaData: Partial<ProcessoAreaItem>
 
 export async function deleteProcessoAreaAction(areaId: number) {
   try {
+    await requireStaffAccess();
     const existing = await prisma.processoArea.findUnique({ where: { id: areaId } });
     if (existing) {
       await prisma.processoArea.delete({
