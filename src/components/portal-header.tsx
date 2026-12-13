@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, HandHeart, House, Megaphone, UserRound, UsersRound } from "lucide-react";
+import { CalendarDays, HandHeart, House, LayoutDashboard, Megaphone, UserRound, UsersRound } from "lucide-react";
 import { RhWordmark } from "@/components/rh-wordmark";
 import { InstallButton } from "@/components/install-app";
 import { portalLinks, SectionLink } from "@/components/section-link";
@@ -27,6 +27,10 @@ export function PortalHeader({ activeSection, view }: { activeSection: string; v
               </SectionLink>
             ))}
           </nav>
+          <a className="portal-panel" href="/admin">
+            <LayoutDashboard size={17} aria-hidden="true" />
+            Painel RH
+          </a>
           <div className="phone-tools">
             <InstallButton />
             <a href="/auth" aria-label="Entrar"><UserRound size={21} aria-hidden="true" /></a>
