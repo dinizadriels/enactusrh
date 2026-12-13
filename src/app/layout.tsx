@@ -35,6 +35,15 @@ export const metadata: Metadata = {
   },
   description:
     "Conheça o time Enactus da UniMetrocamp Wyden, em Campinas, e acompanhe os comunicados, a agenda e o processo seletivo.",
+  openGraph: {
+    images: [{
+      url: "https://rhenactus.tech/rh-enactus.png",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: "rh enactus. — UniMetrocamp Campinas",
+    }],
+  },
   icons: {
     icon: { url: "/logo-enactus-brasil.svg", type: "image/svg+xml", sizes: "any" },
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
