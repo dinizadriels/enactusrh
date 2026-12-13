@@ -8,6 +8,7 @@ const updates = [
   "20261213-assinaturas.sql",
   "20261213-eventos-ano.sql",
   "20261213-processo-seletivo.sql",
+  "20261213-campos-integrante.sql",
 ];
 
 async function deploy() {
@@ -22,7 +23,7 @@ async function deploy() {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(20261213, 1)`;
       for (const sql of scripts) await tx.$executeRaw(Prisma.raw(sql));
     }, { timeout: 30000 });
-    console.log("Estrutura de assinaturas, agenda e vagas conferida.");
+    console.log("Estrutura de assinaturas, agenda, vagas e integrantes conferida.");
   } finally {
     await prisma.$disconnect();
   }

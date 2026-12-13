@@ -69,6 +69,10 @@ model Member {
   email          String   @default("")
   phone          String   @default("")
   linkedin       String   @default("")
+  address        String   @default("")
+  profession     String   @default("")
+  nationality    String   @default("")
+  customFields   Json     @default("[]")
   avatarClass    String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt

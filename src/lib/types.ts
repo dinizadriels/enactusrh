@@ -1,3 +1,5 @@
+import type { MemberCustomField } from "@/lib/member-fields";
+
 export type DepartmentType =
   | 'todos'
   | 'diretoria'
@@ -43,6 +45,10 @@ export interface Member {
   email: string;
   phone: string;
   linkedin: string;
+  address?: string;
+  profession?: string;
+  nationality?: string;
+  customFields?: MemberCustomField[];
   avatarClass?: string;
   documents: DocumentItem[];
 }

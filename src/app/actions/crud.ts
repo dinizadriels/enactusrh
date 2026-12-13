@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireStaffAccess } from "@/lib/staff-access";
 import { areaErrors, areaIcons, areaName, type AreaDraft } from "@/lib/area-fields";
 import { memberStatus } from "@/lib/member-status";
+import { memberFieldLimits, parseMemberFields } from "@/lib/member-fields";
 import { eventData, eventErrors, type EventFields } from "@/lib/event-fields";
 import { listCollections } from "@/lib/signature-collections";
 import {
@@ -186,6 +187,10 @@ export async function getDatabaseDataAction() {
       email: m.email,
       phone: m.phone,
       linkedin: m.linkedin,
+      address: m.address,
+      profession: m.profession,
+      nationality: m.nationality,
+      customFields: parseMemberFields(m.customFields) ?? [],
       avatarClass: m.avatarClass || undefined,
       documents: documents.get(m.id) ?? [],
     }));
@@ -253,6 +258,16 @@ export async function saveMemberAction(memberData: Partial<Member> & { name: str
     if (memberData.status !== undefined && !memberStatuses.includes(memberData.status)) {
       return { success: false, error: "Escolha Ativo ou Desligado." };
     }
+    for (const key of ["address", "profession", "nationality"] as const) {
+      const value = memberData[key];
+      if (value !== undefined && (typeof value !== "string" || value.length > memberFieldLimits[key] || value.includes("\0"))) {
+        return { success: false, message: "Confira o endereço, a profissão e a nacionalidade." };
+      }
+    }
+    const customFields = memberData.customFields === undefined ? undefined : parseMemberFields(memberData.customFields);
+    if (customFields === null) {
+      return { success: false, message: "Confira o nome e o conteúdo dos campos adicionais." };
+    }
     const input = {
       name: memberData.name.trim(),
       role: memberData.role.trim(),
@@ -272,6 +287,10 @@ export async function saveMemberAction(memberData: Partial<Member> & { name: str
       email: memberData.email || "",
       phone: memberData.phone || "",
       linkedin: memberData.linkedin || "",
+      address: memberData.address?.trim(),
+      profession: memberData.profession?.trim(),
+      nationality: memberData.nationality?.trim(),
+      customFields,
       avatarClass: memberData.avatarClass || null,
       raca: memberData.raca,
       genero: memberData.genero,
@@ -285,8 +304,9 @@ export async function saveMemberAction(memberData: Partial<Member> & { name: str
     revalidateAll();
     return { success: true, memberId: resultId };
   } catch (error) {
-    console.error("Erro ao salvar membro:", error);
-    return { success: false, error: String(error) };
+    // A mensagem completa do Prisma pode conter dados pessoais da ficha.
+    console.error("Erro ao salvar integrante.", error instanceof Error ? error.name : "");
+    return { success: false, message: "Não foi possível salvar a ficha. Tente novamente." };
   }
 }
 

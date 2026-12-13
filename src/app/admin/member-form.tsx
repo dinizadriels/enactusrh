@@ -4,7 +4,9 @@ import {
 } from "lucide-react";
 import { saveMemberAction } from "@/app/actions/crud";
 import { compareTeamMembers, TeamPrint, teamScene } from "@/components/team-print";
+import { memberFieldErrors, memberFieldLimits, type MemberTab } from "@/lib/member-fields";
 import type { Member, MemberStatus } from "@/lib/types";
+import { AdditionalFields, type DraftField, fieldName } from "./member-additional-fields";
 import { avatarColors, departments, personalFields, statuses } from "./people-fields";
 import { Avatar, Confirm, Dialog, DialogCancel, useWorkspace } from "./workspace";
 import "./member-form.css";
@@ -16,11 +18,10 @@ const tabs = [
   { key: "private", label: "Pessoais", icon: LockKeyhole },
 ] as const;
 
-type Tab = typeof tabs[number]["key"];
-type Field = Exclude<keyof Member, "id" | "documents">;
+type Field = Exclude<keyof Member, "id" | "documents" | "customFields">;
 type Props = { member?: Member; onClose: () => void; onSaved: () => void };
-type Issue = { tab: Tab; field: Field; message: string };
-const privateKeys = ["birthDate", "rg", "cpf", ...personalFields.map(field => field.name)] as const;
+type Issue = { tab: MemberTab; field: string; message: string };
+const privateKeys = ["birthDate", "rg", "cpf", "address", "profession", "nationality", ...personalFields.map(field => field.name)] as const;
 
 function validBirth(value: string, today: string) {
   const [day, month, year] = value.split("/").map(Number);
@@ -58,23 +59,25 @@ function TeamPreview({ name, role, area, visible, id }: {
   const Icon = visible ? Eye : EyeOff;
   return (
     <aside className="enroll-preview" aria-label="Prévia no portal" data-visible={visible}>
-      <div className="enroll-preview-header">
-        <span><Icon size={17} aria-hidden="true" />Prévia no portal</span>
-        <span className={"rh-pill " + (visible ? "green" : "gray")}>{visible ? "Visível" : "Oculto"}</span>
-      </div>
-      <div className="enroll-line">
-        <svg className="enroll-cord" viewBox="0 0 500 47" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-2 8 Q212 58 502 7" fill="none" stroke="currentColor" strokeWidth="2" />
-        </svg>
-        <div className="enroll-print">
-          <TeamPrint name={name} role={role || "Cargo ou função"} departmentName={area || "Área"}
-            scene={teamScene(index)} />
+      <div className="enroll-preview-content">
+        <div className="enroll-preview-header">
+          <span><Icon size={17} aria-hidden="true" />Prévia no portal</span>
+          <span className={"rh-pill " + (visible ? "green" : "gray")}>{visible ? "Visível" : "Oculto"}</span>
         </div>
+        <div className="enroll-line">
+          <svg className="enroll-cord" viewBox="0 0 500 47" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-2 8 Q212 58 502 7" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+          <div className="enroll-print">
+            <TeamPrint name={name} role={role || "Cargo ou função"} departmentName={area || "Área"}
+              scene={teamScene(index)} />
+          </div>
+        </div>
+        <p role="status">{visible
+          ? <>Só o nome, o cargo e a área aparecem na seção <strong>Nosso time</strong>.</>
+          : <>O cadastro fica disponível apenas no painel do RH.</>}
+        </p>
       </div>
-      <p role="status">{visible
-        ? <>Só o nome, o cargo e a área aparecem na seção <strong>Nosso time</strong>.</>
-        : <>O cadastro fica disponível apenas no painel do RH.</>}
-      </p>
     </aside>
   );
 }
@@ -83,8 +86,11 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
   const { busy, save, today, data } = useWorkspace();
   const formId = useId();
   const form = useRef<HTMLFormElement>(null);
-  const [tab, setTab] = useState<Tab>("team");
+  const [tab, setTab] = useState<MemberTab>("team");
   const [changes, setChanges] = useState<Partial<Record<Field, string>>>({});
+  const originalFields = member?.customFields ?? [];
+  const [extras, setExtras] = useState<DraftField[]>(() => originalFields.map((item, id) => ({ ...item, id })));
+  const nextId = useRef(extras.length);
   const [discard, setDiscard] = useState(false);
   const [preview, setPreview] = useState(false);
   const [attempted, setAttempted] = useState(false);
@@ -92,7 +98,11 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
   const field = (key: Field) => changes[key] ?? initial(key);
   const value = (key: Field) => field(key).trim();
   const changed = (key: Field) => field(key) !== initial(key);
-  const dirty = (Object.keys(changes) as Field[]).some(changed);
+  const extrasChanged = extras.length !== originalFields.length || extras.some((item, index) => {
+    const original = originalFields[index];
+    return item.tab !== original.tab || item.label !== original.label || item.value !== original.value;
+  });
+  const dirty = extrasChanged || (Object.keys(changes) as Field[]).some(changed);
   const change = (key: Field, next: string) => setChanges(prev => ({ ...prev, [key]: next }));
   const department = value("department") as keyof typeof departments;
   const departmentName = member?.department === department ? member.departmentName : departments[department];
@@ -117,6 +127,12 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
   if (value("birthDate") && changed("birthDate") && !validBirth(value("birthDate"), today)) {
     issues.push({ tab: "private", field: "birthDate", message: "Use uma data válida até hoje, em DD/MM/AAAA." });
   }
+  memberFieldErrors(extras).forEach((errors, index) => {
+    const item = extras[index];
+    for (const part of ["label", "value"] as const) {
+      if (errors[part]) issues.push({ tab: item.tab, field: fieldName(item.id, part), message: errors[part] });
+    }
+  });
 
   useEffect(() => {
     if (!dirty) return;
@@ -134,7 +150,20 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
     else onClose();
   }
 
-  function errorFor(key: Field) {
+  function focusField(name: string) {
+    requestAnimationFrame(() => {
+      const target = form.current?.elements.namedItem(name);
+      if (target instanceof HTMLElement) target.focus();
+    });
+  }
+
+  function addField() {
+    const id = nextId.current++;
+    setExtras(prev => [...prev, { id, tab, label: "", value: "", editingName: true }]);
+    focusField(fieldName(id, "label"));
+  }
+
+  function errorFor(key: string) {
     return attempted ? issues.find(issue => issue.field === key)?.message : undefined;
   }
 
@@ -160,20 +189,20 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
       setAttempted(true);
       setPreview(false);
       setTab(first.tab);
-      requestAnimationFrame(() => {
-        const target = form.current?.elements.namedItem(first.field);
-        if (target instanceof HTMLElement) target.focus();
-      });
+      focusField(first.field);
       return;
     }
     // Envie apenas os dados pessoais alterados.
     const personal = Object.fromEntries(privateKeys.filter(changed).map(key => [key, value(key)]));
+    const customFields = extrasChanged
+      ? extras.map(({ tab, label, value }) => ({ tab, label, value }))
+      : undefined;
     const result = await save(() => saveMemberAction({
       id: member?.id, name: value("name"), role: value("role"), department, departmentName,
       status: member && !changed("status") ? undefined : status,
       avatarClass: color, entryDate: value("entryDate"), email, phone: value("phone"),
       linkedin: changed("linkedin") ? link : value("linkedin"), course: value("course"), semester: value("semester"),
-      collegeEntryDate: value("collegeEntryDate"), hobby: value("hobby"), curiosity: value("curiosity"), ...personal,
+      collegeEntryDate: value("collegeEntryDate"), hobby: value("hobby"), curiosity: value("curiosity"), ...personal, customFields,
     }), member ? "Dados atualizados." : "Integrante cadastrado.");
     if (result) onSaved();
   }
@@ -199,7 +228,10 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
           <fieldset disabled={busy}>
             <div className="enroll-tabs" role="group" aria-label="Seções do cadastro">
               {tabs.map(({ key, label, icon: Icon }) => (
-                <button type="button" key={key} aria-pressed={key === tab} onClick={() => setTab(key)}>
+                <button type="button" key={key} aria-pressed={key === tab} onClick={() => {
+                  setTab(key);
+                  form.current?.closest(".rh-dialog-body")?.scrollTo(0, 0);
+                }}>
                   <Icon size={17} aria-hidden="true" />{label}
                   {attempted && issues.some(i => i.tab === key) && <span aria-label="Campos a revisar" />}
                 </button>
@@ -258,6 +290,7 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
                 {input("email", "E-mail", { type: "email", placeholder: "nome@exemplo.com" })}
                 {duplicate && <p className="enroll-warning" role="status">Outro integrante já usa este e-mail. Confira se o cadastro está duplicado.</p>}
                 {input("phone", "Telefone ou WhatsApp", { type: "tel", placeholder: "(19) 00000-0000" })}
+                {input("address", "Endereço", { maxLength: memberFieldLimits.address, placeholder: "Rua, número, complemento, bairro e cidade" })}
                 {input("linkedin", "LinkedIn", { type: "url", placeholder: "https://www.linkedin.com/in/…" })}
               </div>
             )}
@@ -268,6 +301,7 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
                   {input("semester", "Semestre ou período", { placeholder: "Ex. 4º semestre" })}
                   {input("collegeEntryDate", "Ingresso na faculdade", { placeholder: "Mês e ano" })}
                 </div>
+                {input("profession", "Profissão", { maxLength: memberFieldLimits.profession, placeholder: "Ex. Analista de projetos" })}
                 <div className="rh-pair">
                   <label className="rh-field">Interesses
                     <textarea name="hobby" rows={3} value={field("hobby")} onChange={e => change("hobby", e.target.value)} />
@@ -286,6 +320,7 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
                   {input("rg", "RG", { placeholder: "00.000.000-0" })}
                   {input("cpf", "CPF", { inputMode: "numeric", placeholder: "000.000.000-00" })}
                 </div>
+                {input("nationality", "Nacionalidade", { maxLength: memberFieldLimits.nationality, placeholder: "Ex. Brasileira" })}
                 <div className="rh-pair">
                   {personalFields.map(({ name, label, choices }) => (
                     <label key={name} className="rh-field">{label}
@@ -299,6 +334,12 @@ export function PersonForm({ member, onClose, onSaved }: Props) {
                 </div>
               </div>
             )}
+            <AdditionalFields fields={extras.filter(item => item.tab === tab)} errorFor={errorFor}
+              onAdd={addField} onChange={(id, patch) => {
+                setExtras(prev => prev.map(item => item.id === id ? { ...item, ...patch } : item));
+                if (patch.editingName && patch.label === undefined) focusField(fieldName(id, "label"));
+              }}
+              onRemove={id => setExtras(prev => prev.filter(item => item.id !== id))} />
           </fieldset>
         </form>
         <TeamPreview name={value("name")} role={value("role")} area={departmentName} visible={visible} id={member?.id} />

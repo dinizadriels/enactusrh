@@ -19,6 +19,10 @@
 .enroll-tabs, .enroll-tabs button, .enroll-help, .enroll-preview-header, .enroll-preview-header span,
 .enroll-status label span, .enroll-colors > div, .enroll-note { display: flex; align-items: center; }
 .enroll-tabs {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
   gap: clamp(15px, 2.1vw, 30px);
   border-bottom: 1px solid var(--line);
 }
@@ -45,6 +49,30 @@
 }
 .enroll-tabs button span { position: absolute; right: -6px; top: 16px; width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
 .enroll-fields { display: grid; gap: 19px; padding-top: 23px; }
+.enroll-extras { display: grid; gap: 18px; margin-top: 19px; }
+.enroll-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--violet);
+  background: #faf8fd;
+  border: 1px dashed #c6b1dc;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.enroll-add:enabled:hover { background: var(--lilac); border-color: var(--violet); }
+.enroll-extra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.enroll-extra .rh-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+.enroll-extra-tools { display: flex; padding-top: 27px; align-items: flex-start; }
+.enroll-extra textarea { min-height: 44px; field-sizing: content; max-height: 210px; }
+.enroll-extra [aria-invalid=true] { border-color: var(--red); }
+.enroll-split :is(input, select, textarea, .enroll-add) { scroll-margin: 76px 0 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .enroll-extra { animation: rh-rise-in var(--motion-base) var(--ease-out); }
+}
 .enroll-fields legend { font-size: 13px; font-weight: 650; margin-bottom: 6px; }
 .enroll-status legend { width: 100%; }
 .enroll-status legend span { display: none; float: right; color: var(--muted); font-size: 12px; font-weight: 500; }
@@ -93,15 +121,20 @@
 .enroll-colors label:hover .rh-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #a78abd; }
 .enroll-colors input:checked + .rh-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--violet); }
 .enroll-preview {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
   min-width: 0;
   background: #f4effa radial-gradient(#35154b15 .85px, transparent .95px) 0 0 / 15px 15px;
   border-left: 1px solid #e8e1ed;
+}
+.enroll-preview-content {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100%;
+  max-height: max(465px, 93dvh - 150px);
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   padding: 20px 0 24px;
-  overflow: hidden;
 }
 .enroll-preview-header { width: 100%; padding-inline: var(--pad); gap: 10px; justify-content: space-between; }
 .enroll-preview-header > span:first-child { font-weight: 650; color: var(--plum); gap: 8px; }
@@ -148,17 +181,21 @@
   .enroll > .rh-dialog-head { padding-block: 16px; }
   .enroll > .rh-dialog-head h2 { font-size: 21px; }
   .enroll > .rh-dialog-body { flex: 1; }
-  .enroll-tabs { position: sticky; top: 0; background: #fff; z-index: 1; gap: 3px; }
+  .enroll-tabs { gap: 3px; }
   .enroll-tabs button { flex: 1; flex-direction: column; min-height: 62px; gap: 3px; font-size: 12px; }
   .enroll-tabs button span { right: 15%; top: 10px; }
   .enroll-fields { gap: 15px; padding-top: 18px; }
   .enroll-fields .rh-pair { gap: 15px; }
   .enroll-status > div { gap: 9px; }
-  .enroll-split :is(input, select, textarea) { scroll-margin: 76px 0 12px; }
+  .enroll-extras { gap: 15px; margin-top: 15px; }
+  .enroll-extra:has(.rh-pair) { padding: 13px; border-radius: 15px; background: #f8f5fc; position: relative; }
+  .enroll-extra .rh-pair { grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
+  .enroll-extra:has(.rh-pair) > .rh-pair { grid-column: 1 / -1; }
+  .enroll-extra .rh-pair + .enroll-extra-tools { position: absolute; top: 0; right: 5px; padding: 0; }
   .enroll-colors > div { gap: 14px; }
   .enroll > .rh-dialog-foot .rh-btn { padding-inline: 14px; }
   .enroll.is-preview .enroll-split { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
-  .enroll-preview { justify-content: flex-start; }
+  .enroll-preview-content { justify-content: flex-start; max-height: none; }
   .enroll-line { margin-block: auto; }
   .enroll-print { width: min(290px, 83%); }
 }
