@@ -1,57 +1,49 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
+import { CalendarDays, HandHeart, House, Megaphone, UserRound, UsersRound } from "lucide-react";
+import { RhWordmark } from "@/components/rh-wordmark";
+import { InstallButton } from "@/components/install-app";
+import { portalLinks, SectionLink } from "@/components/section-link";
 
+const tabs = {
+  inicio: { icon: House, label: "Início" },
+  time: { icon: UsersRound, label: "Time" },
+  comunicados: { icon: Megaphone, label: "Mural" },
+  calendario: { icon: CalendarDays, label: "Agenda" },
+  "processo-seletivo": { icon: HandHeart, label: "Vagas" },
+};
 
-const links = [
-  { id: "inicio", label: "Início" },
-  { id: "time", label: "Nosso time" },
-  { id: "comunicados", label: "Comunicados" },
-  { id: "calendario", label: "Agenda" },
-  { id: "processo-seletivo", label: "Faça parte" },
-];
-
-export function PortalHeader({ activeSection, authenticated, onLogout }: {
-  activeSection: string;
-  authenticated: boolean;
-  onLogout: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (open) document.getElementById("portal-navigation")?.querySelector<HTMLAnchorElement>("a")?.focus();
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); }
-    };
-    const media = window.matchMedia("(min-width: 1100px)");
-    const resize = () => { if (media.matches) setOpen(false); };
-    document.addEventListener("keydown", close);
-    media.addEventListener("change", resize);
-    return () => { document.removeEventListener("keydown", close); media.removeEventListener("change", resize); };
-  }, [open]);
-
+export function PortalHeader({ activeSection, view }: { activeSection: string; view: string }) {
   return (
-    <header className="portal-header">
-      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <div className="container portal-header-inner">
-        <a href="#inicio" className="portal-brand" onClick={() => setOpen(false)}>
-          <img src="/logo-rh-enactus-clean.svg" alt="RH Enactus UniMetrocamp" width="152" height="48" />
-        </a>
-        <nav className={`portal-nav ${open ? "is-open" : ""}`} id="portal-navigation" aria-label="Navegação principal">
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>
-          ))}
-          <Link className="portal-access" href={authenticated ? "/admin" : "/login"} onClick={() => setOpen(false)}>
-            {authenticated ? "Meu painel" : "Acesso RH"}<ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-          {authenticated && <button className="portal-signout" aria-label="Encerrar sessão" onClick={onLogout}><LogOut size={18} /></button>}
-        </nav>
-        <button ref={toggle} className="portal-menu-toggle" aria-expanded={open} aria-controls="portal-navigation" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-    </header>
+    <>
+      <header className="portal-header">
+        <SectionLink className="skip-link" section="conteudo">Pular para o conteúdo</SectionLink>
+        <div className="portal-header-inner">
+          <SectionLink section="inicio" className="portal-brand"><RhWordmark withIcon /></SectionLink>
+          <nav className="portal-nav" aria-label="Navegação principal">
+            {portalLinks.map(({ id, label }) => (
+              <SectionLink key={id} section={id} aria-current={activeSection === id ? "location" : undefined}>
+                <span className="portal-nav-label">{label}</span>
+              </SectionLink>
+            ))}
+          </nav>
+          <div className="phone-tools">
+            <InstallButton />
+            <a href="/auth" aria-label="Entrar"><UserRound size={21} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </header>
+      <nav aria-label="Navegação principal" className="phone-tabs">
+        {portalLinks.map(({ id }) => {
+          const { icon: Icon, label } = tabs[id];
+          return (
+            <SectionLink key={id} section={id} aria-current={view === id ? "page" : undefined}>
+              <span><Icon size={21} aria-hidden="true" /></span>
+              {label}
+            </SectionLink>
+          );
+        })}
+      </nav>
+    </>
   );
 }

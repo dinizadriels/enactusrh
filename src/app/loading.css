@@ -1,0 +1,48 @@
+.rh-route-load, .rh-desk-load {
+  min-height: 100dvh;
+  background: #fcfaf4;
+  display: grid;
+}
+.rh-route-load { place-items: center; }
+.rh-route-load .rh-wordmark, .rh-desk-load .rh-wordmark {
+  display: flex;
+  align-items: baseline;
+  color: #30154b;
+}
+.rh-route-load .rh-wordmark img, .rh-desk-load .rh-wordmark img {
+  width: 1.23em;
+  margin-right: .28em;
+  align-self: center;
+  rotate: -4deg;
+}
+.rh-route-load .rh-wordmark > span, .rh-desk-load .rh-wordmark > span { color: #ffbf1b; }
+.rh-route-load .rh-progress { margin-top: 16px; border-radius: 5px; display: block; }
+.rh-desk-load { grid-template-columns: 238px minmax(0,1fr); }
+.rh-desk-load-nav { background: #30154b; padding: 26px 25px; }
+.rh-desk-load-nav .rh-wordmark { font-size: 25px; color: #fcfaf4; }
+.rh-desk-load-nav div { margin: 68px 8px; display: grid; gap: 35px; }
+.rh-desk-load-nav div span { height: 15px; border-radius: 7px; background: #ffffff26; }
+.rh-desk-load-nav div span:nth-child(3n) { width: 72%; }
+.rh-desk-load-nav div span:nth-child(5) { margin-top: 47px; }
+.rh-desk-load-main { position: relative; padding: 24px clamp(18px, 3.4vw, 58px); }
+.rh-desk-load-main .rh-progress { position: absolute; inset: 0 0 auto; }
+.rh-desk-load-main > span:nth-child(2) { height: 39px; width: min(42%,375px); border-radius: 30px; }
+.rh-desk-load-main > span:nth-child(3) { height: 42px; width: min(65%,310px); margin: 45px 0 13px; }
+.rh-desk-load-main > span:nth-child(4) { height: 16px; width: min(90%,455px); margin-bottom: 45px; }
+.rh-desk-load-main > div:last-child { background: white; border-radius: 20px; padding: 28px; display: grid; gap: 28px; }
+.rh-desk-load-main > div:last-child .rh-skeleton { height: 44px; }
+@media (max-width: 999px) {
+  .rh-desk-load { display: block; }
+  .rh-desk-load-nav { padding: 21px 18px; background: transparent; }
+  .rh-desk-load-nav .rh-wordmark { color: #30154b; font-size: 21px; }
+  .rh-desk-load-nav div, .rh-desk-load-main > span:nth-child(2) { display: none; }
+  .rh-desk-load-main > span:nth-child(3) { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rh-route-load > div, .rh-desk-load-main { animation: rh-fade-in var(--motion-base) var(--ease-out) 85ms backwards; }
+  .rh-route-load img { animation: rh-fold 540ms var(--ease-out) 85ms backwards; }
+}
+@keyframes rh-fold {
+  from { transform: translate(-6px, 4px) rotate(-15deg) scale(.82); }
+  70% { transform: translate(1px,-1px) rotate(6deg); }
+}

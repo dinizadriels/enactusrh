@@ -1,0 +1,88 @@
+button.install-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #522181;
+}
+@media (display-mode: standalone) {
+  button.install-app { display: none !important; }
+}
+body:has(.install-sheet[open]) { overflow: hidden; }
+dialog.install-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 450px);
+  max-width: 100%;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: #fcfaf4;
+  color: #30154b;
+  border-radius: 28px 28px 0 0;
+  padding: 0;
+  font: 400 15px/1.5 var(--font-body);
+  box-shadow: 0 -12px 45px #30154b25;
+}
+.install-sheet::backdrop { background: #21102f85; }
+.install-sheet > div { padding: 26px 22px calc(24px + env(safe-area-inset-bottom)); }
+.install-sheet img { border-radius: 15px; }
+.install-sheet h2 { font: 800 26px/1.2 var(--font-heading); margin-block: 15px 4px; letter-spacing: -.055em; }
+.install-sheet h2 span { color: #62239d; }
+.install-sheet p { color: #62526f; }
+.install-sheet button {
+  border: 0;
+  border-radius: 24px;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  font: 650 14px/1.4 var(--font-body);
+}
+.install-sheet > div > button:first-child {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  background: #efe8f5;
+  width: 44px;
+}
+.install-sheet :is(.install-confirm, .install-platform) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 30px;
+  background: #eee8f2;
+  width: 100%;
+  margin-top: 22px;
+  padding: 4px;
+}
+.install-sheet .install-platform button { flex: 1; }
+.install-sheet button:is(.install-confirm, [aria-pressed="true"]) { background: #30154b; color: white; }
+.install-sheet .install-confirm { min-height: 52px; }
+.install-sheet ol { list-style: none; padding: 0; counter-reset: steps; }
+.install-sheet li { position: relative; margin-top: 18px; padding-left: 40px; counter-increment: steps; }
+.install-sheet li::before {
+  content: counter(steps);
+  position: absolute;
+  inset: -2px auto auto 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-weight: 750;
+  border-radius: 50%;
+  background: #ffbf1b;
+}
+.install-sheet li svg { display: inline; vertical-align: text-bottom; color: #62239d; }
+@media (prefers-reduced-motion: no-preference) {
+  .install-sheet[open] { animation: install-open var(--motion-slow) var(--ease-out); }
+  .install-sheet::backdrop { animation: rh-fade-in var(--motion-base) ease-out; }
+  @keyframes install-open { from { translate: 0 50%; opacity: 0; } }
+}

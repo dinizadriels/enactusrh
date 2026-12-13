@@ -1,0 +1,171 @@
+.rh-desk .rh-lib-toolbar > select {
+  width: auto;
+  min-width: 186px;
+}
+
+.rh-lib-list {
+  list-style: none;
+  padding-inline: clamp(14px, 2vw, 25px);
+}
+
+.rh-lib-list > li,
+.rh-lib-open,
+.rh-lib-actions,
+.rh-lib-viewer > div,
+.rh-lib-drop,
+.rh-lib-drop > button:first-child {
+  display: flex;
+  align-items: center;
+}
+
+.rh-lib-list > li { gap: 16px; }
+.rh-lib-list > li + li { border-top: 1px solid var(--line); }
+
+.rh-lib-open {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 0;
+  border-radius: 9px;
+  color: var(--ink);
+  text-align: left;
+  gap: 16px;
+}
+
+.rh-lib-open:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--violet);
+}
+
+.rh-lib-sign {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 48px;
+  color: var(--violet);
+  border-radius: 12px;
+  background: var(--lilac);
+}
+
+.rh-lib-sign[data-file="true"] {
+  background: #fff1c6;
+  color: #845309;
+}
+
+.rh-lib-caption {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.rh-lib-caption strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.rh-lib-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rh-lib-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rh-lib-meta b { color: var(--violet); font-weight: 650; }
+.rh-lib-actions { gap: 4px; flex: none; }
+
+.rh-lib-detail {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.rh-lib-detail > .rh-btn { justify-self: start; white-space: normal; }
+.rh-lib-detail p { white-space: pre-line; line-height: 1.65; }
+.rh-lib-viewer > div { flex-wrap: wrap; gap: 8px; }
+.rh-lib-viewer .rh-btn[download][data-requested=true] { color: #125c44; background: #d9f6e9; }
+@media (prefers-reduced-motion: no-preference) {
+  .rh-lib-viewer .rh-btn[download][data-requested=true] svg { animation: rh-pop-in var(--motion-base) var(--ease-out); }
+}
+
+/* O mesmo anexo é usado nas pastas individuais e na biblioteca da equipe. */
+.rh-lib-upload, .rh-lib-viewer { min-width: 0; }
+.rh-dialog .rh-lib-upload input[hidden] { display: none; }
+.rh-lib-drop > button:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rh-lib-drop svg { flex: none; }
+.rh-lib-drop small { display: block; color: var(--muted); }
+.rh-pdf-touch { display: none; }
+@media (max-width: 759px) {
+  .rh-pdf-desktop { display: none; }
+  .rh-pdf-touch { display: inline; }
+  .rh-lib-viewer .rh-pdf-pages .rh-icon { width: 44px; height: 44px; }
+}
+.rh-lib-drop > button[aria-busy=true]::before { width: 24px; height: 24px; }
+.rh-lib-error { margin-top: 7px; color: #a0223c; font-size: 13px; }
+.rh-pdf-actions .rh-skeleton { height: 36px; width: 116px; border-radius: 23px; }
+.rh-pdf-pages {
+  --pdf-height: clamp(230px, 49dvh, 600px);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-top: 12px;
+  overflow: hidden;
+  background: var(--lilac);
+}
+.rh-pdf-pages > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.rh-pdf-pages .rh-pdf-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: calc(var(--pdf-height) - 20px);
+  color: var(--violet);
+  font-weight: 550;
+  font-size: 14px;
+}
+.rh-pdf-pages article {
+  max-height: var(--pdf-height);
+  overflow: auto;
+  background: #eeeaf2;
+  padding: 10px;
+}
+.rh-pdf-pages canvas { display: block; width: min(100%, 580px); margin-inline: auto; box-shadow: 0 2px 8px #30154b16; }
+.rh-pdf-pages canvas[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rh-lib-drop > button > svg { transition: translate var(--motion-base) var(--ease-out); }
+  .rh-lib-drop[data-over=true] > button > svg { translate: 0 -4px; }
+  .rh-lib-drop[data-attached=true] > button > svg { animation: rh-pop-in var(--motion-base) var(--ease-out); }
+  .rh-pdf-pages canvas:not([hidden]) { animation: rh-fade-in var(--motion-fast) var(--ease-out); }
+}
+
+@media (max-width: 660px) {
+  .rh-desk .rh-lib-toolbar > select { width: 100%; min-width: 0; }
+  .rh-lib-list > li { align-items: stretch; flex-direction: column; gap: 4px; padding-block: 14px 9px; }
+  .rh-lib-open { align-items: flex-start; gap: 10px; padding: 0; }
+  .rh-lib-sign { width: 36px; height: 40px; border-radius: 10px; }
+  .rh-lib-actions { justify-content: flex-end; }
+}

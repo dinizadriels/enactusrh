@@ -1,0 +1,41 @@
+.team-area summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--badge) 1fr auto;
+  gap: var(--indent);
+  min-height: clamp(63px, 5.65vw, 85px);
+  margin-inline: -9px;
+  padding: 11px 9px;
+  font: 700 clamp(16px, 1.5vw, 22px)/1.25 var(--font-heading);
+  letter-spacing: -.045em;
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: color .18s;
+}
+.team-area summary::-webkit-details-marker { display: none; }
+.team-area summary > span {
+  display: grid;
+  place-items: center;
+  width: var(--badge);
+  aspect-ratio: 1;
+  border-radius: 55% 45% 51% 49% / 46% 52% 48% 54%;
+  background: #e8d9f8;
+  transition: background .18s, transform .18s;
+}
+.team-area summary .team-area-toggle { transition: transform .2s; }
+.team-area summary:hover { color: var(--violet); }
+.team-area summary:hover > span { transform: rotate(-8deg); }
+.team-area[open] summary > span { background: var(--sun); }
+.team-area[open] .team-area-toggle { transform: rotate(45deg); }
+.team-area summary:focus-visible { outline: 3px solid var(--violet); outline-offset: -4px; border-radius: 10px; }
+.team-area p {
+  margin: 0 24px 0 calc(var(--badge) + var(--indent));
+  padding-bottom: 17px;
+  color: #574861;
+  font-size: clamp(14px, 1.17vw, 16px);
+  line-height: 1.52;
+  white-space: pre-line;
+}
+.team-area summary > span svg { width: 52%; height: auto; }
+.team-area p { overflow-wrap: anywhere; }

@@ -1,107 +1,91 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { Eye, EyeOff, Plus, Search, ShieldCheck, Users, X } from "lucide-react";
-import { createAccountAction, listAccountsAction, type Account } from "@/app/actions/accounts";
-import { useDialogAccessibility } from "@/lib/use-dialog-accessibility";
+import { useEffect, useState } from "react";
+import { Plus, ShieldCheck, Users } from "lucide-react";
+import { listAccountsAction, type Account } from "@/app/actions/accounts";
+import { Avatar, EmptyState, matches, PageHeading, Search, useWorkspace } from "@/app/admin/workspace";
+import { accountProfiles } from "@/lib/account-fields";
+import { AccountForm } from "./account-form";
 import "./accounts-panel.css";
 
+function accountRole(account: Account) {
+  return account.role === "rh" || account.role === "admin" ? accountProfiles[account.role].label : "Sem acesso ao painel";
+}
+
+function LoadingAccounts() {
+  return (
+    <div className="access-loading" role="status">
+      <span className="sr-only">Carregando contas…</span>
+      {[1, 2, 3].map(row => (
+        <div className="access-row" key={row} aria-hidden="true">
+          <span className="rh-skeleton" />
+          <div><span className="rh-skeleton" /><span className="rh-skeleton" /></div>
+          <span className="rh-skeleton" />
+          <span className="rh-skeleton" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function AccountsPanel() {
-  const [accounts, setAccounts] = useState<Account[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState("");
+  const { user, intent, clearIntent } = useWorkspace();
+  const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [reload, setReload] = useState(0);
-  const [search, setSearch] = useState("");
+  const [failed, setFailed] = useState(false);
+  const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [pending, setPending] = useState(false);
-  const submitting = useRef(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState("admin");
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  useDialogAccessibility(open ? "createAccount" : null, () => { if (!submitting.current) setOpen(false); });
+  const [filter, setFilter] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setLoadError("");
+    setFailed(false);
     listAccountsAction().then(result => {
       if (cancelled) return;
       if (result.success) setAccounts(result.data);
-      else setLoadError(result.error);
-    }).catch(() => { if (!cancelled) setLoadError("Não foi possível carregar as contas. Tente novamente."); })
-      .finally(() => { if (!cancelled) setLoading(false); });
+      else setFailed(true);
+    }).catch(() => { if (!cancelled) setFailed(true); });
     return () => { cancelled = true; };
   }, [reload]);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (submitting.current) return;
-    const form = new FormData(event.currentTarget);
-    submitting.current = true;
-    setPending(true);
-    setError("");
-    try {
-      const result = await createAccountAction(form);
-      if (!result.success) { setError(result.error); return; }
-      setAccounts(current => [...current, result.data].sort((a, b) => a.name.localeCompare(b.name, "pt-BR")));
-      setSearch("");
-      setOpen(false);
-      setSuccess(`Conta de ${result.data.name} criada. O acesso já está disponível com o e-mail ${result.data.email}. Compartilhe a senha diretamente com essa pessoa; nenhum e-mail foi enviado.`);
-    } catch {
-      setError("Não foi possível concluir o cadastro. Tente novamente.");
-    } finally {
-      submitting.current = false;
-      setPending(false);
-    }
-  }
+  useEffect(() => {
+    if (intent === "new") { setOpen(true); clearIntent(); }
+  }, [intent, clearIntent]);
 
-  const visible = accounts.filter(account => `${account.name} ${account.email}`.toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR")));
+  const visible = accounts?.filter(account =>
+    matches(query, account.name, account.email) && (!filter || account.role === filter)
+  );
   return (
-    <section className="admin-pane active accounts-panel" aria-labelledby="accounts-title">
-      <div className="accounts-heading">
-        <div><h2 id="accounts-title">Contas de acesso</h2><p>Crie acessos para quem cuida do time.</p></div>
-        <button className="btn btn-primary" disabled={loading || !!loadError} onClick={() => { setError(""); setSuccess(""); setShowPassword(false); setRole("admin"); setOpen(true); }}><Plus size={17} /> Nova conta</button>
+    <>
+      <PageHeading title="Contas e acessos" description="O acesso ao painel é independente do cadastro de integrantes."
+        actions={<button className="rh-btn" onClick={() => setOpen(true)} disabled={!accounts} aria-busy={open && !accounts && !failed}>
+          {open && !accounts && !failed ? "Carregando…" : <><Plus size={18} />Nova conta</>}
+        </button>} />
+      <div className="rh-toolbar">
+        <Search value={query} onChange={setQuery} placeholder="Nome ou e-mail" filters={filter ? 1 : 0} />
+        <select aria-label="Filtrar perfil" value={filter} onChange={event => setFilter(event.target.value)}>
+          <option value="">Todos os perfis</option>
+          <option value="rh">{accountProfiles.rh.label}</option>
+          <option value="admin">{accountProfiles.admin.label}</option>
+        </select>
       </div>
-      <p className="accounts-help"><ShieldCheck size={18} /> Somente administradores podem criar contas. Cada pessoa entra com seu próprio e-mail e senha.</p>
-      {success && <div className="accounts-success" role="status">{success}</div>}
-      {loading ? <p className="portal-empty" role="status">Carregando contas…</p> : loadError ? (
-        <div className="portal-empty"><p role="alert">{loadError}</p><button className="btn btn-outline" onClick={() => setReload(value => value + 1)}>Tentar novamente</button></div>
-      ) : <>
-        <div className="accounts-search"><Search size={18} aria-hidden="true" /><input type="search" aria-label="Buscar contas por nome ou e-mail" placeholder="Buscar por nome ou e-mail" value={search} onChange={event => setSearch(event.target.value)} /></div>
-        <p className="results-bar" role="status">{visible.length} conta{visible.length !== 1 ? "s" : ""}</p>
-        <ul className="accounts-list">
-          {visible.map(account => <li key={account.id}>
-            <div className="accounts-avatar" aria-hidden="true">{account.name.split(" ").filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase()}</div>
-            <div className="accounts-person"><strong>{account.name}</strong><span>{account.email}</span></div>
-            <span className="accounts-role">{account.role === "admin" ? "Administrador" : account.role}</span>
-            <span className={`accounts-status ${account.active ? "is-active" : ""}`}>{account.active ? "Ativa" : "Inativa"}</span>
-          </li>)}
-        </ul>
-        {visible.length === 0 && <div className="portal-empty"><Users size={24} /><p>Nenhuma conta encontrada.</p>{search && <button className="btn btn-outline" onClick={() => setSearch("")}>Limpar busca</button>}</div>}
-      </>}
-      {open && createPortal(<div className="modal-overlay active">
-        <div className="modal-container accounts-dialog">
-          <div className="modal-header"><h3>Nova conta</h3><button className="modal-close" aria-label="Fechar cadastro" disabled={pending} onClick={() => setOpen(false)}><X size={20} /></button></div>
-          <form onSubmit={submit} aria-busy={pending}>
-            <div className="modal-body">
-              <p className="accounts-intro">Preencha os dados de quem terá acesso ao painel.</p>
-              {error && <p className="accounts-error" role="alert">{error}</p>}
-              <fieldset disabled={pending} className="accounts-fields">
-                <label htmlFor="account-name">Nome<input className="form-control" id="account-name" name="name" placeholder="Nome da pessoa" autoComplete="off" required minLength={2} maxLength={100} /></label>
-                <label htmlFor="account-email">E-mail<input className="form-control" type="email" id="account-email" name="email" placeholder="nome@exemplo.com" autoComplete="off" autoCapitalize="none" spellCheck={false} required maxLength={254} /></label>
-                <label htmlFor="account-password">Senha</label>
-                <div className="accounts-password"><input className="form-control" type={showPassword ? "text" : "password"} id="account-password" name="password" autoComplete="new-password" required minLength={8} maxLength={72} aria-describedby="account-password-help" /><button type="button" aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
-                <p id="account-password-help" className="accounts-caption">Use pelo menos 8 caracteres. Compartilhe a senha com a pessoa após criar a conta.</p>
-                <label htmlFor="account-role">Perfil de acesso<select className="form-control" id="account-role" name="role" value={role} onChange={event => setRole(event.target.value)} aria-describedby="account-role-help"><option value="admin">Administrador</option></select></label>
-                <p id="account-role-help" className="accounts-caption">Gerencia o painel e pode consultar e criar outras contas.</p>
-              </fieldset>
-            </div>
-            <div className="modal-footer"><button type="button" className="btn btn-outline" disabled={pending} onClick={() => setOpen(false)}>Cancelar</button><button type="submit" className="btn btn-primary" disabled={pending}>{pending ? "Criando conta…" : "Criar conta"}</button></div>
-          </form>
-        </div>
-      </div>, document.body)}
-    </section>
+      <div className="rh-card">
+        {failed ? <div role="alert"><EmptyState icon={ShieldCheck} title="Não foi possível consultar as contas" action={<button className="rh-btn secondary" onClick={() => setReload(v => v + 1)}>Tentar novamente</button>} /></div>
+          : !visible ? <LoadingAccounts />
+          : !visible.length ? <EmptyState icon={Users} title="Nenhuma conta encontrada" action={<button className="rh-btn secondary" onClick={() => { setQuery(""); setFilter(""); }}>Limpar filtros</button>} />
+          : <ul>{visible.map(account => (
+              <li key={account.id} className="access-row">
+                <Avatar name={account.name} />
+                <div><strong>{account.name}{user.email === account.email && " (você)"}</strong><p>{account.email}</p></div>
+                <span>{accountRole(account)}</span>
+                <span className={`rh-pill ${account.active ? "green" : "gray"}`}>{account.active ? "Ativa" : "Inativa"}</span>
+              </li>
+            ))}</ul>}
+      </div>
+      {open && accounts && <AccountForm accounts={accounts} onClose={() => setOpen(false)} onCreated={account => {
+        setAccounts(previous => [...(previous ?? []), account].sort((a,b) => a.name.localeCompare(b.name, "pt-BR")));
+        setFilter(""); setQuery(""); setOpen(false);
+      }} />}
+    </>
   );
 }

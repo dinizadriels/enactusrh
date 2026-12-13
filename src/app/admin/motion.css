@@ -1,0 +1,157 @@
+.desk-progress {
+  position: fixed;
+  z-index: 110;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.rh-desk[data-waiting] .rh-dialog[open]::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto auto 0;
+  width: 41%;
+  height: 3px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: var(--sun);
+}
+.rh-desk :is(.rh-btn, .rh-icon)[aria-busy=true] { cursor: progress; opacity: .86; }
+.rh-desk :is(.rh-dialog, .desk-mobile)[data-closing] { pointer-events: none; }
+.rh-desk .rh-toast, .rh-desk .rh-dialog-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.rh-desk .rh-toast {
+  transform: none;
+  translate: -50% 0;
+  padding: 12px 13px 12px 18px;
+  bottom: max(22px, env(safe-area-inset-bottom));
+}
+.rh-toast > svg, .rh-dialog-message > svg { flex: none; }
+.rh-toast.success > svg { color: #ffe082; }
+.rh-toast button, .rh-dialog-message button {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-left: auto;
+  color: inherit;
+}
+.rh-toast button:hover { background: #ffffff20; }
+.rh-dialog-message button:hover { background: #4827470c; }
+.rh-desk .rh-toast button:focus-visible { outline-color: white; outline-offset: 1px; }
+.rh-desk:has(.rh-dialog[open]) > .rh-toast,
+.rh-dialog:has(.rh-dialog[open]) > .rh-dialog-message { display: none; }
+.rh-desk .rh-dialog-message { flex: none; }
+.rh-desk .rh-search:focus-within > svg { color: var(--violet); }
+.rh-desk .people-edit:active::after { background: #62239d0b; }
+.rh-desk .people-edit:active { scale: none; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.rh-lib-list, .people-records, .area-list, .pub-list, .sign-list) > li:hover { background-color: #6327a005; }
+  .rh-desk .rh-dialog-head .rh-icon:hover { color: var(--red); background: #fff1f1; }
+  .desk-results button:hover { color: var(--violet); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rh-desk[data-waiting] .rh-dialog[open]::before { animation: rh-pass 1s ease-in-out infinite; }
+  .rh-desk .desk-progress { animation: rh-fade-in var(--motion-fast) 90ms backwards; }
+
+  /* Mantém o menu no lugar enquanto o conteúdo da seção é trocado. */
+  .desk-main { animation: rh-panel-in 240ms var(--ease-out); }
+  .desk-group a[aria-current]::before { animation: rh-marker var(--motion-base) var(--ease-out); }
+  .desk-group a[aria-current] svg { animation: rh-pop-in var(--motion-base) var(--ease-out); }
+  .dash-drawing { animation: rh-drawing 390ms var(--ease-out); }
+  .dash-days, .dash-dates, .enroll-fields { animation: rh-rise-in var(--motion-base) var(--ease-out); }
+  .dash-days [aria-pressed=true], .desk-results [aria-selected=true] > svg:last-child,
+  .area-checked, .area-icons label:has(:checked) > svg:first-of-type {
+    animation: rh-choose var(--motion-base) var(--ease-out);
+  }
+  .desk-results [role=option], .desk-group a svg, .desk-portal svg, .rh-search > svg,
+  .dash-person > svg, .dash-publication > svg, .dash-event > svg, .selection-job-count svg:last-child,
+  .selection-person > svg, .rh-icon svg, .rh-btn svg, .area-list-icon, .rh-lib-sign, .pub-stamp, .pub-date {
+    transition: translate var(--motion-base) var(--ease-out), color var(--motion-fast),
+      rotate var(--motion-base) var(--ease-out), scale var(--motion-fast) var(--ease-out), background-color var(--motion-fast);
+  }
+  .rh-search:focus-within > svg { scale: 1.08; rotate: -6deg; }
+  :is(.rh-lib-list, .people-records, .area-list, .pub-list, .sign-list) > li {
+    transition: background-color var(--motion-fast);
+  }
+
+  /* As primeiras linhas entram juntas, sem atrasar listas longas ou a digitação. */
+  :is(.pub-list, .area-list, .selection-jobs, .sign-list, .rh-lib-list, .people-records) > li:nth-child(-n+6),
+  .people-list .people-row:nth-child(-n+6), .selection-inbox li:nth-child(-n+6),
+  .desk-results [role=option]:nth-child(-n+6) {
+    animation: rh-fade-in var(--motion-base) var(--ease-out);
+  }
+  :is(.selection-inbox, .selection-start, .sign-summary, .sign-empty, .sign-welcome, .rh-empty),
+  .rh-desk :is(.write-summary, .write-reading, .write-board, .event-public, .write-details[open] > :not(summary), .sign-hint) {
+    animation: rh-rise-in var(--motion-base) var(--ease-out);
+  }
+  :is(.selection-pages, .enroll-tabs) [aria-pressed=true]::after {
+    animation: rh-underline var(--motion-base) var(--ease-out);
+  }
+  :is(.rh-tabs, .write-topics, .event-tags) [aria-pressed=true] {
+    animation: rh-choose var(--motion-base) var(--ease-out);
+  }
+  .rh-desk :is(.write-details summary svg:last-child, .enroll-print, .area-folder-mini .team-area summary > span) {
+    transition: transform var(--motion-base) var(--ease-out), background-color var(--motion-fast);
+  }
+  .area-folder-mini details[open] p { animation: rh-rise-in var(--motion-base) var(--ease-out); }
+
+  .rh-dialog[open] { animation: rh-dialog-in 235ms var(--ease-out); }
+  .rh-dialog[open]::backdrop, .desk-mobile[open]::backdrop { animation: rh-fade-in 175ms ease-out; }
+  .rh-dialog[open][data-closing] { animation: rh-exit-dialog var(--motion-fast) var(--ease-in) forwards; }
+  .desk-mobile[open] { animation: rh-drawer-in 260ms var(--ease-out); }
+  .desk-mobile[open][data-closing] { animation: rh-exit-drawer 155ms var(--ease-in) forwards; }
+  :is(.rh-dialog, .desk-mobile)[data-closing]::backdrop { animation: rh-exit-shade var(--motion-fast) ease-in forwards; }
+  .rh-dialog:has(.rh-dialog[open]) > :is(.rh-dialog-head,.rh-dialog-foot) { opacity: .8; }
+  .rh-desk .rh-dialog-head, .rh-desk .rh-dialog-foot { transition: opacity var(--motion-fast); }
+  .rh-dialog .rh-dialog-message, .rh-desk :is(.enroll-error, .enroll-warning, .write-error, .area-error, small[role=alert]) {
+    animation: rh-rise-in 180ms var(--ease-out);
+  }
+  .rh-desk .rh-toast { animation: rh-toast-in 250ms var(--ease-out), rh-exit-shade 150ms ease-in 3050ms forwards; }
+  .rh-desk .rh-toast.error { animation-delay: 0s, 6350ms; }
+  .rh-toast > svg, .rh-dialog-message > svg { animation: rh-choose 260ms var(--ease-out); }
+}
+@media screen and (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .rh-dialog[open] { animation-name: rh-sheet-in; }
+  .rh-dialog[open][data-closing] { animation-name: rh-exit-sheet; }
+}
+@media screen and (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .rh-dialog.is-preview :is(.event-preview, .enroll-preview), .rh-dialog.show-preview .write-preview,
+  .rh-dialog:not(.is-preview) :is(.event-fields, .enroll-split form), .rh-dialog:not(.show-preview) .write-split form {
+    animation: rh-rise-in var(--motion-base) var(--ease-out);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rh-btn:not(.ghost):enabled:hover { translate: 0 -1px; }
+  .rh-btn:not(.ghost):enabled:active { translate: 0 0; }
+  .rh-desk .rh-btn { transition: var(--transition), translate var(--motion-fast) var(--ease-out); }
+  .desk-group a:not([aria-current]):hover svg,
+  :is(.dash-person, .dash-event, .dash-publication, .selection-person):hover > svg:last-child,
+  .selection-job-count:hover svg:last-child { translate: 3px 0; }
+  .desk-portal:hover svg { translate: 2px -2px; }
+  .rh-dialog-head button:enabled:hover svg { rotate: 9deg; }
+  :is(.rh-lib-open:hover .rh-lib-sign, .area-list li:hover .area-list-icon, .pub-list li:hover .pub-stamp) { rotate: -4deg; }
+  .pub-list li:hover .pub-date { translate: 0 -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rh-desk[data-waiting] .rh-dialog[open]::before { width: 100%; }
+}
+@keyframes rh-panel-in { from { opacity: .3; translate: 0 7px; } }
+@keyframes rh-marker { from { opacity: .55; scale: .92 1; rotate: 2deg; } }
+@keyframes rh-underline { from { scale: .25 1; opacity: .4; } }
+@keyframes rh-drawing { from { opacity: .15; translate: 8px 4px; rotate: 1deg; } }
+@keyframes rh-choose { 0% { scale: .95; } 65% { scale: 1.035; } }
+@keyframes rh-dialog-in { from { opacity: 0; translate: 0 12px; scale: .985; } }
+@keyframes rh-sheet-in { from { opacity: 0; translate: 0 34px; } }
+@keyframes rh-drawer-in { from { opacity: .45; translate: -100% 0; } }
+@keyframes rh-exit-dialog { to { opacity: 0; translate: 0 6px; scale: .99; } }
+@keyframes rh-exit-sheet { to { opacity: 0; translate: 0 20px; } }
+@keyframes rh-exit-drawer { to { opacity: 0; translate: -100% 0; } }
+@keyframes rh-exit-shade { to { opacity: 0; } }
+@keyframes rh-toast-in { from { opacity: 0; translate: -50% 10px; scale: .97; } }

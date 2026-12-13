@@ -1,17 +1,14 @@
 import { HomeClient } from "./home-client";
-import { getStaffUser } from "@/lib/staff-access";
 import { getPublicPortalData } from "@/lib/public-portal";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const [user, dbRes] = await Promise.all([
-    getStaffUser(),
-    getPublicPortalData().catch(() => null),
-  ]);
+  const dbRes = await getPublicPortalData().catch(() => null);
 
-  return <HomeClient authenticated={!!user} initialDbData={dbRes} />;
+  const today = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  return <HomeClient initialDbData={dbRes} today={today} />;
 }
 
 

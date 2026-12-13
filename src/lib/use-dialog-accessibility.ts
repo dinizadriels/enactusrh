@@ -1,41 +1,48 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 
-/** Keyboard and focus behavior shared by the existing portal dialogs. */
-export function useDialogAccessibility(active: string | null, onClose: () => void) {
-  const close = useRef(onClose);
-  useEffect(() => { close.current = onClose; }, [onClose]);
-  useEffect(() => {
-    if (!active) return;
-    const overlay = document.querySelector<HTMLElement>(".modal-overlay.active, .admin-modal-backdrop.active, .admin-modal-backdrop.show");
-    if (!overlay) return;
-    const panel = overlay.querySelector<HTMLElement>(".modal-container, .admin-modal-window") || overlay;
-    const previous = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
-    panel.setAttribute("aria-label", panel.querySelector("h3, h2")?.textContent?.trim() || "Detalhes");
-    panel.tabIndex = -1;
-    const focusables = () => Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')).filter(el => el.getClientRects().length > 0);
-    (focusables()[0] || panel).focus({ preventScroll: true });
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); close.current(); }
-      if (event.key === "Tab") {
-        const items = focusables();
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (!first) { event.preventDefault(); panel.focus(); }
-        else if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    };
-    document.addEventListener("keydown", handleKey);
+// O diálogo nativo gerencia foco, conteúdo inerte e a ação Voltar do Android.
+export function useDialogAccessibility(ref: RefObject<HTMLDialogElement | null>, keyboard = false) {
+  useLayoutEffect(() => {
+    const dialog = ref.current!;
+    dialog.showModal();
+    const stop = keyboard ? watchDialogViewport(dialog) : undefined;
     return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = overflow;
-      if (previous?.isConnected) previous.focus({ preventScroll: true });
+      stop?.();
+      dialog.close();
     };
-  }, [active]);
+  }, [ref, keyboard]);
+}
+
+export function watchDialogViewport(dialog: HTMLDialogElement) {
+  const phone = window.matchMedia("(width < 760px)");
+  // O teclado virtual pode reduzir só o viewport visual. Mantenha a barra
+  // de ações e o campo em edição dentro dele sem interferir no zoom.
+  const viewport = window.visualViewport;
+  let frame = 0;
+  function fit() {
+    if (!viewport) return;
+    const typing = phone.matches && viewport.scale === 1 && window.innerHeight - viewport.height > 96;
+    const wasTyping = dialog.hasAttribute("data-typing");
+    if (!typing && !wasTyping) return;
+    dialog.toggleAttribute("data-typing", typing);
+    dialog.style.setProperty("--visible-height", typing ? viewport.height + "px" : "");
+    dialog.style.setProperty("--visible-top", typing ? viewport.offsetTop + "px" : "");
+    if (typing && !wasTyping && dialog.contains(document.activeElement)) {
+      document.activeElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }
+  function resize() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fit);
+  }
+  fit();
+  viewport?.addEventListener("resize", resize);
+  viewport?.addEventListener("scroll", resize);
+  return () => {
+    cancelAnimationFrame(frame);
+    viewport?.removeEventListener("resize", resize);
+    viewport?.removeEventListener("scroll", resize);
+  };
 }

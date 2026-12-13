@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { SectionLink } from "@/components/section-link";
 import Image from "next/image";
 import { Heart, ExternalLink, Shield } from "lucide-react";
 
@@ -34,29 +35,29 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/#inicio" className="hover:text-[#FFC222] transition-colors">
+                <SectionLink section="inicio" className="hover:text-[#FFC222] transition-colors">
                   Início
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link href="/#comunicados" className="hover:text-[#FFC222] transition-colors">
+                <SectionLink section="comunicados" className="hover:text-[#FFC222] transition-colors">
                   Mural de Comunicados
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link href="/#pastas" className="hover:text-[#FFC222] transition-colors">
-                  Gestão de Integrantes & Dossiês
-                </Link>
+                <SectionLink section="time" className="hover:text-[#FFC222] transition-colors">
+                  Gestão de integrantes
+                </SectionLink>
               </li>
               <li>
-                <Link href="/#processo-seletivo" className="hover:text-[#FFC222] transition-colors">
+                <SectionLink section="processo-seletivo" className="hover:text-[#FFC222] transition-colors">
                   Processo Seletivo 2026
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link href="/#calendario" className="hover:text-[#FFC222] transition-colors">
+                <SectionLink section="calendario" className="hover:text-[#FFC222] transition-colors">
                   Cronograma & Eventos
-                </Link>
+                </SectionLink>
               </li>
             </ul>
           </div>
@@ -109,10 +110,10 @@ export function Footer() {
               Área Administrativa
             </h4>
             <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-              Módulo restrito para coordenação e diretoria de RH: dossiês digitais, homologação de horas complementares e auditoria de voluntariado.
+              Acesso restrito à equipe de RH e às pessoas autorizadas.
             </p>
             <Link
-              href="/login"
+              href="/auth"
               className="inline-flex items-center gap-2 bg-[#6F1476] hover:bg-[#5A0E60] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md hover:shadow-purple-900/40"
             >
               <Shield className="w-4 h-4 text-[#FFC222]" />

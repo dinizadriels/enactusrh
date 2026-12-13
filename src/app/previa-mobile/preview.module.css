@@ -1,0 +1,40 @@
+.preview {
+  --width: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 8vw, 140px);
+  min-height: 100dvh;
+  padding: 22px 12px;
+  color: #30154b;
+  background: radial-gradient(#30154b12 1px, transparent 1px) 0 0 / 18px 18px, #f3eef8;
+}
+.preview:has(input[value="320"]:checked) { --width: 320px; }
+.preview:has(input[value="430"]:checked) { --width: 430px; }
+.controls { width: min(100%, 274px); }
+.controls > span { font-size: 21px; display: flex; align-items: center; gap: 0; }
+.controls > span img { width: 26px; margin-right: 6px; }
+.controls h1 { margin: 24px 0; font: 800 40px/1.05 var(--font-heading); letter-spacing: -.075em; }
+.controls h1 span, .controls > span span { color: #62239d; }
+.controls p, .controls legend { font-size: 14px; color: #605469; line-height: 1.5; }
+.controls p { margin-top: 14px; }
+.controls fieldset { display: flex; gap: 6px; border: 0; }
+.controls legend { margin-bottom: 8px; }
+.controls label { flex: 1; padding: 12px 4px; border-radius: 24px; cursor: pointer; font-size: 14px; text-align: center; font-weight: 650; background: white; }
+.controls input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.controls label:has(:checked) { background: #30154b; color: white; }
+.controls label:has(:focus-visible) { outline: 3px solid #62239d; outline-offset: 2px; }
+.preview iframe {
+  width: min(var(--width), 100%);
+  height: min(890px, 100dvh - 44px);
+  border: 0;
+  border-radius: 24px;
+  background: #fcfaf4;
+  box-shadow: 0 0 0 7px #30154b, 0 24px 55px #30154b30;
+}
+@media (max-width: 850px) {
+  .preview { flex-direction: column; gap: 18px; padding-top: 8px; }
+  .controls > span, .controls h1, .controls legend { display: none; }
+  .controls p { margin-top: 6px; font-size: 11px; text-align: center; }
+  .preview iframe { height: max(480px, 100dvh - 134px); }
+}

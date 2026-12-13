@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title>Calendário de mesa da Enactus UniMetrocamp</title>
+  <defs>
+    <pattern id="pontos" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#30154b"/><circle cx="4.5" cy="4.5" r="1" fill="#30154b"/>
+    </pattern>
+    <pattern id="linhas" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M-1 9 9-1M7 9 9 7" fill="none" stroke="#30154b" stroke-width="1.8"/>
+    </pattern>
+    <path id="estrela" d="M0-15Q1-2 12 0Q1 2 0 15Q-1 2-12 0Q-1-2 0-15"/>
+    <path id="ave" d="M0 0Q10-1 16 6Q23 0 36 3Q22 4 16 12Q10 3 0 0Z"/>
+    <path id="nuvem" d="M0 17q5-4 18-4 6-9 20-5 19-17 32 3 14-1 21 6z"/>
+    <g id="lapis" stroke="#30154b" stroke-width="2.9" stroke-linejoin="round">
+      <path d="M0 0 9-28 18 0v162H0Z" fill="#fff5d7"/>
+      <path d="M0 0q4-7 9 1 6-9 9-1v147H0Z" fill="#ffbf1b"/>
+      <path d="M6-19h6l-3-9Z" fill="#30154b"/>
+      <path d="M9 1v142" stroke-width="2"/>
+      <path d="M14-1v144" stroke="#ffeeb5" stroke-width="4"/>
+      <path d="M0 148h18v15q-6 6-18 0Z" fill="#bb92e0"/>
+      <path d="M0 139h18v9H0Z" fill="#fff8e9"/>
+    </g>
+  </defs>
+
+  <symbol id="mesa" viewBox="0 0 640 460">
+    <circle fill="#ffcc45" cx="479" cy="163" r="113"/>
+    <path fill="url(#pontos)" opacity=".44" d="M368 142q74 106 222 40a113 113 0 0 1-222-40Z"/>
+    <use href="#nuvem" x="513" y="103" fill="#fff9e6"/>
+    <use href="#nuvem" x="23" y="139" fill="#e4d5f1"/>
+    <path d="M555 128h52l-38 3Z" fill="#fff9e6"/>
+    <g fill="#30154b">
+      <use href="#ave" transform="translate(501 74) rotate(-11) scale(.7)"/>
+      <use href="#ave" transform="translate(530 88) rotate(4) scale(.52)"/>
+    </g>
+    <g fill="#ffbf1b">
+      <use href="#estrela" x="75" y="86"/>
+      <use href="#estrela" transform="translate(104 53) scale(.65)"/>
+      <use href="#estrela" x="613" y="191"/>
+    </g>
+    <path d="M18 384Q75 353 328 350T625 385Q610 413 306 417T18 384Z" fill="#e9ddf3"/>
+    <path d="M28 386Q238 360 608 371L472 398 105 403Z" fill="#c4a6df"/>
+    <g stroke="#30154b" stroke-width="4" stroke-linejoin="round">
+      <path fill="#7b44b3" d="M159 78 459 68l63 301-425 16Z"/>
+      <path d="M446 95 517 364l-32 6Z" fill="url(#linhas)"/>
+      <path fill="#30154b" d="M150 94 457 81l51 283-418 18Z"/>
+      <path fill="#572286" d="M122 66 466 49q8 0 9 10l19 310q1 8-8 8l-340 18q-7 0-8-8Z"/>
+    </g>
+    <path d="M151 387 476 370" stroke="#d3b9ef" stroke-width="2"/>
+    <g transform="rotate(14 537 254)" stroke="#30154b" stroke-linejoin="round" stroke-width="3.2">
+      <path fill="#c09ae0" d="M524 128h32v204h-32Z"/>
+      <path fill="none" stroke-width="2.3" d="M542 140h14m-8 9h8m-8 9h8m-14 9h14m-8 9h8m-8 9h8m-14 9h14m-8 9h8m-8 9h8m-14 9h14"/>
+    </g>
+    <use href="#lapis" transform="translate(486 145) rotate(-12)"/>
+    <use href="#lapis" transform="translate(586 201) rotate(29)"/>
+    <g stroke="#30154b" stroke-width="3.6" stroke-linejoin="round">
+      <path fill="#7542a7" d="M488 234h94l-9 122q-42 15-77 0Z"/>
+      <path fill="url(#pontos)" d="M555 233h26l-7 120q-16 8-34 8Z" stroke="none"/>
+      <path fill="#fff9ea" d="M484 226h102v15H484Z"/>
+      <path d="M503 249l3 67" stroke="#c9a8e9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <use href="#estrela" x="542" y="280" fill="#ffcb3e"/>
+    <use href="#estrela" transform="translate(557 264) scale(.48)" fill="#fff9e6"/>
+  </symbol>
+
+  <symbol id="objetos" viewBox="0 0 640 460">
+    <g stroke="#30154b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M98 311Q74 215 100 150c21 22 29 103-2 161Z" fill="#8651bd"/>
+      <path d="M94 301Q72 212 13 197C15 258 62 282 94 301Z" fill="#b393d9"/>
+      <path d="M94 309q-4-78 54-105c12 57-37 100-54 105Z" fill="#582486"/>
+      <path d="M92 316q-49-68-82-41c27 11 30 38 82 41Z" fill="#7f4aad"/>
+      <path d="M98 306q19-43 65-38c-9 21-28 39-65 38Z" fill="#c6a3e6"/>
+      <path d="M96 315q-2-84 5-142M93 311Q81 260 33 219m62 91q-31-25-61-33m63 30q27-24 46-29" fill="none" stroke-width="2.6"/>
+      <path d="M101 290q11-46 36-66" fill="none" stroke="#f6eaff" stroke-width="2.4"/>
+      <path d="M45 313h96l-14 69q-32 10-68 1Z" fill="#ffbf1b"/>
+      <path fill="url(#pontos)" stroke="none" d="M117 319h23l-13 62-30 5z"/>
+      <path d="M39 302h108v20H39Z" fill="#ffd962"/>
+      <path d="M57 335l7 30" stroke="#fff4c0" stroke-width="5"/>
+      <path d="M472 329h125q18 0 18 14t-18 14H473Z" fill="#fff9eb"/>
+      <path d="M470 325h124c28 0 28 34 1 34H470v-7h121c16 0 17-20 0-20H470Z" fill="#ffbf1b"/>
+      <path d="M482 340h72m15 6h24" stroke-width="1.7"/>
+      <path d="M610 366H451c-19 0-23 20-1 20h160Z" fill="#fff9eb"/>
+      <path d="M616 360H448c-27 0-31 33 0 33h168v-8H450c-16 0-16-17 0-17h166Z" fill="#8d5db7"/>
+      <path d="M577 376h27m-140 0h61" stroke-width="1.7"/>
+      <path d="M536 374h25v31l-13-10-12 10Z" fill="#ffbf1b"/>
+    </g>
+    <path d="M200 424q102-11 198-6l-52 6Z" fill="#d0b9e7"/>
+    <use href="#lapis" transform="translate(228 409) rotate(-93) scale(.95)"/>
+  </symbol>
+</svg>

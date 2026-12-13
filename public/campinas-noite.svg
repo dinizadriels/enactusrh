@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 176" preserveAspectRatio="none" fill="#23142e">
+  <title>Campinas à noite</title>
+  <defs>
+    <pattern id="luzes" width="37" height="24" patternUnits="userSpaceOnUse">
+      <path fill="#ad7adb" d="M2 2h4v6H2zm18 12h4v6h-4z"/>
+      <path fill="#ffd267" d="M11 2h4v6h-4zm18 12h4v6h-4z"/>
+    </pattern>
+    <pattern id="vidro" width="30" height="18" patternUnits="userSpaceOnUse">
+      <path d="M1 1h28v16H1z" fill="#4b2d68"/>
+      <path d="M1 1h12v16H1z" fill="#5f3b81"/>
+    </pattern>
+    <g id="bairro">
+      <path d="M0 116V61h10V44h27v28h11V24h9V13h17v11h7v63h13V49h22v67Z"/>
+      <path d="M14 47h20v34H14zm37-17h26v63H51zm45 24h17v38H96z" fill="url(#luzes)"/>
+      <path d="M62 13V2h2v11zM18 44V33h2v11z"/>
+    </g>
+    <g id="arvore">
+      <path d="M-4 19h8v36h-8zM-19 21C-34 15-28-6-14-7-9-29 17-24 17-5 37-3 32 25 18 24 10 36-8 34-19 21Z"/>
+    </g>
+    <g id="poste">
+      <circle r="13" fill="#ffcb61" opacity=".12"/>
+      <path d="M-2 52V5h4v47zM-8-5 0-12 8-5Z"/>
+      <path d="M-5-4H5L3 5h-6Z" fill="#ffda7d"/>
+    </g>
+    <g id="folha">
+      <path d="M0 1Q31-29 63 6L50 1l3 6-14-9 5 8-17-9 4 6-13-5 3 4-9-4Z"/>
+    </g>
+    <g id="palmeira">
+      <path d="M-5 139Q9 78-2 0H2Q17 82 4 139Z"/>
+      <use href="#folha" transform="rotate(-35) scale(.88)"/>
+      <use href="#folha"/>
+      <use href="#folha" transform="rotate(31) scale(.82)"/>
+      <use href="#folha" transform="rotate(61) scale(.66)"/>
+      <use href="#folha" transform="scale(-1 1) rotate(46) scale(.66)"/>
+      <use href="#folha" transform="scale(-1 1) rotate(14) scale(.96)"/>
+      <use href="#folha" transform="scale(-1 1) rotate(-27) scale(.86)"/>
+    </g>
+    <path id="arco" d="M0 0v-17a5 5 0 0 1 10 0V0Z"/>
+    <path id="estrela" d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10Z"/>
+  </defs>
+
+  <g fill="#ffdf87">
+    <use href="#estrela" x="281" y="41"/><use href="#estrela" x="560" y="68"/>
+    <use href="#estrela" x="973" y="37"/><use href="#estrela" x="1290" y="42"/>
+  </g>
+  <g fill="#e4c3ff">
+    <circle cx="78" cy="15" r="2.5"/><circle cx="301" cy="22" r="2"/>
+    <circle cx="418" cy="53" r="2.5"/><circle cx="606" cy="35" r="2"/>
+    <circle cx="747" cy="26" r="2.5"/><circle cx="800" cy="56" r="2"/>
+    <circle cx="990" cy="23" r="2"/><circle cx="1130" cy="42" r="2.5"/>
+    <circle cx="1201" cy="29" r="2"/><circle cx="1414" cy="26" r="2.5"/>
+  </g>
+
+  <!-- Encostas e janelas da Vila Industrial -->
+  <path fill="#7645a0" d="M0 81q171 33 343 11t376 20q147 19 329-28t341 1q107 23 211-1v92H0Z"/>
+  <g fill="#50267a">
+    <use href="#bairro" transform="translate(278 58) scale(.78)"/>
+    <use href="#bairro" transform="translate(454 78) scale(.69)"/>
+    <use href="#bairro" transform="translate(635 41) scale(.94)"/>
+    <use href="#bairro" transform="translate(740 77) scale(.72)"/>
+    <use href="#bairro" transform="translate(999 46) scale(.88)"/>
+    <use href="#bairro" transform="translate(1101 76) scale(.6)"/>
+    <use href="#bairro" transform="translate(1296 36) scale(.96)"/>
+    <path d="M0 102C198 59 387 114 512 115S704 87 862 114C988 121 1150 65 1305 93S1491 96 1600 71v105H0Z"/>
+  </g>
+  <g fill="#361c52">
+    <use href="#bairro" transform="translate(350 81) scale(.76)"/>
+    <use href="#bairro" transform="translate(798 44) scale(1.13)"/>
+    <use href="#bairro" transform="translate(1192 44)"/>
+    <path d="M0 126q182 6 371-6t305 14q238-26 359-6t245-4q200-36 320-9v61H0Z"/>
+    <use href="#arvore" x="310" y="119"/><use href="#arvore" x="557" y="123"/>
+    <use href="#arvore" x="606" y="124"/><use href="#arvore" x="959" y="128"/>
+    <use href="#arvore" x="1165" y="121"/><use href="#arvore" x="1327" y="97"/>
+  </g>
+
+  <!-- Estação Cultura -->
+  <g transform="translate(159 0)">
+    <path d="M-119 165v-51l10-17h88V61h-4Q-7 33 0 9 7 35 25 61h-4v36h89l11 18v50Z"/>
+    <path d="M0 3v23" stroke="#23142e" stroke-width="2"/>
+    <path fill="#48285e" d="M0 22 14 58H-3zM21 68l8 4v25h-8ZM40 112h81v3H40zM-121 112h81v3h-81z"/>
+    <path fill="#794da0" d="M-24 62h48v2h-48zM-15 96 0 86l34 25v4L0 91l-34 24v-4Z"/>
+    <circle cy="76" r="9" fill="#ffd267"/>
+    <path d="M-4 72 0 76l5-2" stroke="#30154b" stroke-width="2" fill="none"/>
+    <g fill="#9162b2">
+      <use href="#arco" x="-101" y="146"/><use href="#arco" x="-82" y="146"/>
+      <use href="#arco" x="-63" y="146" fill="#ffce60"/>
+      <use href="#arco" x="52" y="146"/><use href="#arco" x="71" y="146" fill="#ffce60"/>
+      <use href="#arco" x="90" y="146"/>
+      <circle cy="109" r="4"/><path d="M-14 154v-15a14 14 0 0 1 28 0v15Z"/>
+    </g>
+  </g>
+
+  <!-- Campus e calçada -->
+  <path d="M1370 159V91l84-30 146 26v80Z"/>
+  <path d="M1378 97l73-26v71l-73 7z" fill="url(#vidro)"/>
+  <path d="M1461 71l139 24v58l-139-10Z" fill="url(#vidro)"/>
+  <path d="M1390 109h13v11h-13zm81-18h11v16h-11zm13 0h11v16h-11zm63 20h12v14h-12z" fill="#ffcc5a"/>
+  <path d="M1344 142v-7l117-21 139 16v12l-139-8ZM1445 63V51l-47 18v11Z"/>
+  <use href="#palmeira" transform="translate(38 61) scale(.79)"/>
+  <use href="#palmeira" transform="translate(1348 90) scale(.54)"/>
+  <use href="#palmeira" transform="translate(1543 38) scale(-.95 .95)"/>
+  <use href="#poste" x="316" y="106"/><use href="#poste" x="524" y="116"/>
+  <use href="#poste" x="1034" y="119"/><use href="#poste" x="1270" y="110"/>
+  <use href="#arvore" x="365" y="126"/><use href="#arvore" x="397" y="141"/>
+  <use href="#arvore" x="657" y="138"/><use href="#arvore" x="702" y="145"/>
+  <use href="#arvore" x="908" y="135"/><use href="#arvore" x="1130" y="133"/>
+  <use href="#arvore" x="1218" y="131"/><use href="#arvore" x="1444" y="144"/>
+  <path d="M0 148q255 0 458 6t437 2q249-7 431-5t274-12v37H0Z"/>
+</svg>

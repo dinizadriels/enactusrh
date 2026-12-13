@@ -1,0 +1,153 @@
+.campus .application-dialog {
+  --gap: clamp(24px, 2.8vw, 38px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(1040px, 100% - 44px);
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 22px 90px -12px #16062978;
+  overflow: hidden;
+  font: 400 14px/1.5 var(--font-body);
+}
+html:has(.application-dialog[open]) { overflow: hidden; }
+.application-dialog::backdrop { background: #1b0c32a1; backdrop-filter: blur(5px); }
+.application-dialog .application-close {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--mauve);
+  color: var(--plum);
+}
+.application-dialog .application-close:hover { background: var(--plum); color: white; }
+.application-dialog button:disabled { opacity: .65; cursor: wait; }
+.application-body {
+  display: grid;
+  max-height: inherit;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.application-body > * {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.application-body .vacancy-details > * { flex: none; }
+.application-body .vacancy-details::after { flex: none; }
+.application-body form { padding: var(--gap); }
+.application-body form h3, .application-success h3 {
+  font: 800 clamp(23px, 2.1vw, 28px)/1.15 var(--font-heading);
+  letter-spacing: -.06em;
+  color: var(--plum);
+}
+.application-body form h3 { margin-right: 40px; }
+.application-body form h3 span, .application-success h3 span { color: var(--violet); }
+.application-body form > p { margin-top: 7px; color: var(--muted); font-size: 13px; }
+.application-body fieldset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  border: none;
+  margin: 21px 0 0;
+  padding: 0;
+}
+.application-body fieldset > * { grid-column: 1 / -1; }
+.application-field:has(input:is([type=email],[type=tel])) { grid-column: auto; }
+.application-field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.application-field label { font-size: 13px; font-weight: 650; }
+.application-field label span { color: var(--muted); font-weight: 450; }
+.application-field :is(input,textarea) {
+  border: 1px solid #cfc6d7;
+  border-radius: 11px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.application-field :is(input,textarea)::placeholder { color: #756b7e; opacity: 1; }
+.application-field :is(input,textarea):focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px #62239d20;
+}
+.application-consent { display: grid; grid-template-columns: 19px 1fr; gap: 5px 10px; align-items: start; }
+.application-consent input { cursor: pointer; accent-color: var(--violet); width: 19px; height: 19px; }
+.application-consent label { color: #52455b; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.application-consent small { grid-column: 2; }
+.application-body .application-field [aria-invalid=true] { border-color: #a52c42; }
+.application-error { color: #a52c42; font-size: 12px; }
+.application-failure { color: #8a1735; background: #fff0f2; border-radius: 10px; padding: 11px 14px; }
+.application-dialog .campus-button { min-height: 46px; padding: 11px 20px; gap: 9px; background: var(--plum); }
+.application-dialog .campus-button:enabled:hover { background: var(--violet); }
+.application-body .campus-button { margin-top: 4px; justify-self: end; }
+
+.campus .application-dialog:has(.application-success) { width: min(500px, 100% - 30px); }
+.application-success {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  max-height: inherit;
+  overflow-y: auto;
+  padding: 47px var(--gap) 34px;
+  outline: none;
+}
+.application-success > span {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 54% 46% 46% 54% / 48% 53% 47% 52%;
+  margin-bottom: 17px;
+  color: var(--plum);
+  background: var(--sun);
+}
+.application-success p { margin-top: 12px; color: var(--muted); text-wrap: pretty; min-width: 0; }
+.application-success p + p { font-size: 13px; }
+.application-success button { margin-top: 25px; }
+
+@media (min-width: 851px) and (max-height: 755px) {
+  .application-body form { padding-block: 22px; }
+  .application-body fieldset { gap: 12px 14px; margin-top: 17px; }
+}
+@media (max-width: 850px) {
+  .campus .application-dialog { width: min(590px, 100% - 28px); }
+  .application-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .application-body > * { overflow-y: visible; }
+  .application-body .vacancy-details { padding: var(--gap); }
+  .application-body .vacancy-details::after { display: none; }
+  .application-body .vacancy-details > span { max-width: calc(100% - 44px); }
+  .application-body .vacancy-details > p { margin: 0; }
+  .application-body .vacancy-details > h3 { margin-block: 16px 10px; }
+  .application-dialog .application-close { background: var(--paper); box-shadow: 0 1px 6px #2108372d; }
+  .application-dialog .application-close:hover { background: var(--sun); color: var(--plum); }
+}
+@media (max-width: 600px) {
+  .campus .application-dialog { --gap: 20px; }
+  .campus .application-dialog:has(.application-body) {
+    border-radius: 0;
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .application-body form { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .application-field :is(input,textarea) { font-size: 16px; }
+  .application-field:has(input:is([type=email],[type=tel])) { grid-column: 1 / -1; }
+  .application-body .campus-button { width: 100%; }
+}

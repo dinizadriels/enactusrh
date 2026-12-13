@@ -103,6 +103,6 @@ export async function deleteSession() {
 // ---------- Verificar Autenticação (redireciona se não autenticado) ----------
 export async function requireAuth(): Promise<SessionPayload> {
   const session = await getSession();
-  if (!session) redirect("/login");
+  if (!session) redirect("/auth");
   return session;
 }

@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat, Inter } from "next/font/google";
+import { InstallProvider } from "@/components/install-app";
+import { ServiceWorker } from "@/components/service-worker";
+import { HOME_TITLE, pageTitle } from "@/lib/page-title";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,15 +18,26 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#fcfaf4",
+};
+
 export const metadata: Metadata = {
+  applicationName: "RH Enactus",
+  appleWebApp: { capable: true, title: "RH Enactus", statusBarStyle: "default" },
   title: {
-    template: "%s | RH Enactus UniMetrocamp",
-    default: "RH Enactus UniMetrocamp | Portal de Gestão de Pessoas e Membros",
+    template: pageTitle("%s"),
+    default: HOME_TITLE,
   },
   description:
-    "Portal oficial de Recursos Humanos do Time Enactus UniMetrocamp Wyden. Mural de comunicados oficiais e pastas digitais de cada integrante do time.",
+    "Conheça o time Enactus da UniMetrocamp Wyden, em Campinas, e acompanhe os comunicados, a agenda e o processo seletivo.",
   icons: {
     icon: { url: "/logo-enactus-brasil.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
 };
 
@@ -40,7 +54,10 @@ export default function RootLayout({
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <InstallProvider>{children}</InstallProvider>
+        <ServiceWorker />
+      </body>
     </html>
   );
 }

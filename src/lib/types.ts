@@ -7,30 +7,17 @@ export type DepartmentType =
   | 'financeiro'
   | 'orientadores';
 
-export type MemberStatus = 'Ativo' | 'Trainee' | 'Licenciado' | 'Desligado';
+export const memberStatuses = ["Ativo", "Desligado"] as const;
+export type MemberStatus = typeof memberStatuses[number];
 
 export interface DocumentItem {
   id: number;
+  signed?: boolean;
   name: string;
   type: string;
   date: string;
   size: string;
   fileUrl?: string;
-}
-
-export interface FeedbackItem {
-  id?: number;
-  date: string;
-  author: string;
-  text: string;
-}
-
-export interface AttendanceInfo {
-  percentage: string;
-  present: number;
-  total: number;
-  courses?: number;
-  notes: string;
 }
 
 export interface Member {
@@ -58,8 +45,6 @@ export interface Member {
   linkedin: string;
   avatarClass?: string;
   documents: DocumentItem[];
-  feedbacks: FeedbackItem[];
-  attendance: AttendanceInfo;
 }
 
 export type ComunicadoCategory = 'geral' | 'urgentes' | 'cursos' | 'eventos';
@@ -83,20 +68,11 @@ export interface EventItem {
   title: string;
   day: string;
   month: string;
+  year?: number | null;
   timeLocation: string;
   tag: string;
   isUrgent: boolean;
   description: string;
-}
-
-export interface POPItem {
-  id: number;
-  code: string;
-  title: string;
-  responsible: string;
-  objective: string;
-  steps: string[];
-  documents: string;
 }
 
 export interface AuthUser {
@@ -107,6 +83,7 @@ export interface AuthUser {
 
 export interface RepositoryDocItem {
   id: number;
+  updatedAt?: string;
   title: string;
   description: string;
   meta: string;
@@ -114,14 +91,6 @@ export interface RepositoryDocItem {
   fileType: string;
   fileUrl?: string;
   linkUrl?: string;
-}
-
-export interface ProcessoEtapaItem {
-  id: number;
-  stepNumber: string;
-  title: string;
-  description: string;
-  order: number;
 }
 
 export interface ProcessoAreaItem {

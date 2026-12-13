@@ -1,0 +1,161 @@
+/* O selo de leitura também confirma a ação quando o aviso foi aberto pela faixa. */
+.notice-acknowledged {
+  position: fixed;
+  z-index: 110;
+  inset: auto 0 max(20px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 20px;
+  color: var(--paper);
+  background: var(--plum);
+  box-shadow: 0 8px 26px #30154b25;
+  pointer-events: none;
+  font: 600 14px/1.35 var(--font-body);
+}
+.notice-acknowledged svg { color: var(--sun); flex: none; }
+@media print { .notice-acknowledged { display: none; } }
+
+/* O botão usa ::after para tornar todo o comunicado clicável. O movimento é do cartão. */
+.campus .notice-open:active { scale: none; transform: none; translate: none; }
+.campus .campus-postcard a:active { scale: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes campus-rise { from { opacity: .25; translate: 0 9px; } }
+  @keyframes campus-ink { from { scale: 0 1; } }
+  @keyframes campus-stamp {
+    from { opacity: .25; scale: .72; rotate: -12deg; }
+    70% { scale: 1.06; rotate: 3deg; }
+  }
+  @keyframes campus-story { from { opacity: .3; translate: var(--slide, 12px) 0; } }
+  @keyframes campus-swing {
+    from { opacity: .45; rotate: calc(-1.8 * var(--tilt)); }
+    62% { rotate: calc(.45 * var(--tilt)); }
+  }
+  @keyframes campus-sheet { from { opacity: .35; translate: 0 5px; rotate: -.7deg; } }
+
+  /* Uma entrada curta. O fundo já aparece na primeira pintura. */
+  .portal-header-inner { animation: campus-rise var(--motion-base) var(--ease-out); }
+  .cover-copy > * { animation: campus-rise var(--motion-slow) var(--ease-out) backwards; }
+  .campus-cover h1 { animation-delay: 35ms; }
+  .cover-description { animation-delay: 70ms; }
+  .cover-actions { animation-delay: 105ms; }
+  .campus-cover h1 svg { animation: campus-ink var(--motion-slow) 155ms var(--ease-out) backwards; }
+  .portal-nav :is(a:active, a:focus-visible) .portal-nav-label::after { transform: scaleX(1); }
+
+  /* Os títulos e as ilustrações entram uma única vez, sem capturar a rolagem. */
+  .campus [data-arrived] :is(#team-title, .notice-heading, .agenda-heading, .recruitment-intro, .footer-columns) {
+    animation: campus-rise var(--motion-slow) var(--ease-out);
+  }
+  .campus [data-arrived] :is(.notice-heading, .recruitment-intro) h2 svg {
+    transform-origin: left;
+    animation: campus-ink var(--motion-slow) 85ms var(--ease-out) backwards;
+  }
+  .campus [data-arrived] :is(#team-title, #schedule-title) svg {
+    animation: campus-stamp var(--motion-slow) 55ms var(--ease-out) backwards;
+  }
+  .campus [data-arrived] :is(.agenda-desk, .area-folder) {
+    animation: campus-sheet var(--motion-slow) var(--ease-out);
+  }
+  .recruitment[data-arrived] .recruitment-intro h2::after {
+    animation: campus-rise var(--motion-slow) 100ms var(--ease-out) backwards;
+  }
+
+  /* Só as primeiras fotos no varal balançam ao entrar ou filtrar o time. */
+  .team[data-arrived] .team-list li:nth-child(-n+5) .team-print {
+    animation: campus-swing 430ms var(--ease-out) backwards;
+  }
+  .team[data-arrived] .team-list li:nth-child(2n) .team-print { animation-delay: 40ms; }
+  .team[data-arrived] .team-list li:nth-child(3n) .team-print { animation-delay: 65ms; }
+  .team-filters button span { transition: color var(--motion-fast); }
+  .team-filters [aria-pressed=true] span { animation: campus-stamp var(--motion-base) var(--ease-out); }
+  .campus button:enabled:hover .lucide-arrow-left { transform: translateX(-3px); }
+
+  /* Mural */
+  .strip-story { animation: campus-story var(--motion-base) var(--ease-out); }
+  .strip-story[data-direction="-1"] { --slide: -12px; }
+  .notice-strip a:hover svg { transform: rotate(0); }
+  .notice-search > svg, .notice-stamp { transition: transform var(--motion-base) var(--ease-out); }
+  .notice-search:focus-within > svg { transform: scale(1.1) rotate(-9deg); }
+  .notice-entry:is(:hover, :focus-within) .notice-stamp { transform: rotate(-5deg); }
+  .notice-entry h3 { transition: color var(--motion-fast); }
+  .notices[data-arrived] :is(.notice-poster, .notice-empty, .notice-entry:nth-child(-n+5)),
+  .notice-total > button, .notice-read { animation: campus-rise var(--motion-base) var(--ease-out); }
+  .notices :is(.notice-poster, .notice-entry) {
+    transition: scale var(--motion-fast) var(--ease-out);
+  }
+  .notices :is(.notice-poster, .notice-entry):has(.notice-open:active) { scale: .99; }
+  .notice-poster::before { animation: campus-stamp var(--motion-base) var(--ease-out); }
+  .notice-acknowledged {
+    animation: campus-rise var(--motion-base) var(--ease-out),
+      campus-fade var(--motion-fast) 2400ms var(--ease-in) reverse forwards;
+  }
+
+  /* Agenda. A grade acompanha a altura real de cada descrição. */
+  .agenda-panel {
+    transition: grid-template-rows var(--motion-base) var(--ease-out), visibility var(--motion-base);
+  }
+  .agenda-detail {
+    transition: padding-bottom var(--motion-base) var(--ease-out), opacity var(--motion-fast);
+  }
+  .agenda-panel[aria-hidden=true] .agenda-detail { opacity: 0; }
+  .schedule-date { transition: var(--transition); }
+  .agenda-event { animation: campus-rise var(--motion-base) var(--ease-out); }
+  .campus .agenda-calendar { transition: transform var(--motion-slow) var(--ease-out); }
+  .agenda-empty button > svg { animation: campus-stamp var(--motion-base) var(--ease-out); }
+
+  /* Troca de aba na pasta e abertura de uma área */
+  .area-folder > :is(ul, .vacancies-empty) {
+    animation: campus-sheet var(--motion-base) var(--ease-out);
+  }
+  .area-folder .folder-clip { transform-origin: top; transition: rotate var(--motion-base) var(--ease-out); }
+  .area-folder:has(.folder-tabs button:active) .folder-clip { rotate: -7deg; }
+  .vacancy-list strong { transition: color var(--motion-fast); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .area-folder details[open] p { animation: none; }
+    .area-folder details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size var(--motion-base) var(--ease-out), opacity var(--motion-fast),
+        content-visibility var(--motion-base) allow-discrete;
+    }
+    .area-folder details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+
+  /* Diálogos públicos */
+  @keyframes campus-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes campus-dim { to { opacity: 0; } }
+  @keyframes campus-dialog { from { opacity: .1; translate: 0 12px; scale: .985; } }
+  @keyframes campus-dismiss { to { opacity: 0; translate: 0 7px; scale: .99; } }
+  .campus #viewComunicadoModal, .application-dialog[open]::backdrop {
+    animation: campus-fade var(--motion-base) var(--ease-out);
+  }
+  .campus .notice-dialog, .campus .application-dialog[open] {
+    transition: none;
+    animation: campus-dialog var(--motion-base) var(--ease-out);
+  }
+  .campus #viewComunicadoModal[data-leaving], .application-dialog[data-leaving]::backdrop {
+    animation: campus-dim var(--motion-fast) var(--ease-in) forwards;
+  }
+  .campus [data-leaving] .notice-dialog, .campus .application-dialog[data-leaving] {
+    animation: campus-dismiss var(--motion-fast) var(--ease-in) forwards;
+  }
+  .campus [data-leaving] > * { pointer-events: none; }
+  .campus :is(.application-close, .notice-dialog-bar button):hover svg { transform: rotate(9deg); }
+  .application-field :is(input, textarea) { transition: border-color var(--motion-fast), box-shadow var(--motion-fast); }
+  .application-body .application-consent input:checked { animation: campus-stamp var(--motion-base) var(--ease-out); }
+  .application-error, .application-failure { animation: campus-rise var(--motion-base) var(--ease-out); }
+  .application-success { animation: campus-rise var(--motion-base) var(--ease-out); }
+  .application-success > span { animation: campus-stamp var(--motion-slow) var(--ease-out); }
+  .application-success svg path {
+    stroke-dasharray: 36;
+    animation: campus-check var(--motion-slow) 90ms var(--ease-out) backwards;
+  }
+  @keyframes campus-check { from { stroke-dashoffset: 36; } }
+}

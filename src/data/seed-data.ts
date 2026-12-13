@@ -2,9 +2,7 @@ import {
   Member,
   Comunicado,
   EventItem,
-  POPItem,
   RepositoryDocItem,
-  ProcessoEtapaItem,
   ProcessoAreaItem,
 } from "@/lib/types";
 
@@ -38,18 +36,7 @@ export const INITIAL_MEMBERS: Member[] = [
       { id: 102, name: "PDI_2026_Plano_Desenvolvimento.pdf", type: "PDI", date: "10/08/2026", size: "380 KB" },
       { id: 103, name: "Certificado_Lideranca_Enactus_2025.pdf", type: "Certificado", date: "18/12/2025", size: "512 KB" },
       { id: 104, name: "Avaliacao_Desempenho_Ciclo1_2026.pdf", type: "Avaliação 1:1", date: "05/07/2026", size: "190 KB" }
-    ],
-    feedbacks: [
-      { date: "14/08/2026", author: "Presidência", text: "Excelente condução dos processos seletivos e acolhimento dos novos voluntários. Alta capacidade empática, liderança servidora e organização impecável das pastas do time." },
-      { date: "10/03/2026", author: "Comitê Executivo", text: "Foco contínuo no bem-estar dos membros e engajamento dos voluntários nos projetos de extensão comunitária da UniMetrocamp." }
-    ],
-    attendance: {
-      percentage: "96%",
-      present: 24,
-      total: 25,
-      courses: 3,
-      notes: "Presença exemplar em todas as reuniões gerais e assembleias da diretoria."
-    }
+    ]
   }
 ];
 
@@ -179,100 +166,6 @@ export const INITIAL_EVENTS: EventItem[] = [
   }
 ];
 
-export const INITIAL_POPS: POPItem[] = [
-  {
-    id: 1,
-    code: "DOC-RH-01",
-    title: "Recrutamento & Seleção de Novos Enactors",
-    responsible: "Coordenação de Atração de Talentos & Gestão de Pessoas",
-    objective: "Padronizar o processo seletivo semestral do Time Enactus UniMetrocamp, garantindo transparência, alinhamento com a cultura da rede e diversidade de cursos.",
-    steps: [
-      "Planejamento das vagas abertas junto às diretorias de projetos e áreas operacionais;",
-      "Publicação do Edital do Processo Seletivo e abertura das inscrições online;",
-      "Triagem dos minicurrículos e confirmação de matrícula ativa na UniMetrocamp;",
-      "Aplicação da Dinâmica de Grupo prática para análise de trabalho em equipe e liderança;",
-      "Entrevista Individual 1:1 por competências comportamentais e disponibilidade de tempo;",
-      "Deliberação do comitê avaliador e envio dos comunicados de aprovação e feedbacks."
-    ],
-    documents: "Edital de R&S, Ficha de Inscrição, Matriz de Competências, Roteiro de Entrevista 1:1"
-  },
-  {
-    id: 2,
-    code: "DOC-RH-02",
-    title: "Onboarding & Boas-Vindas de Novos Membros",
-    responsible: "Diretoria de Recursos Humanos",
-    objective: "Garantir a acolhida estruturada, transmissão da missão e valores Enactus e integração ágil aos projetos comunitários.",
-    steps: [
-      "Coleta da assinatura formal do Termo de Adesão ao Voluntariado (Lei 9.608/98);",
-      "Criação e ativação da Pasta Digital Individual (Dossiê) do membro no sistema de RH;",
-      "Inclusão nos canais de comunicação oficiais (WhatsApp, Google Drive institucional);",
-      "Imersão de Boas-Vindas abordando a história da Enactus Brasil, ODS da ONU e governança;",
-      "Designação de um mentor ou padrinho para acompanhamento durante as primeiras 4 semanas."
-    ],
-    documents: "Termo de Voluntariado, Manual de Cultura & Ética, Apresentação Institucional de Integração"
-  },
-  {
-    id: 3,
-    code: "DOC-RH-03",
-    title: "Ciclo de Reuniões 1:1 e Gestão do PDI",
-    responsible: "Núcleo de Desenvolvimento Humano e Organizacional (DHO)",
-    objective: "Acompanhar a evolução pessoal e profissional do integrante, identificar pontos fortes, oportunidades de desenvolvimento e alinhar expectativas de entrega.",
-    steps: [
-      "Envio do calendário de agendamento prévio das sessões 1:1 (recorrência mensal/bimestral);",
-      "Preenchimento do formulário preparatório de autoavaliação e reflexão do voluntário;",
-      "Realização da reunião individual em ambiente seguro com escuta ativa e acolhimento;",
-      "Elaboração ou revisão do PDI (Plano de Desenvolvimento Individual) com metas SMART;",
-      "Registro dos pontos-chave, acordos de desenvolvimento e anexação na pasta individual do membro."
-    ],
-    documents: "Modelo Oficial de PDI, Guia de Perguntas 1:1, Matriz de Feedback Construtivo"
-  },
-  {
-    id: 4,
-    code: "DOC-RH-04",
-    title: "Assiduidade e Validação de Horas Complementares",
-    responsible: "Coordenação de Gente & Gestão",
-    objective: "Estabelecer as regras de apuração de frequência e os critérios para homologação de até 80 horas complementares por semestre na UniMetrocamp Wyden.",
-    steps: [
-      "Registro da lista de presença em todas as reuniões gerais, formações e eventos oficiais;",
-      "Auditoria das justificativas de ausência recebidas via formulário online em até 48 horas;",
-      "Cálculo do percentual de presença acumulado (mínimo obrigatório de 75% de assiduidade);",
-      "Conferência do Termo de Voluntariado assinado arquivado no dossiê digital do aluno;",
-      "Emissão e assinatura do Certificado de Extensão Universitária pelo RH e Professor Conselheiro."
-    ],
-    documents: "Formulário de Justificativa, Planilha de Frequência, Modelo de Certificado de Atividade Extensão"
-  },
-  {
-    id: 5,
-    code: "DOC-RH-05",
-    title: "Pesquisa Semestral de Clima Organizacional & eNPS",
-    responsible: "Recursos Humanos & Diretoria Executiva",
-    objective: "Mensurar o nível de satisfação, pertencimento, bem-estar e engajamento dos voluntários do time.",
-    steps: [
-      "Estruturação do questionário anônimo abordando liderança, comunicação e segurança psicológica;",
-      "Disparo da pesquisa com prazo de 7 dias e acompanhamento da taxa de adesão (>80%);",
-      "Análise quantitativa dos dados e cálculo do eNPS (Employee Net Promoter Score);",
-      "Apresentação do relatório consolidado e diagnósticos em reunião executiva de lideranças;",
-      "Construção conjunta e implementação do Plano de Ação de Melhorias de Clima."
-    ],
-    documents: "Questionário de Clima, Planilha de Tabulação eNPS, Apresentação de Resultados"
-  },
-  {
-    id: 6,
-    code: "DOC-RH-06",
-    title: "Offboarding & Encerramento de Ciclo",
-    responsible: "Diretoria de Recursos Humanos",
-    objective: "Conduzir processos de desligamento com respeito, capturar aprendizados para o time e garantir a transição de atividades sem descontinuidade dos projetos.",
-    steps: [
-      "Agendamento da entrevista de desligamento para escuta dos motivos e sugestões de melhoria;",
-      "Levantamento e homologação final das horas de voluntariado cumpridas até a data;",
-      "Emissão da declaração oficial de voluntariado e encerramento no dossiê digital;",
-      "Revogação dos acessos a e-mails e pastas confidenciais dos projetos;",
-      "Convite para inserção no grupo Alumni de ex-integrantes Enactus UniMetrocamp."
-    ],
-    documents: "Roteiro de Entrevista de Desligamento, Declaração de Tempo de Voluntariado, Checklist de Offboarding"
-  }
-];
-
 export const INITIAL_REPOSITORY_DOCS: RepositoryDocItem[] = [
   {
     id: 1,
@@ -321,30 +214,6 @@ export const INITIAL_REPOSITORY_DOCS: RepositoryDocItem[] = [
     meta: "PDF Informativo • 450 KB",
     icon: "fas fa-graduation-cap",
     fileType: "PDF",
-  },
-];
-
-export const INITIAL_PROCESSO_ETAPAS: ProcessoEtapaItem[] = [
-  {
-    id: 1,
-    stepNumber: "01",
-    title: "Inscrições Online",
-    description: "Preenchimento da ficha cadastral e envio de minicurrículo até 30/09.",
-    order: 1,
-  },
-  {
-    id: 2,
-    stepNumber: "02",
-    title: "Entrevista Individual",
-    description: "Bate papo com o RH (07 a 10/10).",
-    order: 2,
-  },
-  {
-    id: 3,
-    stepNumber: "03",
-    title: "Onboarding Trainee",
-    description: "Imersão de capacitação e integração nos projetos do time (17/10).",
-    order: 3,
   },
 ];
 

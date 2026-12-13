@@ -1,0 +1,355 @@
+.sign-page {
+  --paper: #fcfaf4;
+  --plum: #30154b;
+  --violet: #62239d;
+  --sun: #ffbf1b;
+  --line: #dfd7e7;
+  --lilac: #f3edf9;
+  --muted: #655771;
+  background: var(--paper);
+  color: var(--plum);
+  min-height: 100dvh;
+  padding: clamp(20px, 3.5vh, 40px) 0 clamp(40px, 6vw, 82px);
+  font: 400 15px/1.55 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.sign-page main, .sign-brand { width: min(1100px, 90%); margin-inline: auto; }
+.sign-page :is(a, button, article):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.sign-page button { color: inherit; font: inherit; transition: var(--transition); }
+.sign-page button:disabled { opacity: .5; cursor: not-allowed; }
+.sign-page svg { flex-shrink: 0; }
+.sign-progress, .sign-term, .sign-dock > button[type=button] { display: none; }
+.sign-brand > a { display: inline-flex; align-items: center; }
+.sign-brand, .sign-heading, .sign-date, .sign-campus,
+.sign-page h2, .sign-button, .sign-privacy, .sign-page .rh-btn, .sign-page .rh-icon {
+  display: flex;
+  align-items: center;
+}
+.sign-brand, .sign-heading { justify-content: space-between; gap: 16px; }
+.sign-brand .rh-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(23px, 2.4vw, 30px);
+  letter-spacing: -.075em;
+  color: var(--plum);
+}
+.sign-brand .rh-wordmark img { width: 1.28em; align-self: center; margin-right: .28em; transform: rotate(-4deg); }
+.sign-brand .rh-wordmark span { color: var(--sun); }
+.sign-campus { color: var(--muted); font-size: 13px; font-weight: 550; }
+.sign-campus svg { margin-right: 6px; color: var(--violet); }
+.sign-campus span { margin-left: .26em; }
+.sign-heading { margin-block: clamp(28px, 5.4vh, 62px) 34px; }
+.sign-page h1 { font: 800 clamp(38px, 4.1vw, 54px)/1.08 var(--font-heading); letter-spacing: -.076em; }
+.sign-heading em {
+  display: inline-block;
+  position: relative;
+  color: var(--violet);
+  font-size: 1.26em;
+  font-weight: 400;
+  line-height: .93;
+  letter-spacing: -.055em;
+  transform: rotate(-3deg);
+}
+.sign-heading em::after {
+  position: absolute;
+  content: "";
+  top: 98%;
+  left: -2%;
+  width: 106%;
+  height: .15em;
+  background: var(--sun);
+  clip-path: polygon(0 66%, 26% 20%, 68% 0, 93% 12%, 100% 37%, 66% 41%, 89% 66%, 52% 58%, 3% 100%);
+}
+.sign-date {
+  font-size: 13px;
+  padding: 10px 15px;
+  border-radius: 32px;
+  gap: .3em;
+  background: #fff0bf;
+  color: #4d320f;
+}
+.sign-date svg { margin-right: 4px; }
+.sign-date time { font-weight: 700; }
+.sign-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(355px, 1fr);
+  align-items: start;
+  gap: clamp(34px, 5vw, 68px);
+}
+.sign-page h2 { font: 760 clamp(19px, 1.7vw, 23px)/1.22 var(--font-heading); gap: 12px; letter-spacing: -.056em; }
+.sign-page h2 span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sun);
+  width: 36px;
+  height: 36px;
+  font: 800 14px/1 var(--font-heading);
+  letter-spacing: -.035em;
+}
+.sign-model {
+  --pad: clamp(22px, 2.3vw, 30px);
+  --page-height: clamp(320px, 51dvh, 650px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  padding: var(--pad);
+  min-width: 0;
+  box-shadow: 0 9px 0 -4px #eee7f6, 0 17px 35px -19px #30154b1c;
+}
+.sign-model h3 { margin-block: 18px 4px; font-weight: 700; font-size: 16px; line-height: 1.4; letter-spacing: -.02em; }
+.sign-model > p:not([role]), .sign-actions > section > p { color: var(--muted); }
+.sign-model > p:not([role]) { font-size: 14px; white-space: pre-line; }
+.sign-model > [role], .sign-page .rh-lib-viewer { margin-top: 16px; }
+.sign-model .rh-lib-viewer > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.sign-button, .sign-page .rh-btn, .sign-page .rh-icon {
+  justify-content: center;
+  gap: 8px;
+  font: 650 14px/1.3 var(--font-body);
+  letter-spacing: -.02em;
+  padding: 11px 19px;
+  min-height: 46px;
+  border-radius: 48px;
+  color: var(--plum);
+}
+.sign-page .rh-btn { font-size: 13px; padding: 9px 15px; min-height: 40px; }
+.sign-page .rh-btn:not(.secondary) { background: var(--lilac); color: var(--violet); }
+.sign-page .rh-btn.secondary { border: 1px solid var(--line); }
+.sign-page .rh-icon { width: 40px; min-height: 40px; padding: 0; }
+.sign-page .rh-icon:enabled:hover { background: #e8ddf5; }
+.sign-model .rh-pdf-pages {
+  background: radial-gradient(#4a186619 1px, transparent 1px) 0 0 / 15px 15px, var(--lilac);
+  margin: 20px calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  border: 0;
+  border-radius: 0 0 23px 23px;
+  overflow: hidden;
+}
+.sign-model .rh-pdf-pages > div { background: #ffffffb8; font-size: 12px; font-weight: 650; }
+.sign-model .rh-pdf-pages article { background: transparent; padding: 20px var(--pad); max-height: var(--page-height); }
+.sign-model .rh-pdf-pages:has([role=status]) { min-height: var(--page-height); }
+.sign-model > [role=status] { min-height: calc(var(--page-height) + 52px); }
+.sign-model .rh-pdf-pages article:focus-visible { outline-offset: -4px; }
+.sign-model .rh-pdf-pages canvas { max-width: 100%; box-shadow: 0 3px 12px #30154b1f; }
+.sign-actions { min-width: 0; padding-top: clamp(20px, 2.3vw, 30px); }
+.sign-actions section > p { margin-top: 14px; }
+.sign-actions strong { color: var(--plum); font-weight: 670; }
+.sign-out { width: fit-content; border: 1.5px solid var(--plum); margin-top: 17px; }
+.sign-tip { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; border-radius: 6px; }
+.sign-tip svg { color: var(--violet); margin-top: 2px; }
+.sign-actions section .sign-tip[data-highlight=true] {
+  color: var(--plum);
+  background: var(--lilac);
+  box-shadow: 0 0 0 7px var(--lilac);
+}
+.sign-actions form { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 25px; }
+.sign-actions form[data-ready=true] h2 span { color: white; background: var(--violet); }
+.sign-actions .rh-lib-drop {
+  display: flex;
+  align-items: center;
+  margin-top: 17px;
+  color: var(--violet);
+  background: #fff;
+  border: 1.5px dashed #a18bb9;
+  border-radius: 15px;
+}
+.sign-actions .rh-lib-drop:is(:hover, [data-over=true]) { background: var(--lilac); border-color: var(--violet); }
+.sign-actions .rh-lib-drop[data-over=true] * { pointer-events: none; }
+.sign-actions .rh-lib-drop > button:first-child {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  text-align: left;
+  font-size: 14px;
+}
+.sign-actions .rh-lib-drop small { margin-top: 1px; font-size: 13px; }
+.sign-actions .rh-lib-drop b { color: var(--violet); font-weight: 600; }
+.sign-actions .rh-lib-drop[data-attached=true] { border-style: solid; padding-right: 8px; }
+.sign-actions .rh-lib-drop:has([aria-invalid=true]) { border-color: #9f2340; background: #fff5f6; }
+.sign-actions .rh-lib-drop[data-attached=true] > button:first-child { justify-content: start; }
+.sign-actions .rh-icon.danger { flex-shrink: 0; color: #9f2340; }
+.sign-actions .rh-icon.danger:hover { background: #ffedf0; }
+.sign-page .rh-lib-error { margin-top: 8px; font-size: 13px; color: #9f2340; }
+.sign-warning { display: flex; align-items: flex-start; gap: 7px; }
+.sign-warning svg { margin-top: 2px; }
+.sign-page .sign-submit { width: 100%; margin-top: 14px; background: var(--plum); color: #fff; font-size: 15px; font-weight: 650; }
+.sign-page .sign-submit[aria-busy=true] { background: var(--violet); opacity: 1; cursor: wait; }
+.sign-page :is(.sign-submit:enabled, .sign-out, .rh-btn):hover { background: var(--violet); color: #fff; border-color: var(--violet); }
+.sign-privacy { justify-content: center; color: var(--muted); margin-top: 12px; gap: 6px; font-size: 12px; }
+.sign-page:has(.sign-notice) { background: var(--paper) url("/campinas.svg") center bottom / 100% auto no-repeat; }
+.sign-notice {
+  margin: clamp(58px, 14vh, 160px) auto 0;
+  max-width: 535px;
+  background: var(--paper);
+  border: 2px solid var(--plum);
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 25px;
+  box-shadow: 0 5px #c6a8e5, 0 7px var(--plum);
+  text-align: center;
+  color: var(--muted);
+}
+.sign-notice > svg { box-sizing: content-box; margin: 0 auto 16px; border-radius: 50%; padding: 15px; color: var(--plum); background: var(--sun); }
+.sign-notice h1 { font-size: clamp(30px, 3.25vw, 40px); letter-spacing: -.06em; color: var(--plum); outline: none; }
+.sign-notice h1 span { color: var(--violet); }
+.sign-notice p { margin-top: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign-heading, .sign-model, .sign-actions > section, .sign-actions > form, .sign-notice {
+    animation: sign-enter var(--motion-slow) var(--ease-out) backwards;
+  }
+  .sign-model { animation-delay: 30ms; }
+  .sign-actions > section { animation-delay: 60ms; }
+  .sign-actions > form { animation-delay: 90ms; }
+  .sign-heading em::after {
+    transform-origin: left;
+    animation: sign-underline var(--motion-slow) var(--ease-out) 85ms backwards;
+  }
+  .sign-actions form h2 span, .sign-tip {
+    transition: color var(--motion-fast), background-color var(--motion-base),
+      opacity var(--motion-base), box-shadow var(--motion-base);
+  }
+  .sign-out svg, .sign-submit svg { transition: transform var(--motion-base) var(--ease-out); }
+  .sign-warning { animation: sign-enter var(--motion-base) var(--ease-out); }
+  .sign-notice[role=status] > svg { animation: sign-seal var(--motion-slow) var(--ease-out); }
+  .sign-notice[role=status] > svg :is(path, polyline) {
+    stroke-dasharray: 32;
+    animation: sign-check var(--motion-slow) var(--ease-out) 85ms backwards;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sign-out:hover svg, .sign-submit:enabled:hover svg { transform: translate(2px, -2px); }
+}
+@keyframes sign-enter { from { opacity: .25; transform: translateY(8px); } }
+@keyframes sign-underline { from { transform: scaleX(0); } }
+@keyframes sign-seal {
+  from { transform: scale(.8); }
+  65% { transform: scale(1.04); }
+  to { transform: scale(1); }
+}
+@keyframes sign-check { from { stroke-dashoffset: 32; } }
+@media (max-width: 820px) {
+  .sign-brand, .sign-page main { width: min(590px, 91%); }
+  .sign-heading { flex-direction: column; align-items: start; gap: 22px; margin-block: 33px 24px; }
+  .sign-steps { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+  .sign-actions { padding-top: 0; }
+  .sign-page:has(.sign-notice) { background-size: auto min(43vh, 380px); }
+}
+/* As três etapas permanecem montadas. Voltar ao termo preserva o PDF escolhido. */
+@media screen and (max-width: 759px), screen and (pointer: coarse) and (max-height: 500px) {
+  .sign-page {
+    --edge: clamp(14px, 4.5vw, 25px);
+    --left: max(var(--edge), env(safe-area-inset-left));
+    --right: max(var(--edge), env(safe-area-inset-right));
+    padding: calc(9px + env(safe-area-inset-top)) var(--right)
+      calc(100px + env(safe-area-inset-bottom)) var(--left);
+  }
+  .sign-page:has(.sign-notice) { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+  .sign-notice { margin-top: clamp(36px, 12svh, 110px); padding: 27px 20px; }
+  .sign-brand, .sign-page main { width: min(100%, 550px); }
+  .sign-brand > a { min-height: 44px; }
+  .sign-brand .rh-wordmark { font-size: clamp(19px, 5.7vw, 24px); }
+  .sign-campus { font-size: 12px; }
+  .sign-campus span { display: none; }
+  .sign-campus svg { width: 14px; margin-right: 3px; }
+  .sign-heading { flex-direction: column; align-items: start; gap: 16px; margin: 18px 0 21px; }
+  .sign-heading h1 { font-size: clamp(25px, 7.6vw, 38px); }
+  .sign-date { font-size: 13px; padding: 6px 12px; }
+  .sign-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 18px;
+    background: #eee7f4;
+    border-radius: 17px;
+  }
+  .sign-progress button, .sign-dock > button[type=button] {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -.025em;
+    border: none;
+    border-radius: 13px;
+  }
+  .sign-progress button { font-size: clamp(12px, 3.5vw, 14px); }
+  .sign-progress button span {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    background: #dfd3ed;
+    color: var(--plum);
+    border-radius: 50%;
+    font-size: 12px;
+    transition: background-color var(--motion-fast);
+  }
+  .sign-progress [aria-current=step] { background: var(--plum); color: white; }
+  .sign-progress [aria-current=step] span { background: var(--sun); }
+
+  .sign-steps { display: block; }
+  .sign-steps:not([data-step=read]) .sign-model,
+  .sign-steps[data-step=read] .sign-actions,
+  .sign-steps[data-step=gov] form,
+  .sign-steps[data-step=send] .sign-actions > section { display: none; }
+  .sign-page h2 { font-size: clamp(19px, 5.2vw, 23px); outline: none; }
+  .sign-page h2 span { display: none; }
+  .sign-model, .sign-actions > section, .sign-actions form {
+    --pad: clamp(16px, 4.8vw, 24px);
+    margin: 0;
+    padding: var(--pad);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 -3px #eee7f6;
+    animation: rh-fade-in var(--motion-base) ease-out;
+  }
+  .sign-actions { padding-top: 0; }
+  .sign-actions .sign-term, .sign-model h3 {
+    display: block;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--violet);
+    line-height: 1.4;
+    margin-top: 11px;
+  }
+  .sign-model .rh-pdf-pages { border-radius: 0 0 19px 19px; margin-top: 16px; }
+  .sign-model .rh-pdf-pages article { padding: 12px; max-height: none; overflow: visible; }
+  .sign-model .rh-lib-viewer > div { gap: 8px; }
+  .sign-page .rh-btn { flex: 1; font-size: 13px; padding: 8px 5px; gap: 5px; min-height: 46px; }
+  .sign-page .rh-icon { min-height: 44px; width: 44px; }
+  .sign-page .rh-btn[download], .sign-out { background: var(--sun); color: var(--plum); border: 0; }
+  .sign-out { width: 100%; min-height: 52px; font-size: 15px; padding-inline: 9px; }
+  .sign-actions section .sign-tip { margin-top: 21px; }
+  .sign-actions .rh-lib-drop > button:first-child { min-height: 105px; gap: 10px; padding: 14px; }
+  .sign-actions .rh-lib-drop[data-attached=false] button { flex-direction: column; text-align: center; }
+  .sign-actions .rh-lib-drop strong { font-size: 15px; }
+  .sign-actions .rh-lib-drop small { font-size: 13px; }
+
+  .sign-dock {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    justify-content: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+    gap: 10px;
+    padding: 12px max(var(--right), 50% - 275px)
+      calc(12px + env(safe-area-inset-bottom)) max(var(--left), 50% - 275px);
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .sign-dock > button[type=button], .sign-dock .sign-submit { border-radius: 34px; min-height: 52px; margin: 0; }
+  .sign-dock .sign-submit { padding-inline: 8px; }
+  .sign-dock .sign-next[type=button] { background: var(--plum); color: white; font-size: 15px; gap: 10px; }
+  .sign-page :is(.sign-dock, .sign-progress) > button:focus-visible { outline-offset: 1px; }
+}
+@media screen and (max-height: 480px) and (max-width: 759px), screen and (pointer: coarse) and (max-height: 480px) {
+  .sign-page { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .sign-dock { position: static; padding: 0; margin-top: 22px; background: transparent; border: 0; }
+  .sign-model .rh-pdf-pages { margin-bottom: 0; }
+}

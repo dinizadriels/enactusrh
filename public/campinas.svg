@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -240 1600 840" fill="#30154b">
+  <title>Campinas — da Estação Cultura à UniMetrocamp</title>
+  <style>
+    .paper{fill:#fcfaf4}.sun{fill:#ffbf1b}.ink{fill:#30154b}.dark{fill:#512087}.violet{fill:#8052b8}.lilac{fill:#c3a8e3}
+    .stroke{stroke:#30154b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    @media(min-width:1750px){
+      #voo{transform:translate(220px,130px) scale(.85)}
+      #estacao{transform:translateY(90px) scale(.85)}
+      #faculdade{transform:translate(240px,90px) scale(.85)}
+    }
+    @media(min-width:660px) and (max-width:980px){
+      #faculdade{transform:translate(288px,108px) scale(.82)}
+      #voo{transform:translate(190px,-20px) scale(.88)}
+    }
+    @media(max-width:659.98px){
+      #estacao{transform:translateY(-276px) scale(1.46)}
+      #faculdade{transform:translate(-736px,-276px) scale(1.46)}
+      #voo{transform:translate(-453px,-199px) scale(1.23)}
+      #jardim{transform:translateY(-108px) scale(1,1.18)}
+      #bicicleta{display:none}
+    }
+  </style>
+  <defs>
+    <pattern id="reticula" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.15"/><circle cx="4.6" cy="4.6" r="1.15"/>
+    </pattern>
+    <pattern id="hachura" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M-1 9L9-1M7 9L9 7" fill="none" stroke="#30154b" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="janelas" width="14" height="13" patternUnits="userSpaceOnUse">
+      <path d="M3 2h6v6H3z" fill="#fcfaf4"/>
+    </pattern>
+    <g id="predios">
+      <path d="M0 135V71h14V36h27v24h15V18h9V9h20v9h9v70h8V61h22v74Z"/>
+      <path d="M18 39h18v39H18zM58 22h28v93H58zM101 68h18v34h-18z" fill="url(#janelas)"/>
+      <path d="M89 15V2m-68 31v-7" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <path id="nuvem" d="M0 31q10-12 34-10c8-11 22-16 36-10C84-7 121-1 128 20q25-3 30 7l27 4Z"/>
+    <path id="andorinha" d="M0 0Q15-1 25 9Q32 3 51 6Q34 9 26 17Q21 9 0 0Z"/>
+    <g id="janela" class="stroke">
+      <path d="M0 65V17a15 15 0 0 1 30 0v48Z" class="paper"/>
+      <path d="M5 64V18a10 10 0 0 1 20 0v46Z"/>
+      <path d="M7 21h16M15 10v53" stroke="#fdf7eb" stroke-width="2"/>
+      <path d="M-3 65h36v5H-3z" class="paper"/>
+    </g>
+    <g id="ala">
+      <path d="M0 14H286V139H0Z" class="lilac stroke"/>
+      <path d="M-5 12L25-36h232l34 48Z" class="violet stroke"/>
+      <path d="M-5 12L25-36h232l34 48Z" fill="url(#hachura)"/>
+      <path d="M0 21H286v12H0Z"/>
+      <path d="M-6 11H292v9H-6Z" class="paper stroke"/>
+      <use href="#janela" x="10" y="44"/><use href="#janela" x="57" y="44"/>
+      <use href="#janela" x="104" y="44"/><use href="#janela" x="151" y="44"/>
+      <use href="#janela" x="198" y="44"/><use href="#janela" x="245" y="44"/>
+      <path d="M0 123H286M0 128H286" class="stroke"/>
+    </g>
+    <g id="fronde">
+      <path d="M0 0C37-36 121-34 139 37C128 19 117 14 108 8l6 13-20-18 7 15L80-1l6 11L69-5l5 11-17-13 4 9-12-9Q24-9 0 0Z"/>
+    </g>
+    <g id="palmeira">
+      <path d="M-10 268C21 180 12 58-2 0L6-2C33 105 27 208 9 268Z"/>
+      <path d="M9 44l6 3m-3 15 6 3m-4 16 6 3m-6 14 6 3m-5 17 6 2m-6 19 5 3m-6 17 4 2m-6 19 5 2m-8 16 5 1" fill="none" stroke="#fcfaf4" stroke-width="2"/>
+      <use href="#fronde" transform="rotate(-42) scale(.81)"/>
+      <use href="#fronde" transform="rotate(-9) scale(.92)"/>
+      <use href="#fronde" transform="rotate(27) scale(.76)"/>
+      <use href="#fronde" transform="rotate(57) scale(.56)"/>
+      <use href="#fronde" transform="scale(-1,1) rotate(36) scale(.69)"/>
+      <use href="#fronde" transform="scale(-1,1) rotate(5) scale(.97)"/>
+      <use href="#fronde" transform="scale(-1,1) rotate(-29) scale(.8)"/>
+      <use href="#fronde" transform="scale(-1,1) rotate(-65) scale(.62)"/>
+    </g>
+    <g id="arvore">
+      <path d="M-64 0c-39-9-43-39-22-54-5-20 11-41 37-38 6-31 47-42 69-23 11-3 29 1 32 21 27-9 49 16 39 39 19 6 22 41-11 45-10 19-41 32-70 14-16 18-59 16-74-4Z" fill="currentColor"/>
+      <path d="M-65-1Q-85-2-95-23q16 4 22-7 13 15 34 2 10 12 27 4 17 6 20-8 9 10 25-4 16 8 21-8 18 0 26-13 20 4 22 21Q103-13 80-10Q58 20 10 4Q-28 27-65-1Z" fill="url(#reticula)" opacity=".45"/>
+      <path d="M-5 76L-3-7-51-60-9-25-17-77 1-18 12-97 9-39 56-82 8-22 6-7 65-40 6 2 9 76Z"/>
+      <path d="M-72-69l9 5m11-14 5-8m11 38-13 6m83-45 8-8m18 30 11-3M-4-103l-9-4" fill="none" stroke="#fcfaf4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="poste" class="stroke">
+      <path d="M-2 0h4v133h-4zM-5 112H5v23H-5zM-5 0l-6-26H11L5 0Z"/>
+      <path d="M-3-5l-3-17H6L3-5Z" class="sun" stroke="none"/>
+      <path d="M-14-26L0-34l14 8ZM0-34v-4"/>
+    </g>
+  </defs>
+
+  <!-- Horizonte, em dois planos -->
+  <g fill="#e9dff2" color="#e9dff2">
+    <path d="M0 412q167-59 392 53t520 55q215-66 406-37t282-10v127H0Z"/>
+    <use href="#predios" transform="translate(300 291) scale(1.31)"/>
+    <use href="#predios" transform="translate(418 394) scale(.78)"/>
+    <use href="#predios" transform="translate(967 459) scale(.7)"/>
+    <use href="#predios" transform="translate(1070 381) scale(.87)"/>
+    <use href="#predios" transform="translate(1164 307) scale(1.22)"/>
+  </g>
+  <g class="lilac" color="#c3a8e3">
+    <use href="#predios" transform="translate(355 371) scale(1.24)"/>
+    <use href="#predios" transform="translate(488 441) scale(.87)"/>
+    <use href="#predios" transform="translate(580 488) scale(.6)"/>
+    <use href="#predios" transform="translate(725 489) scale(.7)"/>
+    <use href="#predios" transform="translate(794 467) scale(.8)"/>
+    <use href="#predios" transform="translate(889 490) scale(.65)"/>
+    <use href="#predios" transform="translate(1030 438) scale(.86)"/>
+    <use href="#predios" transform="translate(1130 390) scale(1.1)"/>
+    <path d="M0 438Q270 385 551 505T1150 480T1600 470V600H0Z"/>
+  </g>
+  <path d="M0 461Q454 455 648 531Q761 581 986 503T1600 475V600H0Z" fill="#9062bf"/>
+  <path d="M487 537Q849 497 1261 539L1200 600H400Z" class="sun"/>
+  <path d="M497 546Q804 517 1214 540M707 553H838M815 565h186M641 542h33" stroke="#fcfaf4" fill="none" stroke-width="4"/>
+
+  <!-- Estação Cultura, Vila Industrial -->
+  <g id="estacao">
+    <circle cx="205" cy="253" r="141" class="sun"/>
+    <g class="paper">
+      <use href="#nuvem" transform="translate(242 183) scale(.84)"/>
+      <use href="#nuvem" transform="translate(10 224) scale(.75)"/>
+      <path d="M70 251h141v4H70zM264 223h100v3H264z"/>
+    </g>
+    <g class="ink">
+      <use href="#andorinha" transform="translate(370 154) rotate(-23) scale(.84)"/>
+      <use href="#andorinha" transform="translate(415 178) rotate(-5) scale(.54)"/>
+      <use href="#andorinha" transform="translate(351 119) rotate(-12) scale(.48)"/>
+    </g>
+    <use href="#ala" transform="translate(-132 369)"/>
+    <use href="#ala" transform="translate(250 385) skewY(5) scale(.76 .9)"/>
+    <g class="stroke">
+      <path d="M154 350V221H236V350Z" class="paper"/>
+      <path d="M231 222l21 7v124l-21-3Z" class="violet"/>
+      <path d="M151 225Q182 164 195 91Q210 159 241 225Z"/>
+      <path d="M195 91Q200 151 227 220H172Q187 182 195 91Z" class="violet"/>
+      <path d="M195 91Q197 158 205 219H174Z" fill="url(#hachura)" stroke="none"/>
+      <path d="M195 90v-30" fill="none"/>
+      <circle cx="195" cy="89" r="5" class="sun"/>
+      <path d="M146 223h99v9h-99zM156 300h80v8h-80z" class="paper"/>
+      <path d="M161 232v67m67-67v67m-74-89v-13m83 13v-13M153 214h84"/>
+      <circle cx="195" cy="265" r="26" class="sun"/>
+      <circle cx="195" cy="265" r="21" class="paper"/>
+      <path d="M195 248v3m0 28v3m-17-17h3m28 0h3m-26-8 9 8 13-9" fill="none"/>
+      <path d="M115 502V376L195 311 274 376V502Z" class="paper"/>
+      <path d="M274 376l24-3v135l-24-6Z" class="violet"/>
+      <path d="M195 308l24 3 79 62-24 3Z"/>
+      <path d="M112 375l83-72 87 72-5 7-82-65-81 65Z" class="sun"/>
+      <path d="M126 493V387l69-56 68 56v106Z" class="lilac"/>
+      <path d="M110 493H281M108 500H288M121 381v-18m147 18v-18"/>
+      <path d="M150 502v-45a45 45 0 0 1 90 0v45Z" class="paper"/>
+      <path d="M159 501v-44a36 36 0 0 1 72 0v44Z"/>
+      <path d="M168 502v-44h54v44M163 451h65m-33 0v-28m0 37v39m-23-67 12 18m34-18-12 18" stroke="#fcfaf4" fill="none"/>
+      <circle cx="195" cy="361" r="14" class="paper"/>
+      <circle cx="195" cy="361" r="7"/>
+      <path d="M129 382h132v22H129Z"/>
+      <text x="195" y="398" class="paper" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" letter-spacing="2" stroke="none">CAMPINAS</text>
+      <path d="M112 404h13v94h-13zm151 0h12v94h-12z" class="paper"/>
+      <path d="M77 501l357 8-394 36Z" class="violet"/>
+    </g>
+    <use href="#palmeira" transform="translate(20 274) scale(.9)"/>
+    <use href="#poste" transform="translate(294 388) scale(.94)"/>
+    <use href="#arvore" color="#ffbf1b" transform="translate(393 454) scale(.82)"/>
+    <use href="#arvore" color="#8052b8" transform="translate(464 481) scale(.6)"/>
+    <use href="#poste" transform="translate(521 446) scale(.63)"/>
+    <path d="M0 488L348 509 567 531 0 543Z"/>
+    <path d="M70 522L568 530" stroke="#fcfaf4" stroke-width="4"/>
+  </g>
+
+  <!-- Voo de papel -->
+  <g id="voo">
+    <path d="M1113 226c106-6 170-150 106-134-57 15 17 127 154 25" fill="none" stroke="#74459a" stroke-dasharray="9 9" stroke-linecap="round" stroke-width="3"/>
+    <g transform="translate(1356 66) rotate(-10)" class="stroke">
+      <path d="M0 16 123-12 43 83 35 41Z" class="sun"/>
+      <path d="M35 41 123-12 50 49 43 83Z" class="violet"/>
+      <path d="M50 49 123-12 91 72Z" class="sun"/>
+    </g>
+  </g>
+  <!-- Fachada envidraçada e marquise -->
+  <g id="faculdade">
+    <use href="#nuvem" transform="translate(1142 262) scale(1.34)" fill="#ebdff5"/>
+    <use href="#nuvem" transform="translate(1455 140) scale(.65)" fill="#ebdff5"/>
+    <g class="stroke">
+      <path d="M1193 312L1420 224 1610 261V520H1193Z" class="paper"/>
+      <path d="M1420 224l190 37v264l-190-19Z" class="lilac"/>
+      <path d="M1211 349l187-55v193l-187 10Z" class="violet"/>
+      <path d="M1211 426l139-118 48-14v28l-187 137Z" class="lilac" stroke="none"/>
+      <path d="M1211 468l187-137v10l-187 134Z" class="paper" stroke="none"/>
+      <path d="M1440 286l160 24v185l-160-2Z" class="violet"/>
+      <path d="M1222 344v137m21-145v145m25-149v155m27-168v165m30-169v170m33-184v188m-147-108 187-48m-187 80 187-36m-187 62 187-24M1440 330l159 20m-159 30 159 11m-159 39 159 8m-123-146v193m38-188v192m38-184v180" fill="none"/>
+      <path d="M1188 312l232-90v10l-232 88Z" class="paper"/>
+      <path d="M1209 319l190-69v35l-190 60Z" class="dark"/>
+      <path d="M1166 429l283-57 43 17-273 51Z"/>
+      <path d="M1166 417l283-57v16l-283 54Zm283-57 61 17v16l-61-17Z" class="paper"/>
+      <path d="M1183 427v77h13v-80ZM1264 410v100h16V407ZM1412 382v128h20V378Z" class="paper"/>
+      <path d="M1196 425v77l9 2v-76m75-20v98l10 3v-96m142-34v126l14 4V383"/>
+      <path d="M1215 449l182-28v80l-182 5Z" class="lilac"/>
+      <path d="M1308 442l74-10v69l-74 2Z"/>
+      <path d="M1331 440v62m26-65v65M1216 456l58-9" fill="none" stroke="#fcfaf4"/>
+    </g>
+    <text x="1218" y="339" class="paper" transform="rotate(-19 1218 339)" font-family="Arial, sans-serif" font-weight="bold" font-size="18" letter-spacing=".5">UNIMETROCAMP</text>
+    <path d="M1122 514l478-25v37l-470-3Z"/>
+    <path d="M1130 523l470-18" stroke="#fcfaf4" stroke-width="4"/>
+    <use href="#palmeira" transform="translate(1154 382) scale(.56)"/>
+    <use href="#arvore" color="#956cc7" transform="translate(1090 494) scale(.48)"/>
+    <use href="#arvore" color="#ffbf1b" transform="translate(1560 382) scale(1.65)"/>
+    <use href="#poste" transform="translate(1332 407) scale(.9)"/>
+  </g>
+
+  <!-- Calçada, bicicleta e jardim em primeiro plano -->
+  <g id="jardim">
+    <path d="M0 499Q200 505 370 523T724 579L542 615H0ZM1600 490Q1331 492 1188 528T813 602H1600Z" class="paper"/>
+    <path d="M0 539l478-2m778-6 344-9M292 521l217 5M1119 557l227-26" stroke="#30154b" stroke-width="3"/>
+    <g id="bicicleta" transform="translate(602 527) scale(.81)" fill="none" class="stroke">
+      <circle cx="0" cy="9" r="19"/><circle cx="62" cy="9" r="19"/>
+      <path d="M0 9l16-29 13 29H0Zm29 0 21-29H18m44 29L47-30h11M20-12l-5-14"/>
+      <path d="M9-28h14l-3 3H10ZM54-22h19l-2 10H57Z" class="ink"/>
+      <circle cx="29" cy="9" r="5" class="sun"/>
+      <path d="M29 9l4 8h4" stroke-width="2"/>
+    </g>
+    <g transform="translate(1218 501)" class="stroke">
+      <path d="M-29 32V0m58 32V0M-39 19h78v4h-78Z"/>
+      <path d="M-40 0h80v6h-80zm0 10h80v3h-80z" class="sun"/>
+    </g>
+    <path d="M0 470C149 463 189 520 394 551C573 578 804 559 949 560C1164 564 1323 489 1600 495V610H0Z" class="dark"/>
+    <g id="folhas" transform="translate(0 72) scale(.88)">
+      <path d="M-10 578V361Q30 374 57 459Q45 399 68 375Q118 409 96 486Q139 419 185 453Q170 479 135 497Q208 464 243 491Q214 531 157 525Q255 516 275 558Z"/>
+      <path d="M-7 394Q26 430 48 507M72 394Q93 453 69 506M163 460Q118 481 103 516M223 493Q161 508 145 529" fill="none" stroke="#9165c1" stroke-width="4"/>
+      <path d="M0 510Q79 469 148 535Q193 520 226 542Q267 530 311 550Q335 541 395 561Q460 547 504 583L0 612Z" class="dark"/>
+      <path d="M91 532q-53-7-46-36 37-4 46 36m13-5q-23-45 15-60 17 25-15 60m12 4q36-47 60-27-18 28-60 27m168 14q-24-8-17-27 18 1 17 27m4-3q5-34 33-30-4 20-33 30" class="sun"/>
+      <path d="M214 543q-6-54 30-58 12 23-30 58m14 0q43-32 60-9-27 18-60 9M0 521q49 0 92 41Q47 566 0 521Z" class="violet"/>
+    </g>
+    <use href="#folhas" transform="translate(1600 -30) scale(-1.12 1.05)"/>
+    <path d="M502 573q22-19 57-13l98 7m443 7q-58-32-194-11Z" class="dark"/>
+  </g>
+</svg>

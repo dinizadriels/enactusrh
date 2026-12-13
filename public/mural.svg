@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="#30154b">
+  <title>Ilustrações do mural da Enactus</title>
+  <defs>
+    <pattern id="pontos" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#30154b"/><circle cx="4.5" cy="4.5" r="1" fill="#30154b"/>
+    </pattern>
+    <path id="brilho" d="M0-13Q1-2 10 0Q1 2 0 13Q-1 2-10 0Q-1-2 0-13"/>
+  </defs>
+  <symbol id="megafone" viewBox="0 0 256 206">
+    <path fill="#8651bc" d="M256 52q-18-1-35 12C161 104 148 179 63 206h193Z"/>
+    <path fill="url(#pontos)" d="M256 52q-18-1-35 12C161 104 148 179 63 206h193Z"/>
+    <path fill="#b58add" d="M256 96q-39 19-65 54-33 45-68 56h133Z"/>
+    <path fill="#30154b" d="M256 165q-23-5-47 8c-29 14-55 30-104 33h151Z"/>
+    <g fill="#ffbf1b">
+      <path d="M60 25 35 3l-6 9 28 17ZM39 48 3 39 1 50l38 3ZM30 77 8 84l4 9 21-11Z"/>
+      <use href="#brilho" x="190" y="36"/>
+      <use href="#brilho" x="46" y="153"/>
+    </g>
+    <g fill="#fcfaf4">
+      <use href="#brilho" transform="translate(212 19) scale(.58)"/>
+      <use href="#brilho" transform="translate(68 167) scale(.54)"/>
+      <path d="M149 13l4-11 6 2-4 10zM232 79l7-13 6 5-10 9zM84 190l-2-5 18-7 2 7z"/>
+    </g>
+    <g transform="translate(6 1) scale(.945) rotate(24 139 108)" stroke="#30154b" stroke-width="3.8" stroke-linejoin="round">
+      <path d="M171 123h37l10 53q1 9-8 9h-17q-8 0-9-9Z" fill="#ffbf1b"/>
+      <path d="M199 136l7 47h-15l-12-48z" fill="#db8619" stroke="none"/>
+      <path d="M225 87h10q9 0 9 12v17q0 11-9 11h-12" fill="#c7a0ee"/>
+      <path d="M172 80h47q10 0 10 26t-10 27h-47z" fill="#ffbf1b"/>
+      <path d="M201 88h19" stroke="#ffe8a8" stroke-linecap="round"/>
+      <path d="M219 120h-45M209 126h-28" stroke-width="2.5"/>
+      <path d="M90 34q40 35 102 45-12 27 0 56-63 7-102 44Z" fill="#fff7e1"/>
+      <path d="M102 128q32 2 81-12l6 17q-54 6-91 37Z" fill="#c8a6eb" stroke="none"/>
+      <path d="M102 133q29 0 81-13l6 13q-51 7-91 37Z" fill="url(#pontos)" stroke="none"/>
+      <path d="M171 74q-9 33 1 64l25-2q-10-28 0-59Z" fill="#8550bd"/>
+      <path d="M180 80q-5 28 1 51" fill="none" stroke="#ceb2eb" stroke-width="3"/>
+      <ellipse cx="89" cy="106" rx="44" ry="75" fill="#ffbf1b"/>
+      <ellipse cx="86" cy="106" rx="34" ry="63" fill="#4a206d"/>
+      <path d="M84 46Q42 90 78 165C46 146 47 57 84 46Z" fill="#30154b" stroke="none"/>
+      <path d="M88 86q16 2 29-5 5 23 0 51-12-5-29-6Z" fill="#f9e9ff"/>
+      <ellipse cx="88" cy="106" rx="10" ry="20" fill="#b78ae0"/>
+      <path d="M73 51q-13 13-16 39" fill="none" stroke="#8d54bf" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="caderno" viewBox="0 0 80 80">
+    <g transform="rotate(-11 40 40)" stroke="#30154b" stroke-width="2.6" stroke-linejoin="round">
+      <path fill="#8551bd" d="M18 13h46v58H18q-7-1-7-8V21Z"/>
+      <path fill="#fff9ec" d="M17 56h45v12H17q-10-6 0-12Z"/>
+      <path fill="#ffbf1b" d="M19 8h45v49H19q-6 0-8 6V16q0-8 8-8Z"/>
+      <path d="M21 9v48M17 63h38" stroke-width="1.7"/>
+      <path fill="#fff9ec" d="M30 19h25v15H30z"/>
+      <path d="M35 25h15m-15 4h9" stroke-width="1.8"/>
+      <path d="M40 59v12l5-4 5 4V59" fill="#ad80da"/>
+    </g>
+    <use href="#brilho" transform="translate(67 12) scale(.73)" fill="#592686"/>
+  </symbol>
+
+  <symbol id="calendario" viewBox="0 0 80 80">
+    <g transform="rotate(8 40 40)" stroke="#30154b" stroke-width="2.7" stroke-linejoin="round">
+      <rect x="11" y="16" width="60" height="54" rx="5" fill="#b99bdf"/>
+      <rect x="9" y="13" width="60" height="53" rx="5" fill="#fff9ec"/>
+      <path d="M9 30V18q0-5 5-5h50q5 0 5 5v12Z" fill="#ffbf1b"/>
+      <path d="M23 7v12M39 7v12M55 7v12" stroke-width="5" stroke-linecap="round"/>
+      <path stroke="#8154ad" d="M18 41h6m7 0h6m-19 10h6m7 0h6"/>
+      <path fill="#ffbf1b" d="M53 35l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="carta" viewBox="0 0 80 80">
+    <g transform="rotate(-7 40 40)" stroke="#30154b" stroke-width="2.7" stroke-linejoin="round">
+      <path d="M7 33 40 8l33 25v35H7z" fill="#8855b5"/>
+      <path fill="#fff9ec" d="M18 15h44v45H18z"/>
+      <path stroke="#7546a1" d="M26 26h28m-28 6h28m-28 6h18" stroke-width="2"/>
+      <path fill="#ffcb44" d="M7 32l33 22 33-22v34H7Z"/>
+      <path fill="#ffb915" d="M7 67l33-22 33 22Z"/>
+    </g>
+    <use href="#brilho" transform="translate(66 10) scale(.64)" fill="#592686"/>
+  </symbol>
+
+  <symbol id="sino" viewBox="0 0 80 80">
+    <g transform="rotate(15 40 40)" stroke="#30154b" stroke-width="3" stroke-linecap="round">
+      <circle cx="40" cy="59" r="10" fill="#fff8e0"/>
+      <circle cx="40" cy="16" r="6" fill="#ffcb44"/>
+      <path d="M11 58q0-4 4-7 5-5 5-15a20 20 0 0 1 40 0q0 10 5 15 4 3 4 7Z" fill="#ffbf1b"/>
+      <path d="M15 51h50M9 28l-5-2m13-8-4-5m58 15 5-2m-13-8 4-5"/>
+      <path d="M40 26v11m0 7v.1" stroke-width="5"/>
+    </g>
+  </symbol>
+</svg>

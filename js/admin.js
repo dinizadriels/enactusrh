@@ -1,7 +1,6 @@
 // ==========================================================================
 // RH ENACTUS UNIMETROCAMP - PAINEL ADMINISTRATIVO DE GESTÃO DO RH
-// Lógica de Autenticação, CRUD e Gestão de Integrantes, Dossiês, Comunicados,
-// Cronograma de Eventos e Procedimentos Operacionais Padrão (POP do RH).
+// Lógica de autenticação e gestão de integrantes, documentos, comunicados e eventos.
 // ==========================================================================
 
 // 1. DADOS INICIAIS / SEEDS DE APOIO CASO O LOCALSTORAGE ESTEJA VAZIO
@@ -65,100 +64,6 @@ const DEFAULT_EVENTS = [
     tag: "Certificação UniMetrocamp",
     isUrgent: false,
     description: "Auditoria final das pastas e envio das declarações de até 80h para a secretaria acadêmica da UniMetrocamp Wyden."
-  }
-];
-
-const DEFAULT_POPS = [
-  {
-    id: 1,
-    code: "DOC-RH-01",
-    title: "Recrutamento & Seleção de Novos Enactors",
-    responsible: "Coordenação de Atração de Talentos & Gestão de Pessoas",
-    objective: "Padronizar o processo seletivo semestral do Time Enactus UniMetrocamp, garantindo transparência, alinhamento com a cultura da rede e diversidade de cursos.",
-    steps: [
-      "Planejamento das vagas abertas junto às diretorias de projetos e áreas operacionais;",
-      "Publicação do Edital do Processo Seletivo e abertura das inscrições online;",
-      "Triagem dos minicurrículos e confirmação de matrícula ativa na UniMetrocamp;",
-      "Aplicação da Dinâmica de Grupo prática para análise de trabalho em equipe e liderança;",
-      "Entrevista Individual 1:1 por competências comportamentais e disponibilidade de tempo;",
-      "Deliberação do comitê avaliador e envio dos comunicados de aprovação e feedbacks."
-    ],
-    documents: "Edital de R&S, Ficha de Inscrição, Matriz de Competências, Roteiro de Entrevista 1:1"
-  },
-  {
-    id: 2,
-    code: "DOC-RH-02",
-    title: "Onboarding & Boas-Vindas de Novos Membros",
-    responsible: "Diretoria de Recursos Humanos",
-    objective: "Garantir a acolhida estruturada, transmissão da missão e valores Enactus e integração ágil aos projetos comunitários.",
-    steps: [
-      "Coleta da assinatura formal do Termo de Adesão ao Voluntariado (Lei 9.608/98);",
-      "Criação e ativação da Pasta Digital Individual (Dossiê) do membro no sistema de RH;",
-      "Inclusão nos canais de comunicação oficiais (WhatsApp, Google Drive institucional);",
-      "Imersão de Boas-Vindas abordando a história da Enactus Brasil, ODS da ONU e governança;",
-      "Designação de um mentor ou padrinho para acompanhamento durante as primeiras 4 semanas."
-    ],
-    documents: "Termo de Voluntariado, Manual de Cultura & Ética, Apresentação Institucional de Integração"
-  },
-  {
-    id: 3,
-    code: "DOC-RH-03",
-    title: "Ciclo de Reuniões 1:1 e Gestão do PDI",
-    responsible: "Núcleo de Desenvolvimento Humano e Organizacional (DHO)",
-    objective: "Acompanhar a evolução pessoal e profissional do integrante, identificar pontos fortes, oportunidades de desenvolvimento e alinhar expectativas de entrega.",
-    steps: [
-      "Envio do calendário de agendamento prévio das sessões 1:1 (recorrência mensal/bimestral);",
-      "Preenchimento do formulário preparatório de autoavaliação e reflexão do voluntário;",
-      "Realização da reunião individual em ambiente seguro com escuta ativa e acolhimento;",
-      "Elaboração ou revisão do PDI (Plano de Desenvolvimento Individual) com metas SMART;",
-      "Registro dos pontos-chave, acordos de desenvolvimento e anexação na pasta individual do membro."
-    ],
-    documents: "Modelo Oficial de PDI, Guia de Perguntas 1:1, Matriz de Feedback Construtivo"
-  },
-  {
-    id: 4,
-    code: "DOC-RH-04",
-    title: "Assiduidade e Validação de Horas Complementares",
-    responsible: "Coordenação de Gente & Gestão",
-    objective: "Estabelecer as regras de apuração de frequência e os critérios para homologação de até 80 horas complementares por semestre na UniMetrocamp Wyden.",
-    steps: [
-      "Registro da lista de presença em todas as reuniões gerais, formações e eventos oficiais;",
-      "Auditoria das justificativas de ausência recebidas via formulário online em até 48 horas;",
-      "Cálculo do percentual de presença acumulado (mínimo obrigatório de 75% de assiduidade);",
-      "Conferência do Termo de Voluntariado assinado arquivado no dossiê digital do aluno;",
-      "Emissão e assinatura do Certificado de Extensão Universitária pelo RH e Professor Conselheiro."
-    ],
-    documents: "Formulário de Justificativa, Planilha de Frequência, Modelo de Certificado de Atividade Extensão"
-  },
-  {
-    id: 5,
-    code: "DOC-RH-05",
-    title: "Pesquisa Semestral de Clima Organizacional & eNPS",
-    responsible: "Recursos Humanos & Diretoria Executiva",
-    objective: "Mensurar o nível de satisfação, pertencimento, bem-estar e engajamento dos voluntários do time.",
-    steps: [
-      "Estruturação do questionário anônimo abordando liderança, comunicação e segurança psicológica;",
-      "Disparo da pesquisa com prazo de 7 dias e acompanhamento da taxa de adesão (>80%);",
-      "Análise quantitativa dos dados e cálculo do eNPS (Employee Net Promoter Score);",
-      "Apresentação do relatório consolidado e diagnósticos em reunião executiva de lideranças;",
-      "Construção conjunta e implementação do Plano de Ação de Melhorias de Clima."
-    ],
-    documents: "Questionário de Clima, Planilha de Tabulação eNPS, Apresentação de Resultados"
-  },
-  {
-    id: 6,
-    code: "DOC-RH-06",
-    title: "Offboarding & Encerramento de Ciclo",
-    responsible: "Diretoria de Recursos Humanos",
-    objective: "Conduzir processos de desligamento com respeito, capturar aprendizados para o time e garantir a transição de atividades sem descontinuidade dos projetos.",
-    steps: [
-      "Agendamento da entrevista de desligamento para escuta dos motivos e sugestões de melhoria;",
-      "Levantamento e homologação final das horas de voluntariado cumpridas até a data;",
-      "Emissão da declaração oficial de voluntariado e encerramento no dossiê digital;",
-      "Revogação dos acessos a e-mails e pastas confidenciais dos projetos;",
-      "Convite para inserção no grupo Alumni de ex-integrantes Enactus UniMetrocamp."
-    ],
-    documents: "Roteiro de Entrevista de Desligamento, Declaração de Tempo de Voluntariado, Checklist de Offboarding"
   }
 ];
 
@@ -246,15 +151,6 @@ const DEFAULT_MEMBERS = [
       { id: 901, name: "Termo_Aconselhamento_Docente_2026.pdf", type: "Contrato / Termo", date: "10/02/2026", size: "290 KB" },
       { id: 902, name: "Ata_Homologacao_Enactus_Brasil.pdf", type: "Ofício", date: "15/03/2026", size: "340 KB" }
     ],
-    feedbacks: [
-      { date: "10/08/2026", author: "Liderança Estudantil", text: "Orientação pedagógica exemplar, articulação com a coordenação acadêmica UniMetrocamp e mentoria estratégica dos projetos de extensão." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 12,
-      total: 12,
-      notes: "Acompanhamento acadêmico e mentoria contínua da equipe."
-    }
   },
   {
     id: 1,
@@ -278,16 +174,6 @@ const DEFAULT_MEMBERS = [
       { id: 103, name: "Certificado_Lideranca_Enactus_2025.pdf", type: "Certificado", date: "18/12/2025", size: "512 KB" },
       { id: 104, name: "Avaliacao_Desempenho_Ciclo1_2026.pdf", type: "Avaliação 1:1", date: "05/07/2026", size: "190 KB" }
     ],
-    feedbacks: [
-      { date: "14/08/2026", author: "Presidência", text: "Excelente condução dos processos seletivos e acolhimento dos novos voluntários. Alta capacidade empática, liderança servidora e organização impecável das pastas do time." },
-      { date: "10/03/2026", author: "Comitê Executivo", text: "Foco contínuo no bem-estar dos membros e engajamento dos voluntários nos projetos de extensão comunitária da UniMetrocamp." }
-    ],
-    attendance: {
-      percentage: "96%",
-      present: 24,
-      total: 25,
-      notes: "Presença exemplar em todas as reuniões gerais e assembleias da diretoria."
-    }
   },
   {
     id: 2,
@@ -311,15 +197,6 @@ const DEFAULT_MEMBERS = [
       { id: 203, name: "Relatorio_Anual_Enactus_Brasil.pdf", type: "Relatório de Gestão", date: "15/07/2026", size: "1.2 MB" },
       { id: 204, name: "PDI_Executivo_2026.pdf", type: "PDI", date: "20/02/2026", size: "310 KB" }
     ],
-    feedbacks: [
-      { date: "20/07/2026", author: "Prof. Conselheiro UniMetrocamp", text: "Visão estratégica sólida e alinhamento exemplar com a rede internacional Enactus. Liderança inspiradora e articulação institucional exemplar." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 25,
-      total: 25,
-      notes: "100% de frequência em todas as reuniões executivas e gerais."
-    }
   },
   {
     id: 3,
@@ -342,15 +219,6 @@ const DEFAULT_MEMBERS = [
       { id: 302, name: "Canvas_Social_Projeto_EcoRenda.pdf", type: "Projeto", date: "04/05/2026", size: "890 KB" },
       { id: 303, name: "Avaliacao_1a1_DHO_Beatriz.pdf", type: "Avaliação 1:1", date: "18/06/2026", size: "180 KB" }
     ],
-    feedbacks: [
-      { date: "19/06/2026", author: "Diretoria de RH", text: "Excelente trabalho em campo junto às comunidades atendidas. Demonstra grande habilidade analítica na mensuração dos indicadores sociais." }
-    ],
-    attendance: {
-      percentage: "92%",
-      present: 23,
-      total: 25,
-      notes: "Excelente frequência, com pontualidade e engajamento constante."
-    }
   },
   {
     id: 4,
@@ -373,15 +241,6 @@ const DEFAULT_MEMBERS = [
       { id: 402, name: "Manual_Identidade_Visual_UniMetrocamp.pdf", type: "Manual", date: "12/04/2025", size: "2.4 MB" },
       { id: 403, name: "PDI_Marketing_Criativo.pdf", type: "PDI", date: "15/03/2026", size: "290 KB" }
     ],
-    feedbacks: [
-      { date: "05/08/2026", author: "Diretoria de RH", text: "Criatividade marcante e rigoroso alinhamento com a identidade visual da Enactus Brasil. Excelente produção de conteúdo para atração de talentos." }
-    ],
-    attendance: {
-      percentage: "88%",
-      present: 22,
-      total: 25,
-      notes: "Presença constante e grande dedicação às campanhas de divulgação."
-    }
   },
   {
     id: 5,
@@ -404,15 +263,6 @@ const DEFAULT_MEMBERS = [
       { id: 502, name: "Matriz_Competencias_Enactus.xlsx", type: "Ferramenta RH", date: "11/05/2026", size: "150 KB" },
       { id: 503, name: "PDI_Desenvolvimento_Mariana.pdf", type: "PDI", date: "12/03/2026", size: "270 KB" }
     ],
-    feedbacks: [
-      { date: "02/07/2026", author: "Camilly Meira (Dir. RH)", text: "Maturidade admirável na condução das dinâmicas e entrevistas com candidatos. Proativa, solícita e atenta aos detalhes de cada integrante." }
-    ],
-    attendance: {
-      percentage: "96%",
-      present: 24,
-      total: 25,
-      notes: "Compromisso diário com a área de Recursos Humanos."
-    }
   },
   {
     id: 6,
@@ -435,15 +285,6 @@ const DEFAULT_MEMBERS = [
       { id: 602, name: "Prestacao_Contas_Semestral_2026.pdf", type: "Financeiro", date: "30/06/2026", size: "650 KB" },
       { id: 603, name: "PDI_Financas_Estrategicas.pdf", type: "PDI", date: "18/02/2026", size: "300 KB" }
     ],
-    feedbacks: [
-      { date: "12/07/2026", author: "Presidência", text: "Excelente rigor orçamentário e integridade contábil. Suporte indispensável na viabilização dos recursos para projetos." }
-    ],
-    attendance: {
-      percentage: "92%",
-      present: 23,
-      total: 25,
-      notes: "Participação regular e assídua."
-    }
   },
   {
     id: 7,
@@ -466,15 +307,6 @@ const DEFAULT_MEMBERS = [
       { id: 702, name: "Plano_Onboarding_Trainee.pdf", type: "Integração", date: "10/03/2026", size: "180 KB" },
       { id: 703, name: "PDI_Inicial_Carreira.pdf", type: "PDI", date: "25/04/2026", size: "260 KB" }
     ],
-    feedbacks: [
-      { date: "15/06/2026", author: "Mariana Costa (RH)", text: "Adaptação exemplar à rotina da Enactus UniMetrocamp. Grande entusiasmo para colaborar e facilidade para absorver novos conhecimentos." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 15,
-      total: 15,
-      notes: "100% de frequência no ciclo de formação para novos trainees."
-    }
   },
   {
     id: 8,
@@ -497,15 +329,6 @@ const DEFAULT_MEMBERS = [
       { id: 802, name: "Doc_Tecnica_App_Comunitario.pdf", type: "Projeto", date: "14/05/2026", size: "1.1 MB" },
       { id: 803, name: "PDI_Desenvolvimento_Tech.pdf", type: "PDI", date: "01/03/2026", size: "295 KB" }
     ],
-    feedbacks: [
-      { date: "22/06/2026", author: "Beatriz Silva (Ger. Projetos)", text: "Habilidade fantástica em converter necessidades sociais em tecnologia acessível. Ótimo trabalho em equipe com as demais áreas." }
-    ],
-    attendance: {
-      percentage: "90%",
-      present: 20,
-      total: 22,
-      notes: "Frequência consistente e compromisso com as entregas."
-    }
   }
 ];
 
@@ -555,21 +378,6 @@ const AdminStorage = {
   },
   saveEvents: (events) => {
     localStorage.setItem("rh_enactus_events", JSON.stringify(events));
-  },
-  getPOPs: () => {
-    try {
-      const data = localStorage.getItem("rh_enactus_pops");
-      if (!data) {
-        localStorage.setItem("rh_enactus_pops", JSON.stringify(DEFAULT_POPS));
-        return DEFAULT_POPS;
-      }
-      return JSON.parse(data);
-    } catch (e) {
-      return DEFAULT_POPS;
-    }
-  },
-  savePOPs: (pops) => {
-    localStorage.setItem("rh_enactus_pops", JSON.stringify(pops));
   }
 };
 
@@ -579,7 +387,6 @@ let adminState = {
   members: [],
   comunicados: [],
   events: [],
-  pops: [],
   selectedDossierMemberId: null,
   
   // Filtros
@@ -590,8 +397,7 @@ let adminState = {
   comunicadoSearch: "",
   comunicadoCatFilter: "todos",
   
-  eventSearch: "",
-  popSearch: ""
+  eventSearch: ""
 };
 
 // 4. INICIALIZAÇÃO AO CARREGAR O DOCUMENTO
@@ -615,7 +421,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDossierTab();
   renderComunicadosTab();
   renderEventsTab();
-  renderPopsTab();
 
   // Listeners de Busca e Filtros
   initSearchAndFilterListeners();
@@ -667,7 +472,6 @@ function loadAllData() {
   adminState.members = AdminStorage.getMembers();
   adminState.comunicados = AdminStorage.getComunicados();
   adminState.events = AdminStorage.getEvents();
-  adminState.pops = AdminStorage.getPOPs();
 
   if (adminState.members.length > 0 && !adminState.selectedDossierMemberId) {
     adminState.selectedDossierMemberId = adminState.members[0].id;
@@ -712,30 +516,25 @@ function initMetrics() {
   const activeMembers = adminState.members.filter(m => m.status === "Ativo" || m.status === "Trainee").length;
   const totalComs = adminState.comunicados.length;
   const totalEvents = adminState.events.length;
-  const totalPops = adminState.pops.length;
 
   const elMembers = document.getElementById("metricTotalMembers");
   const elComs = document.getElementById("metricTotalComs");
   const elEvents = document.getElementById("metricTotalEvents");
-  const elPops = document.getElementById("metricTotalPops");
 
   if (elMembers) elMembers.textContent = activeMembers;
   if (elComs) elComs.textContent = totalComs;
   if (elEvents) elEvents.textContent = totalEvents;
-  if (elPops) elPops.textContent = totalPops;
 
   // Atualizar contadores das abas
   const pillMembers = document.getElementById("tabCountMembers");
   const pillDossiers = document.getElementById("tabCountDossiers");
   const pillComs = document.getElementById("tabCountComs");
   const pillEvents = document.getElementById("tabCountEvents");
-  const pillPops = document.getElementById("tabCountPops");
 
   if (pillMembers) pillMembers.textContent = totalMembers;
   if (pillDossiers) pillDossiers.textContent = totalMembers;
   if (pillComs) pillComs.textContent = totalComs;
   if (pillEvents) pillEvents.textContent = totalEvents;
-  if (pillPops) pillPops.textContent = totalPops;
 }
 
 // Controle de Navegação das Abas
@@ -817,7 +616,6 @@ function renderIntegrantesTab() {
     const initials = m.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
     const statusClass = `badge-status-${(m.status || 'ativo').toLowerCase()}`;
     const docsCount = m.documents ? m.documents.length : 0;
-    const attendancePct = m.attendance ? m.attendance.percentage : '100%';
 
     return `
       <tr>
@@ -838,13 +636,12 @@ function renderIntegrantesTab() {
           <div style="font-size:0.72rem; color:var(--color-muted);">${m.semester || ''}</div>
         </td>
         <td>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--status-success);"><i class="fas fa-check-circle"></i> ${attendancePct}</div>
           <div style="font-size:0.72rem; color:var(--color-muted);">${docsCount} documento(s)</div>
         </td>
         <td>
           <div class="admin-table-actions">
-            <button class="btn-action-sm btn-action-dossier" onclick="openMemberDossier(${m.id})" title="Abrir Dossiê do Integrante">
-              <i class="fas fa-folder-open"></i> Dossiê
+            <button class="btn-action-sm btn-action-dossier" onclick="openMemberDossier(${m.id})" title="Ver documentos do integrante">
+              <i class="fas fa-folder-open"></i> Documentos
             </button>
             <button class="btn-action-sm btn-action-edit" onclick="openMemberModal(${m.id})" title="Editar Integrante">
               <i class="fas fa-edit"></i>
@@ -945,7 +742,7 @@ function saveMemberForm(e) {
     const memberId = parseInt(idVal, 10);
     const index = adminState.members.findIndex(m => m.id === memberId);
     if (index !== -1) {
-      // Preservar documentos, feedbacks e assiduidade
+      // Preservar documentos
       const existing = adminState.members[index];
       adminState.members[index] = {
         ...existing,
@@ -968,19 +765,6 @@ function saveMemberForm(e) {
           size: "240 KB"
         }
       ],
-      feedbacks: [
-        {
-          date: new Date().toLocaleDateString('pt-BR'),
-          author: "Equipe de Recursos Humanos",
-          text: "Boas-vindas ao Time Enactus UniMetrocamp! Membro integrado ao sistema de gestão e governança."
-        }
-      ],
-      attendance: {
-        percentage: "100%",
-        present: 1,
-        total: 1,
-        notes: "Novo integrante integrado ao ciclo vigente."
-      }
     };
 
     adminState.members.unshift(newMember);
@@ -1014,7 +798,7 @@ function confirmDeleteMember(memberId) {
 }
 
 // ==========================================================================
-// MÓDULO 2: PASTAS INDIVIDUAIS (DOSSIÊ DIGITAL COMPLETO DO MEMBRO)
+// MÓDULO 2: PASTAS INDIVIDUAIS
 // ==========================================================================
 
 function openMemberDossier(memberId) {
@@ -1061,33 +845,20 @@ function renderDossierTab() {
 
   const initials = selectedMember.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();
   const docs = selectedMember.documents || [];
-  const feedbacks = selectedMember.feedbacks || [];
-  const att = selectedMember.attendance || { percentage: "100%", present: 10, total: 10, notes: "Frequência regular." };
 
   detailsContainer.innerHTML = `
     <div class="dossier-details-card">
-      <!-- Topo do Dossiê -->
+      <!-- Identificação da pasta -->
       <div class="dossier-card-header">
         <div class="dossier-header-main">
           <div class="dossier-big-avatar ${selectedMember.avatarClass || ''}">${initials}</div>
           <div class="dossier-header-title">
             <h2>${selectedMember.name}</h2>
-            <div class="dossier-header-meta">
-              <span><i class="fas fa-briefcase"></i> ${selectedMember.role}</span>
-              <span><i class="fas fa-users"></i> ${selectedMember.departmentName || selectedMember.department}</span>
-              <span><i class="fas fa-graduation-cap"></i> ${selectedMember.course || 'Graduação'} (${selectedMember.semester || 'Regular'})</span>
-              <span><i class="far fa-calendar-alt"></i> Entrada: ${selectedMember.entryDate || '2026'}</span>
-            </div>
           </div>
-        </div>
-        <div>
-          <button class="btn btn-outline btn-sm" onclick="openMemberModal(${selectedMember.id})">
-            <i class="fas fa-user-edit"></i> Editar Dados Cadastrais
-          </button>
         </div>
       </div>
 
-      <!-- Seção 1: Documentos da Pasta -->
+      <!-- Documentos da pasta -->
       <div class="dossier-section-title">
         <span><i class="fas fa-folder"></i> Documentos & Termos Oficiais da Pasta</span>
         <button class="btn btn-primary btn-sm" onclick="openAddDocModal(${selectedMember.id})">
@@ -1125,62 +896,6 @@ function renderDossierTab() {
           `).join("")}
         </div>
       `}
-
-      <!-- Seção 2: Histórico 1:1 e Feedbacks -->
-      <div class="dossier-section-title">
-        <span><i class="fas fa-comments"></i> Registro de Reuniões 1:1 & Feedbacks</span>
-        <button class="btn btn-outline btn-sm" onclick="openAddFeedbackModal(${selectedMember.id})">
-          <i class="fas fa-plus"></i> Registrar Novo 1:1
-        </button>
-      </div>
-
-      ${feedbacks.length === 0 ? `
-        <div style="background:#fafbfc; border:1px dashed var(--color-border); border-radius:var(--radius-sm); padding:20px; text-align:center; color:var(--color-muted); margin-bottom:24px;">
-          Nenhum feedback registrado ainda para este integrante.
-        </div>
-      ` : `
-        <div class="dossier-feedbacks-list">
-          ${feedbacks.map((fb, idx) => `
-            <div class="dossier-feedback-item">
-              <div class="feedback-meta">
-                <span class="feedback-author"><i class="fas fa-user-check"></i> ${fb.author}</span>
-                <span><i class="far fa-clock"></i> ${fb.date}</span>
-              </div>
-              <p class="feedback-text">${fb.text}</p>
-              <div style="text-align:right; margin-top:8px;">
-                <button onclick="deleteDossierFeedback(${selectedMember.id}, ${idx})" style="background:none; border:none; color:#dc3545; font-size:0.75rem; cursor:pointer;">
-                  <i class="fas fa-trash-alt"></i> Remover Feedback
-                </button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      `}
-
-      <!-- Seção 3: Assiduidade & Horas Complementares -->
-      <div class="dossier-section-title">
-        <span><i class="fas fa-user-clock"></i> Assiduidade & Cômputo Semestral</span>
-        <button class="btn btn-outline btn-sm" onclick="openAttendanceModal(${selectedMember.id})">
-          <i class="fas fa-edit"></i> Atualizar Frequência
-        </button>
-      </div>
-
-      <div class="dossier-attendance-box">
-        <div style="display:flex; align-items:center; gap:16px;">
-          <div class="attendance-percentage">${att.percentage}</div>
-          <div>
-            <div style="font-weight:700; color:var(--color-dark); font-size:0.95rem;">Assiduidade Geral no Semestre</div>
-            <div style="font-size:0.82rem; color:var(--color-muted);">${att.present} reuniões presentes de um total de ${att.total} apuradas</div>
-            <div style="font-size:0.8rem; color:var(--color-dark-subtle); margin-top:4px;"><em>${att.notes || 'Frequência em conformidade para validação acadêmica.'}</em></div>
-          </div>
-        </div>
-        <div>
-          <span class="badge ${parseInt(att.percentage) >= 75 ? 'badge-success' : 'badge-danger'}" style="padding:6px 12px; font-size:0.82rem;">
-            <i class="fas fa-award"></i> Status: ${parseInt(att.percentage) >= 75 ? 'Apto para Horas Complementares' : 'Abaixo do Limite Mínimo (75%)'}
-          </span>
-        </div>
-      </div>
-
     </div>
   `;
 }
@@ -1190,7 +905,7 @@ function selectDossierMember(memberId) {
   renderDossierTab();
 }
 
-// Adicionar Documento ao Dossiê
+// Adicionar documento à pasta
 function openAddDocModal(memberId) {
   const modal = document.getElementById("addDocModal");
   if (!modal) return;
@@ -1242,99 +957,6 @@ function deleteDossierDoc(memberId, docId) {
     member.documents = member.documents.filter(d => d.id !== docId);
     AdminStorage.saveMembers(adminState.members);
     showAdminToast("Documento removido da pasta com sucesso.", "success");
-    renderDossierTab();
-    renderIntegrantesTab();
-  }
-}
-
-// Adicionar Feedback 1:1
-function openAddFeedbackModal(memberId) {
-  const modal = document.getElementById("addFeedbackModal");
-  if (!modal) return;
-  document.getElementById("feedbackMemberId").value = memberId;
-  document.getElementById("feedbackForm").reset();
-  modal.classList.add("show");
-}
-
-function closeAddFeedbackModal() {
-  const modal = document.getElementById("addFeedbackModal");
-  if (modal) modal.classList.remove("show");
-}
-
-function saveFeedbackForm(e) {
-  e.preventDefault();
-  const memberId = parseInt(document.getElementById("feedbackMemberId").value, 10);
-  const author = document.getElementById("feedbackAuthorInput").value.trim() || "Diretoria de RH";
-  const text = document.getElementById("feedbackTextInput").value.trim();
-
-  if (!text) {
-    showAdminToast("Informe o conteúdo do feedback ou alinhamento.", "error");
-    return;
-  }
-
-  const member = adminState.members.find(m => m.id === memberId);
-  if (member) {
-    if (!member.feedbacks) member.feedbacks = [];
-    member.feedbacks.unshift({
-      date: new Date().toLocaleDateString('pt-BR'),
-      author: author,
-      text: text
-    });
-    AdminStorage.saveMembers(adminState.members);
-    showAdminToast(`Feedback 1:1 registrado na pasta de ${member.name}!`, "success");
-    closeAddFeedbackModal();
-    renderDossierTab();
-  }
-}
-
-function deleteDossierFeedback(memberId, index) {
-  const member = adminState.members.find(m => m.id === memberId);
-  if (!member || !member.feedbacks) return;
-
-  if (confirm("Remover este registro de feedback da pasta?")) {
-    member.feedbacks.splice(index, 1);
-    AdminStorage.saveMembers(adminState.members);
-    showAdminToast("Feedback removido.", "success");
-    renderDossierTab();
-  }
-}
-
-// Atualizar Assiduidade do Membro
-function openAttendanceModal(memberId) {
-  const modal = document.getElementById("attendanceModal");
-  if (!modal) return;
-  const member = adminState.members.find(m => m.id === memberId);
-  if (!member) return;
-
-  document.getElementById("attMemberId").value = memberId;
-  const att = member.attendance || { percentage: "95%", present: 20, total: 21, notes: "" };
-  document.getElementById("attPercentageInput").value = att.percentage.replace('%', '');
-  document.getElementById("attPresentInput").value = att.present;
-  document.getElementById("attTotalInput").value = att.total;
-  document.getElementById("attNotesInput").value = att.notes || "";
-
-  modal.classList.add("show");
-}
-
-function closeAttendanceModal() {
-  const modal = document.getElementById("attendanceModal");
-  if (modal) modal.classList.remove("show");
-}
-
-function saveAttendanceForm(e) {
-  e.preventDefault();
-  const memberId = parseInt(document.getElementById("attMemberId").value, 10);
-  const percentage = document.getElementById("attPercentageInput").value.trim() + "%";
-  const present = parseInt(document.getElementById("attPresentInput").value, 10) || 0;
-  const total = parseInt(document.getElementById("attTotalInput").value, 10) || 0;
-  const notes = document.getElementById("attNotesInput").value.trim();
-
-  const member = adminState.members.find(m => m.id === memberId);
-  if (member) {
-    member.attendance = { percentage, present, total, notes };
-    AdminStorage.saveMembers(adminState.members);
-    showAdminToast(`Frequência de ${member.name} atualizada para ${percentage}!`, "success");
-    closeAttendanceModal();
     renderDossierTab();
     renderIntegrantesTab();
   }
@@ -1675,204 +1297,6 @@ function confirmDeleteEvent(eventId) {
 }
 
 // ==========================================================================
-// MÓDULO 5: GESTÃO DO POP DO RH (PROCEDIMENTOS OPERACIONAIS PADRÃO)
-// ==========================================================================
-
-function renderPopsTab() {
-  const grid = document.getElementById("popsGrid");
-  if (!grid) return;
-
-  const search = adminState.popSearch.toLowerCase().trim();
-
-  const filtered = adminState.pops.filter(p => {
-    return !search ||
-      p.code.toLowerCase().includes(search) ||
-      p.title.toLowerCase().includes(search) ||
-      p.objective.toLowerCase().includes(search) ||
-      p.responsible.toLowerCase().includes(search);
-  });
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align:center; padding: 50px 20px; background:#fff; border-radius:var(--radius-md); border:1px dashed var(--color-border);">
-        <i class="fas fa-file-alt" style="font-size:2.2rem; color:var(--color-muted); margin-bottom:12px; display:block;"></i>
-        <h4>Nenhum documento de RH localizado</h4>
-        <p style="color:var(--color-muted); font-size:0.85rem;">Clique em "+ Novo Documento do RH" para cadastrar.</p>
-      </div>
-    `;
-    return;
-  }
-
-  grid.innerHTML = filtered.map(pop => {
-    const stepsList = Array.isArray(pop.steps) ? pop.steps : [];
-    return `
-      <div class="pop-card">
-        <div>
-          <span class="pop-card-code">${pop.code}</span>
-          <h3 class="pop-card-title">${pop.title}</h3>
-          <p class="pop-card-desc">${pop.objective}</p>
-          
-          <div style="font-size:0.78rem; color:var(--enactus-purple); font-weight:700; margin-bottom:8px;">
-            <i class="fas fa-user-shield"></i> Responsável: ${pop.responsible}
-          </div>
-
-          <div class="pop-steps-preview">
-            <div style="font-size:0.75rem; font-weight:700; color:var(--color-dark); margin-bottom:8px; text-transform:uppercase;">
-              Principais Etapas / Diretrizes (${stepsList.length}):
-            </div>
-            ${stepsList.slice(0, 3).map(st => `
-              <div class="pop-step-line">
-                <span class="pop-step-dot"></span>
-                <span>${st}</span>
-              </div>
-            `).join("")}
-            ${stepsList.length > 3 ? `<div style="font-size:0.72rem; color:var(--color-muted); margin-top:4px;">+ ${stepsList.length - 3} etapa(s) no documento completo...</div>` : ''}
-          </div>
-
-          <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom:14px;">
-            <strong>Anexos Vinculados:</strong> ${pop.documents || 'Nenhum'}
-          </div>
-        </div>
-
-        <div class="pop-card-footer">
-          <button class="btn btn-outline btn-sm" onclick="openPopDetailModal(${pop.id})">
-            <i class="fas fa-book-open"></i> Ver Documento Completo
-          </button>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-action-sm btn-action-edit" onclick="openPopModal(${pop.id})" title="Editar Documento">
-              <i class="fas fa-edit"></i>
-            </button>
-            <button class="btn-action-sm btn-action-delete" onclick="confirmDeletePop(${pop.id})" title="Excluir Documento">
-              <i class="fas fa-trash-alt"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function openPopModal(popId = null) {
-  const modal = document.getElementById("popModal");
-  const modalTitle = document.getElementById("popModalTitle");
-  const form = document.getElementById("popForm");
-  if (!modal || !form) return;
-
-  form.reset();
-
-  if (popId) {
-    const pop = adminState.pops.find(item => item.id === popId);
-    if (!pop) return;
-
-    modalTitle.innerHTML = `<i class="fas fa-file-alt"></i> Editar ${pop.code}`;
-    document.getElementById("popIdInput").value = pop.id;
-    document.getElementById("popCodeInput").value = pop.code || "";
-    document.getElementById("popTitleInput").value = pop.title || "";
-    document.getElementById("popResponsibleInput").value = pop.responsible || "";
-    document.getElementById("popObjectiveInput").value = pop.objective || "";
-    document.getElementById("popStepsInput").value = Array.isArray(pop.steps) ? pop.steps.join("\n") : (pop.steps || "");
-    document.getElementById("popDocsInput").value = pop.documents || "";
-  } else {
-    modalTitle.innerHTML = `<i class="fas fa-file-medical"></i> Cadastrar Novo Documento do RH`;
-    document.getElementById("popIdInput").value = "";
-    document.getElementById("popCodeInput").value = `DOC-RH-0${adminState.pops.length + 1}`;
-    document.getElementById("popResponsibleInput").value = "Diretoria de Recursos Humanos";
-  }
-
-  modal.classList.add("show");
-}
-
-function closePopModal() {
-  const modal = document.getElementById("popModal");
-  if (modal) modal.classList.remove("show");
-}
-
-function savePopForm(e) {
-  e.preventDefault();
-  const idVal = document.getElementById("popIdInput").value;
-  const isEdit = Boolean(idVal);
-
-  const rawSteps = document.getElementById("popStepsInput").value.trim();
-  const stepsArray = rawSteps.split("\n").map(s => s.trim()).filter(s => s.length > 0);
-
-  const popData = {
-    code: document.getElementById("popCodeInput").value.trim(),
-    title: document.getElementById("popTitleInput").value.trim(),
-    responsible: document.getElementById("popResponsibleInput").value.trim() || "Diretoria de RH",
-    objective: document.getElementById("popObjectiveInput").value.trim(),
-    steps: stepsArray,
-    documents: document.getElementById("popDocsInput").value.trim()
-  };
-
-  if (!popData.code || !popData.title || !popData.objective) {
-    showAdminToast("Preencha código, título e objetivo do documento.", "error");
-    return;
-  }
-
-  if (isEdit) {
-    const id = parseInt(idVal, 10);
-    const index = adminState.pops.findIndex(p => p.id === id);
-    if (index !== -1) {
-      adminState.pops[index] = { ...adminState.pops[index], ...popData };
-      AdminStorage.savePOPs(adminState.pops);
-      showAdminToast("Documento de RH atualizado com sucesso!", "success");
-    }
-  } else {
-    const newPop = {
-      id: Date.now(),
-      ...popData
-    };
-    adminState.pops.push(newPop);
-    AdminStorage.savePOPs(adminState.pops);
-    showAdminToast("Novo documento de RH cadastrado com sucesso!", "success");
-  }
-
-  closePopModal();
-  renderPopsTab();
-  initMetrics();
-}
-
-function confirmDeletePop(popId) {
-  const pop = adminState.pops.find(item => item.id === popId);
-  if (!pop) return;
-
-  if (confirm(`Excluir o documento "${pop.code} - ${pop.title}"?`)) {
-    adminState.pops = adminState.pops.filter(item => item.id !== popId);
-    AdminStorage.savePOPs(adminState.pops);
-    showAdminToast("Documento de RH excluído com sucesso.", "success");
-    renderPopsTab();
-    initMetrics();
-  }
-}
-
-// Modal de Detalhe Completo do POP
-function openPopDetailModal(popId) {
-  const modal = document.getElementById("popDetailModal");
-  if (!modal) return;
-  const pop = adminState.pops.find(p => p.id === popId);
-  if (!pop) return;
-
-  document.getElementById("popDetailCode").textContent = pop.code;
-  document.getElementById("popDetailTitle").textContent = pop.title;
-  document.getElementById("popDetailResponsible").textContent = pop.responsible;
-  document.getElementById("popDetailObjective").textContent = pop.objective;
-  document.getElementById("popDetailDocs").textContent = pop.documents || "Nenhum documento específico vinculado.";
-
-  const stepsList = Array.isArray(pop.steps) ? pop.steps : [];
-  const stepsOl = document.getElementById("popDetailSteps");
-  if (stepsOl) {
-    stepsOl.innerHTML = stepsList.map(s => `<li style="margin-bottom:8px; line-height:1.5;">${s}</li>`).join("");
-  }
-
-  modal.classList.add("show");
-}
-
-function closePopDetailModal() {
-  const modal = document.getElementById("popDetailModal");
-  if (modal) modal.classList.remove("show");
-}
-
-// ==========================================================================
 // FILTROS, LISTENERS DE BUSCA E TOAST NOTIFICATIONS
 // ==========================================================================
 
@@ -1926,15 +1350,6 @@ function initSearchAndFilterListeners() {
     });
   }
 
-  // POPs
-  const popSearch = document.getElementById("adminPopSearch");
-  if (popSearch) {
-    popSearch.addEventListener("input", (e) => {
-      adminState.popSearch = e.target.value;
-      renderPopsTab();
-    });
-  }
-
   // Formulários Submit Listeners
   const memberForm = document.getElementById("memberForm");
   if (memberForm) memberForm.addEventListener("submit", saveMemberForm);
@@ -1945,17 +1360,8 @@ function initSearchAndFilterListeners() {
   const eventForm = document.getElementById("eventForm");
   if (eventForm) eventForm.addEventListener("submit", saveEventForm);
 
-  const popForm = document.getElementById("popForm");
-  if (popForm) popForm.addEventListener("submit", savePopForm);
-
   const docForm = document.getElementById("docForm");
   if (docForm) docForm.addEventListener("submit", saveDocForm);
-
-  const feedbackForm = document.getElementById("feedbackForm");
-  if (feedbackForm) feedbackForm.addEventListener("submit", saveFeedbackForm);
-
-  const attForm = document.getElementById("attendanceForm");
-  if (attForm) attForm.addEventListener("submit", saveAttendanceForm);
 }
 
 // Toast de Notificação Administrativa

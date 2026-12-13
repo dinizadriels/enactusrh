@@ -1,0 +1,260 @@
+/* No celular os links do portal alternam telas, inclusive ao voltar pelo navegador. */
+.phone-tabs, .phone-tools, .phone-overview, .application-toolbar { display: none; }
+html:has(#viewComunicadoModal[open]) { overflow: hidden; }
+.campus dialog#viewComunicadoModal { max-width: none; max-height: none; border: 0; margin: 0; }
+#viewComunicadoModal::backdrop { background: transparent; }
+
+@media screen and (width < 760px) {
+  .campus {
+    --phone-bar: calc(70px + env(safe-area-inset-bottom));
+    --phone-top: calc(60px + env(safe-area-inset-top));
+    --phone-gutter: clamp(16px, 5vw, 26px);
+    min-height: 100dvh;
+    padding-bottom: var(--phone-bar);
+  }
+  .campus .campus-wrap { width: min(540px, 100% - 2 * var(--phone-gutter)); }
+  .campus main { min-height: calc(100dvh - var(--phone-top) - var(--phone-bar)); }
+  .campus main > section { scroll-margin-top: var(--phone-top); }
+  .campus .portal-nav, .campus .notice-strip, .campus .portal-header::before,
+  .campus:not([data-view="inicio"]) :is(.campus-cover, .phone-overview, .campus-footer),
+  .campus:not([data-view="time"]) #time,
+  .campus:not([data-view="comunicados"]) #comunicados,
+  .campus:not([data-view="calendario"]) #calendario,
+  .campus:not([data-view="processo-seletivo"]) #processo-seletivo { display: none; }
+
+  .campus .portal-header {
+    padding-top: env(safe-area-inset-top);
+    background: var(--paper);
+  }
+  .campus .portal-header-inner {
+    width: 100%;
+    min-height: 60px;
+    padding-inline: var(--phone-gutter);
+    padding-right: calc(var(--phone-gutter) - 5px);
+    background: transparent;
+    color: var(--plum);
+    border-radius: 0;
+    box-shadow: none;
+    gap: 4px;
+  }
+  .portal-header .portal-brand .rh-wordmark { font-size: clamp(18px, 5.1vw, 23px); color: var(--plum); }
+  .campus .portal-header :is(a, button):focus-visible { outline-color: var(--violet); }
+  .phone-tools { display: flex; gap: 6px; align-items: center; }
+  .campus .phone-tools a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--mauve); }
+  .campus button.install-app { position: relative; isolation: isolate; padding-inline: 11px; gap: 5px; color: var(--plum); }
+  .phone-tools .install-app::after { content: ""; position: absolute; inset: 4px 0; z-index: -1; border-radius: 24px; border: 1px solid #d7cedf; }
+  .campus .phone-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    z-index: 101;
+    inset: auto 0 0;
+    padding: 4px max(5px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    min-height: var(--phone-bar);
+    background: #fffdfa;
+    border-top: 1px solid #e6deed;
+    box-shadow: 0 -4px 16px #30154b06;
+  }
+  .phone-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 60px;
+    border-radius: 14px;
+    color: #6a5e76;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 550;
+  }
+  .phone-tabs span { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 18px; }
+  .phone-tabs a[aria-current] { color: var(--plum); font-weight: 750; }
+  .phone-tabs a[aria-current] span { background: var(--sun); }
+  .phone-tabs a[aria-current] svg { stroke-width: 2.25; }
+  .campus .notice-acknowledged { bottom: calc(var(--phone-bar) + 12px); }
+  .campus .cover-copy { padding-block: 12px 47cqw; }
+  .campus-cover .campus-name { gap: 4px; font-size: clamp(9px, 2.65vw, 12px); letter-spacing: .045em; }
+  .campus .campus-cover h1 { font-size: clamp(29px, 8.6vw, 46px); margin: 10px auto 12px; }
+  .campus .cover-skyline { height: auto; }
+  .campus :is(.cover-description, .cover-actions) { display: none; }
+
+  .campus .phone-overview { display: block; padding-block: 10px 26px; color: var(--plum); }
+  .overview-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 3px; }
+  .overview-row:not(:first-child) { margin-top: 10px; }
+  .campus .overview-row h2 { font: 800 clamp(19px, 5.5vw, 24px)/1.25 var(--font-heading); letter-spacing: -.06em; color: inherit; }
+  .overview-row h2 span { color: var(--violet); }
+  .overview-row a { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--violet); font-size: 13px; }
+  .campus .overview-story {
+    display: grid;
+    gap: 6px;
+    align-content: center;
+    position: relative;
+    overflow: clip;
+    width: 100%;
+    min-height: 124px;
+    text-align: left;
+    padding: 17px 28% 17px 18px;
+    border-radius: 19px;
+    background: #ffda71;
+    color: var(--plum);
+    line-height: 1.4;
+  }
+  .overview-story > span:first-child, .overview-story > span > span { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .overview-story > span:first-child { font-size: 11px; font-weight: 650; gap: 7px; }
+  .overview-story > span:last-of-type { font-size: 13px; font-weight: 450; }
+  .overview-story strong, .overview-story > span:last-of-type, .overview-agenda strong {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .overview-story strong { font: 750 18px/1.18 var(--font-heading); letter-spacing: -.045em; }
+  .overview-story > svg { position: absolute; width: 29%; bottom: 4px; right: -2%; rotate: -8deg; }
+  .campus .overview-quiet { min-height: 94px; }
+  .overview-quiet > svg { width: min(80px, 22%); bottom: 9px; right: 4%; }
+  .overview-agenda, .overview-vacancies {
+    padding: 13px 14px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border-radius: 18px;
+    color: var(--plum);
+    background: #fff;
+    border: 1px solid #e3dbe9;
+  }
+  .overview-agenda > span:first-child {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 52px;
+    height: 56px;
+    place-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 13px;
+    color: var(--paper);
+    background: var(--plum);
+    font: 750 22px/1 var(--font-heading);
+  }
+  .overview-agenda small { text-transform: uppercase; color: var(--sun); font: 750 10px/1 var(--font-heading); letter-spacing: .09em; }
+  .overview-agenda > span + span { color: var(--muted); font: 450 13px/1.5 var(--font-body); }
+  .overview-agenda strong { color: var(--plum); font: 700 16px/1.3 var(--font-heading); letter-spacing: -.045em; }
+  .overview-agenda > svg, .overview-vacancies > svg:last-child { margin-left: auto; }
+  .overview-vacancies { padding: 16px; margin-top: 14px; font-size: 15px; background: var(--mauve); border: 0; }
+  .overview-vacancies svg:first-child { color: var(--violet); }
+  .phone-retry { display: grid; gap: 16px; padding-block: 22px; }
+}
+
+@media screen and (width < 760px) {
+  /* Nas outras abas o conteúdo começa logo depois da barra de título. */
+  .campus :is(.team, .agenda, .agenda:has(.agenda-empty), .notices) { padding-block: 22px 32px; }
+  .campus :is(.team, .agenda, .notices) h2 { font-size: clamp(31px, 8.8vw, 42px); }
+  .campus .team h2 { text-align: left; }
+  .campus .team-list { scroll-snap-type: x mandatory; }
+  .campus .team-list > li { scroll-snap-stop: always; }
+  .campus :is(.team-filters, .notice-filters) {
+    display: flex;
+    justify-content: start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-inline: calc(-1 * var(--phone-gutter));
+    padding: 4px var(--phone-gutter);
+    width: calc(100% + var(--phone-gutter) * 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .campus :is(.team-filters, .notice-filters) button {
+    min-height: 44px;
+    flex: none;
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+  .campus :is(.team-filters, .notice-filters) button:focus-visible { outline-offset: 0; }
+  .campus :is(.recruitment, .notices) { min-height: calc(100dvh - var(--phone-top) - var(--phone-bar)); }
+  .campus .notices::after { display: none; }
+  .campus .notice-search, .campus .notice-search input { width: 100%; font-size: 16px; }
+  .campus .notice-tools { display: block; margin-block: 10px 16px; }
+  .campus .notice-total { min-height: 34px; justify-content: space-between; }
+  .campus .notice-total button { min-height: 44px; }
+  .campus .notice-heading { gap: 20px; }
+  .campus .agenda-heading { justify-content: start; }
+  .campus .agenda > .agenda-desk { max-width: 370px; }
+  .campus .agenda:has(.agenda-event) > .agenda-desk { max-width: 290px; margin-block: 0; }
+  .campus .agenda .agenda-location a { min-height: 44px; }
+  .campus .agenda-band button::before { content: ""; position: absolute; inset: -5px; }
+  .campus .agenda-band button { position: relative; }
+  .campus .recruitment { padding-top: 26px; }
+  .campus .recruitment .campus-wrap { gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  .campus .recruitment-intro h2 { font-size: clamp(32px, 9vw, 44px); }
+  .campus .recruitment-intro p { font-size: 15px; margin-block: 23px 16px; }
+  .campus .recruitment .vacancies-empty a { min-height: 44px; }
+  .campus .campus-footer { padding-block: 24px 10px; }
+  .campus .footer-columns { grid-template-columns: 1fr; gap: 16px; }
+  .campus .footer-columns nav, .campus .footer-home, .campus .footer-identity > p { display: none; }
+  .campus .campus-social { justify-content: center; margin: 0; }
+  .campus .campus-social a { min-height: 44px; }
+  .campus .campus-postcard { grid-area: auto; }
+  .campus .campus-copyright { margin-top: 20px; padding-top: 12px; }
+  .campus .campus-copyright a { flex: none; }
+
+  /* Barra fixa de ações na leitura. O texto tem sua própria rolagem. */
+  .campus #viewComunicadoModal { padding: 0; }
+  .campus .notice-dialog {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    --inset: var(--phone-gutter);
+  }
+  .campus .notice-dialog-bar { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .campus .notice-dialog-bar button { width: 44px; height: 44px; }
+  .campus .notice-dialog-buttons {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  .campus .notice-dialog-buttons button { justify-content: center; min-height: 48px; }
+  .campus .notice-dialog-buttons button:first-child { font-size: 0; gap: 0; border-radius: 50%; background: var(--mauve); }
+  .notice-dialog-buttons button:first-child svg { height: 20px; width: 20px; }
+  .notice-dialog-buttons .campus-button { font-size: 14px; padding-inline: 11px; }
+  .campus .notice-text { flex: 1; }
+  .campus .application-dialog[open]:has(.application-body) {
+    display: flex;
+    flex-direction: column;
+    top: var(--visible-top, 0px);
+    bottom: auto;
+    width: 100%;
+    height: var(--visible-height, 100dvh);
+    max-height: var(--visible-height, 100dvh);
+    margin: 0; border-radius: 0;
+  }
+  .campus .application-dialog .application-close { top: calc(10px + env(safe-area-inset-top)); width: 44px; height: 44px; }
+  .application-toolbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: env(safe-area-inset-top) var(--gap) 0;
+    min-height: calc(64px + env(safe-area-inset-top));
+    background: var(--plum);
+    color: var(--paper);
+    font: 750 20px/1.2 var(--font-heading);
+    letter-spacing: -.05em;
+  }
+  .campus .application-body { scroll-padding-block: 12px max(16px, env(safe-area-inset-bottom)); }
+  .campus .application-body .vacancy-details { padding-top: 6px; }
+  .campus .application-body .vacancy-details > span { max-width: 100%; }
+  .campus .application-field :is(input, textarea) { min-height: 48px; font-size: 16px; }
+  .campus .application-body .campus-button { min-height: 50px; width: 100%; }
+}
+
+@media screen and (width < 760px) and (prefers-reduced-motion: no-preference) {
+  .campus .phone-tabs a[aria-current] span { animation: rh-pop-in var(--motion-base) var(--ease-out); }
+  .campus .phone-overview { animation: rh-rise-in var(--motion-base) var(--ease-out); }
+  .campus .phone-tabs a:active span { scale: .92; }
+  .campus :is(.phone-tabs span, .phone-tools a) { transition: var(--transition); }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 164" fill="#30154b">
+  <title>Selo da Estação Cultura de Campinas</title>
+  <defs>
+    <pattern id="vidros" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 2h4v5H1Z" fill="#fef7df"/>
+    </pattern>
+    <path id="janela" d="M0 0v-11a3 3 0 0 1 6 0V0Z"/>
+    <path id="onda" d="M0 0c22-17 43 14 70-3"/>
+  </defs>
+  <g transform="rotate(8 94 72)">
+    <!-- Picote do selo -->
+    <rect x="42" y="7" width="104" height="128" fill="#6b3c95" stroke="#fcfaf4"
+      stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 7.9"/>
+    <path fill="#fcfaf4" d="M48 13h92v116H48z"/>
+    <path fill="#d9bfef" d="M51 16h86v110H51z"/>
+    <circle cx="104" cy="61" r="31" fill="#ffbf1b"/>
+    <path fill="#fcfaf4" d="M51 49h9q4-7 12-4 9-10 18 2 5-2 15 4H51zm86 14h-10q-6-6-12 1h-10l-4 3h36z"/>
+    <path d="M61 34q6 0 10 3 3-6 10-7-6 3-9 10-4-5-11-6zm15-9q4-1 7 1 2-3 7-4-4 2-7 7-3-3-7-4z"/>
+    <path fill="#9564bd" d="M51 58h9v13h5V60h8v27h40V75h8v-5h10v17h6v31H51Z"/>
+    <!-- Torre do relógio e fachada -->
+    <g stroke="#30154b" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M94 20v9m-12 31q7-14 12-34 4 20 12 34Z"/>
+      <path d="M94 32 93 57h9Z" fill="#8052b8" stroke="none"/>
+      <path d="M84 60h20v25H84Zm-3-3h26v4H81Z" fill="#fcfaf4"/>
+      <circle cx="94" cy="71" r="7" fill="#ffbf1b"/>
+      <path d="m90 69 4 2 3-4" fill="none"/>
+      <path d="M52 94l6-10h72l6 10Z" fill="#6e449b"/>
+      <path d="M52 95h84v26H52Z" fill="#bd98de"/>
+      <path d="M74 121V94l20-16 20 16v27Z" fill="#fcfaf4"/>
+      <path d="m72 94 22-18 22 18-2 3-20-16-20 16Z" fill="#ffbf1b"/>
+      <circle cx="94" cy="94" r="3" fill="#8052b8"/>
+      <path d="M85 121v-10a9 9 0 0 1 18 0v10Z"/>
+    </g>
+    <use href="#janela" x="55" y="115"/><use href="#janela" x="64" y="115"/>
+    <use href="#janela" x="118" y="115"/><use href="#janela" x="127" y="115"/>
+    <path d="M88 107h12v14H88z" fill="url(#vidros)"/>
+    <path d="M51 120h86v6H51z"/>
+  </g>
+  <!-- Carimbo postal -->
+  <g fill="none" stroke="#4d2874" opacity=".77" transform="rotate(-12 63 130)">
+    <g stroke-width="2.6" stroke-linecap="round">
+      <use href="#onda" x="3" y="117"/><use href="#onda" x="3" y="126"/>
+      <use href="#onda" x="3" y="135"/><use href="#onda" x="3" y="144"/>
+    </g>
+    <circle cx="98" cy="127" r="29" stroke-width="3"/>
+    <circle cx="98" cy="127" r="23" stroke-width="1.7"/>
+    <path d="m98 111 4 11 12 .3-9 7 3 12-10-7-10 7 3-12-9-7 12-.3Z" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

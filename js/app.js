@@ -87,15 +87,6 @@ const SEED_MEMBERS = [
       { id: 901, name: "Termo_Aconselhamento_Docente_2026.pdf", type: "Contrato / Termo", date: "10/02/2026", size: "290 KB" },
       { id: 902, name: "Ata_Homologacao_Enactus_Brasil.pdf", type: "Ofício", date: "15/03/2026", size: "340 KB" }
     ],
-    feedbacks: [
-      { date: "10/08/2026", author: "Liderança Estudantil", text: "Orientação pedagógica exemplar, articulação com a coordenação acadêmica UniMetrocamp e mentoria estratégica dos projetos de extensão." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 12,
-      total: 12,
-      notes: "Acompanhamento acadêmico e mentoria contínua da equipe."
-    }
   },
   {
     id: 1,
@@ -119,16 +110,6 @@ const SEED_MEMBERS = [
       { id: 103, name: "Certificado_Lideranca_Enactus_2025.pdf", type: "Certificado", date: "18/12/2025", size: "512 KB" },
       { id: 104, name: "Avaliacao_Desempenho_Ciclo1_2026.pdf", type: "Avaliação 1:1", date: "05/07/2026", size: "190 KB" }
     ],
-    feedbacks: [
-      { date: "14/08/2026", author: "Presidência", text: "Excelente condução dos processos seletivos e acolhimento dos novos voluntários. Alta capacidade empática, liderança servidora e organização impecável das pastas do time." },
-      { date: "10/03/2026", author: "Comitê Executivo", text: "Foco contínuo no bem-estar dos membros e engajamento dos voluntários nos projetos de extensão comunitária da UniMetrocamp." }
-    ],
-    attendance: {
-      percentage: "96%",
-      present: 24,
-      total: 25,
-      notes: "Presença exemplar em todas as reuniões gerais e assembleias da diretoria."
-    }
   },
   {
     id: 2,
@@ -152,15 +133,6 @@ const SEED_MEMBERS = [
       { id: 203, name: "Relatorio_Anual_Enactus_Brasil.pdf", type: "Relatório de Gestão", date: "15/07/2026", size: "1.2 MB" },
       { id: 204, name: "PDI_Executivo_2026.pdf", type: "PDI", date: "20/02/2026", size: "310 KB" }
     ],
-    feedbacks: [
-      { date: "20/07/2026", author: "Prof. Conselheiro UniMetrocamp", text: "Visão estratégica sólida e alinhamento exemplar com a rede internacional Enactus. Liderança inspiradora e articulação institucional exemplar." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 25,
-      total: 25,
-      notes: "100% de frequência em todas as reuniões executivas e gerais."
-    }
   },
   {
     id: 3,
@@ -183,15 +155,6 @@ const SEED_MEMBERS = [
       { id: 302, name: "Canvas_Social_Projeto_EcoRenda.pdf", type: "Projeto", date: "04/05/2026", size: "890 KB" },
       { id: 303, name: "Avaliacao_1a1_DHO_Beatriz.pdf", type: "Avaliação 1:1", date: "18/06/2026", size: "180 KB" }
     ],
-    feedbacks: [
-      { date: "19/06/2026", author: "Diretoria de RH", text: "Excelente trabalho em campo junto às comunidades atendidas. Demonstra grande habilidade analítica na mensuração dos indicadores sociais." }
-    ],
-    attendance: {
-      percentage: "92%",
-      present: 23,
-      total: 25,
-      notes: "Excelente frequência, com pontualidade e engajamento constante."
-    }
   },
   {
     id: 4,
@@ -214,15 +177,6 @@ const SEED_MEMBERS = [
       { id: 402, name: "Manual_Identidade_Visual_UniMetrocamp.pdf", type: "Manual", date: "12/04/2025", size: "2.4 MB" },
       { id: 403, name: "PDI_Marketing_Criativo.pdf", type: "PDI", date: "15/03/2026", size: "290 KB" }
     ],
-    feedbacks: [
-      { date: "05/08/2026", author: "Diretoria de RH", text: "Criatividade marcante e rigoroso alinhamento com a identidade visual da Enactus Brasil. Excelente produção de conteúdo para atração de talentos." }
-    ],
-    attendance: {
-      percentage: "88%",
-      present: 22,
-      total: 25,
-      notes: "Presença constante e grande dedicação às campanhas de divulgação."
-    }
   },
   {
     id: 5,
@@ -245,15 +199,6 @@ const SEED_MEMBERS = [
       { id: 502, name: "Matriz_Competencias_Enactus.xlsx", type: "Ferramenta RH", date: "11/05/2026", size: "150 KB" },
       { id: 503, name: "PDI_Desenvolvimento_Mariana.pdf", type: "PDI", date: "12/03/2026", size: "270 KB" }
     ],
-    feedbacks: [
-      { date: "02/07/2026", author: "Camilly Meira (Dir. RH)", text: "Maturidade admirável na condução das dinâmicas e entrevistas com candidatos. Proativa, solícita e atenta aos detalhes de cada integrante." }
-    ],
-    attendance: {
-      percentage: "96%",
-      present: 24,
-      total: 25,
-      notes: "Compromisso diário com a área de Recursos Humanos."
-    }
   },
   {
     id: 6,
@@ -276,15 +221,6 @@ const SEED_MEMBERS = [
       { id: 602, name: "Prestacao_Contas_Semestral_2026.pdf", type: "Financeiro", date: "30/06/2026", size: "650 KB" },
       { id: 603, name: "PDI_Financas_Estrategicas.pdf", type: "PDI", date: "18/02/2026", size: "300 KB" }
     ],
-    feedbacks: [
-      { date: "12/07/2026", author: "Presidência", text: "Excelente rigor orçamentário e integridade contábil. Suporte indispensável na viabilização dos recursos para projetos." }
-    ],
-    attendance: {
-      percentage: "92%",
-      present: 23,
-      total: 25,
-      notes: "Participação regular e assídua."
-    }
   },
   {
     id: 7,
@@ -307,15 +243,6 @@ const SEED_MEMBERS = [
       { id: 702, name: "Plano_Onboarding_Trainee.pdf", type: "Integração", date: "10/03/2026", size: "180 KB" },
       { id: 703, name: "PDI_Inicial_Carreira.pdf", type: "PDI", date: "25/04/2026", size: "260 KB" }
     ],
-    feedbacks: [
-      { date: "15/06/2026", author: "Mariana Costa (RH)", text: "Adaptação exemplar à rotina da Enactus UniMetrocamp. Grande entusiasmo para colaborar e facilidade para absorver novos conhecimentos." }
-    ],
-    attendance: {
-      percentage: "100%",
-      present: 15,
-      total: 15,
-      notes: "100% de frequência no ciclo de formação para novos trainees."
-    }
   },
   {
     id: 8,
@@ -338,15 +265,6 @@ const SEED_MEMBERS = [
       { id: 802, name: "Doc_Tecnica_App_Comunitario.pdf", type: "Projeto", date: "14/05/2026", size: "1.1 MB" },
       { id: 803, name: "PDI_Desenvolvimento_Tech.pdf", type: "PDI", date: "01/03/2026", size: "295 KB" }
     ],
-    feedbacks: [
-      { date: "22/06/2026", author: "Beatriz Silva (Ger. Projetos)", text: "Habilidade fantástica em converter necessidades sociais em tecnologia acessível. Ótimo trabalho em equipe com as demais áreas." }
-    ],
-    attendance: {
-      percentage: "90%",
-      present: 20,
-      total: 22,
-      notes: "Frequência consistente e compromisso com as entregas."
-    }
   }
 ];
 
@@ -782,84 +700,8 @@ window.openMemberFolderModal = function(memberId) {
   if (nameElem) nameElem.textContent = member.name;
   if (roleElem) roleElem.textContent = member.role;
 
-  const tabPerfil = document.getElementById("tabPerfilContent");
-  if (tabPerfil) {
-    tabPerfil.innerHTML = `
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div style="background: var(--color-light-bg); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
-          <h5 style="font-size: 0.95rem; color: var(--enactus-purple); margin-bottom: 12px; font-weight: 700;"><i class="fas fa-university"></i> Dados Acadêmicos</h5>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Instituição:</strong> Centro Universitário UniMetrocamp Wyden</p>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Curso:</strong> ${member.course}</p>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Semestre:</strong> ${member.semester}</p>
-          <p style="font-size: 0.88rem;"><strong>Matrícula:</strong> Ativa no Semestre 2026</p>
-        </div>
-        <div style="background: var(--color-light-bg); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
-          <h5 style="font-size: 0.95rem; color: var(--enactus-purple); margin-bottom: 12px; font-weight: 700;"><i class="fas fa-id-badge"></i> Trajetória no Time</h5>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Cargo Atual:</strong> ${member.role}</p>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Área:</strong> ${member.departmentName}</p>
-          <p style="font-size: 0.88rem; margin-bottom: 8px;"><strong>Ingresso Enactus:</strong> ${member.entryDate}</p>
-          <p style="font-size: 0.88rem;"><strong>Status:</strong> <span class="badge badge-general">${member.status}</span></p>
-        </div>
-      </div>
-
-      <div style="margin-top: 15px; background: var(--color-light-bg); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
-        <h5 style="font-size: 0.95rem; color: var(--enactus-purple); margin-bottom: 14px; font-weight: 700;"><i class="fas fa-star"></i> Pessoal & Curiosidades</h5>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 0.88rem; line-height: 1.45;">
-          <span style="width: 20px; min-width: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--enactus-purple); margin-top: 1px;">
-            <i class="fas fa-heart fa-fw"></i>
-          </span>
-          <div style="flex: 1;"><strong>Hobby:</strong> ${member.hobby || 'Não informado'}</div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; line-height: 1.45;">
-          <span style="width: 20px; min-width: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--enactus-purple); margin-top: 1px;">
-            <i class="fas fa-lightbulb fa-fw"></i>
-          </span>
-          <div style="flex: 1;"><strong>Uma Curiosidade:</strong> ${member.curiosity || 'Não informada'}</div>
-        </div>
-      </div>
-
-      <div style="margin-top: 15px; background: var(--color-light-bg); padding: 18px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
-        <h5 style="font-size: 0.95rem; color: var(--enactus-purple); margin-bottom: 12px; font-weight: 700;"><i class="fas fa-address-book"></i> Contatos do Voluntário</h5>
-        <div style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.88rem;">
-          <div><i class="far fa-envelope" style="color: var(--enactus-purple);"></i> <strong>E-mail:</strong> ${member.email}</div>
-          <div><i class="fab fa-whatsapp" style="color: #10b981;"></i> <strong>WhatsApp:</strong> ${member.phone}</div>
-          <div><i class="fab fa-linkedin" style="color: #0d6efd;"></i> <a href="${member.linkedin}" target="_blank">Perfil LinkedIn</a></div>
-        </div>
-      </div>
-    `;
-  }
-
   renderMemberDocuments(member);
-  renderMemberFeedbacks(member);
-
-  const tabPresenca = document.getElementById("tabPresencaContent");
-  if (tabPresenca) {
-    const att = member.attendance || { percentage: "95%", present: 20, total: 21, notes: "Participação regular nas reuniões gerais." };
-    tabPresenca.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 24px; background: var(--color-light-bg); padding: 22px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); margin-bottom: 20px;">
-        <div style="width: 85px; height: 85px; border-radius: 50%; border: 4px solid var(--enactus-purple); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--enactus-purple); flex-shrink: 0;">
-          ${att.percentage}
-        </div>
-        <div>
-          <h4 style="font-size: 1.1rem; margin-bottom: 4px; color: var(--color-dark);">Índice de Presença Semestral</h4>
-          <p style="font-size: 0.88rem; color: var(--color-muted); margin-bottom: 6px;">Total de ${att.present} presenças registradas em ${att.total} reuniões gerais convocadas.</p>
-          <p style="font-size: 0.85rem; color: var(--status-success); font-weight: 600;"><i class="fas fa-check-circle"></i> Membro regular e apto para certificação de horas complementares</p>
-        </div>
-      </div>
-      <div style="background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 18px;">
-        <h5 style="font-size: 0.95rem; font-weight: 700; color: var(--enactus-purple); margin-bottom: 8px;"><i class="fas fa-clipboard-check"></i> Parecer da Equipe de RH</h5>
-        <p style="font-size: 0.9rem; color: var(--color-dark-subtle); line-height: 1.6;">${att.notes}</p>
-      </div>
-    `;
-  }
-
-  document.querySelectorAll(".modal-tab-btn").forEach((btn, idx) => {
-    btn.classList.toggle("active", idx === 0);
-  });
-  document.querySelectorAll(".tab-pane").forEach((pane, idx) => {
-    pane.classList.toggle("active", idx === 0);
-  });
-
+  document.getElementById("tabDocumentosContent")?.classList.add("active");
   openModal("memberFolderModal");
 };
 
@@ -913,47 +755,7 @@ function renderMemberDocuments(member) {
   `;
 }
 
-function renderMemberFeedbacks(member) {
-  const tabFeedbacks = document.getElementById("tabFeedbacksContent");
-  if (!tabFeedbacks) return;
-
-  const feedbacks = member.feedbacks || [];
-  tabFeedbacks.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-      <span style="font-size: 0.88rem; color: var(--color-muted);">Anotações de desenvolvimento e acompanhamento 1:1:</span>
-      <button class="btn btn-primary btn-sm" onclick="openAddFeedbackModal()">
-        <i class="fas fa-comment-medical"></i> Registrar Feedback 1:1
-      </button>
-    </div>
-    <div>
-      ${feedbacks.length === 0 ? '<p style="color: var(--color-muted); font-size: 0.9rem;">Nenhum feedback registrado até o momento.</p>' : 
-        feedbacks.map(f => `
-          <div class="feedback-entry">
-            <div class="feedback-header">
-              <span><strong>Avaliador:</strong> ${f.author}</span>
-              <span><i class="far fa-calendar-alt"></i> ${f.date}</span>
-            </div>
-            <div class="feedback-body">${f.text}</div>
-          </div>
-        `).join("")
-      }
-    </div>
-  `;
-}
-
 function initModals() {
-  document.querySelectorAll(".modal-tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetTab = btn.getAttribute("data-tab");
-      document.querySelectorAll(".modal-tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-
-      btn.classList.add("active");
-      const targetPane = document.getElementById(targetTab);
-      if (targetPane) targetPane.classList.add("active");
-    });
-  });
-
   document.querySelectorAll(".modal-close, [data-modal-dismiss]").forEach(btn => {
     btn.addEventListener("click", () => {
       closeAllModals();
@@ -1062,19 +864,6 @@ function initModals() {
             size: "210 KB"
           }
         ],
-        feedbacks: [
-          {
-            date: `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`,
-            author: "RH Enactus UniMetrocamp",
-            text: "Criação da pasta digital do integrante e integração inicial no time."
-          }
-        ],
-        attendance: {
-          percentage: "100%",
-          present: 1,
-          total: 1,
-          notes: "Membro recém-integrado à equipe Enactus UniMetrocamp."
-        }
       };
 
       state.members.unshift(newMember);
@@ -1119,35 +908,6 @@ function initModals() {
       showToast("Documento anexado à pasta com sucesso!");
     });
   }
-
-  const formFeedback = document.getElementById("formAddFeedback");
-  if (formFeedback) {
-    formFeedback.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!state.selectedMemberId) return;
-
-      const evaluator = document.getElementById("fbAuthor").value.trim();
-      const text = document.getElementById("fbText").value.trim();
-      const member = state.members.find(m => m.id === state.selectedMemberId);
-      if (!member) return;
-
-      const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-
-      if (!member.feedbacks) member.feedbacks = [];
-      member.feedbacks.unshift({
-        date: dateStr,
-        author: evaluator,
-        text: text
-      });
-
-      Storage.saveMembers(state.members);
-      renderMemberFeedbacks(member);
-      closeModal("addFeedbackModal");
-      formFeedback.reset();
-      showToast("Feedback 1:1 registrado com sucesso!");
-    });
-  }
 }
 
 window.openModal = function(modalId) {
@@ -1179,10 +939,6 @@ window.openNewMemberModal = function() {
 
 window.openAddDocModal = function() {
   openModal("addDocumentModal");
-};
-
-window.openAddFeedbackModal = function() {
-  openModal("addFeedbackModal");
 };
 
 window.resetAppDemoData = function() {

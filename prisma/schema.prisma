@@ -25,6 +25,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   sessions  Session[]
+  reviewedApplications RecruitmentApplication[]
 
   @@map("users")
 }
@@ -73,6 +74,7 @@ model Member {
   updatedAt      DateTime @updatedAt
 
   documents  MemberDocument[]
+  signatureRequests SignatureRecipient[]
   feedbacks  MemberFeedback[]
   attendance MemberAttendance?
 
@@ -88,8 +90,62 @@ model MemberDocument {
   date     String
   size     String
   fileUrl  String? @db.Text
+  signature SignatureSubmission?
 
   @@map("member_documents")
+}
+
+// O PDF é uma cópia fixa. A exclusão da origem desativa o link sem perder entregas.
+model SignatureCollection {
+  id           String    @id @default(cuid())
+  sourceId     Int?
+  source       RepositoryDoc? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  code         String    @unique
+  title        String
+  description  String    @db.Text
+  fileUrl      String    @db.Text
+  digest       String
+  deadline     String    @default("") // YYYY-MM-DD, inclusive, no horário de São Paulo
+  createdAt    DateTime  @default(now())
+  closedAt     DateTime?
+  recipients   SignatureRecipient[]
+  submissions  SignatureSubmission[]
+
+  @@index([digest])
+  @@index([sourceId])
+  @@map("signature_collections")
+}
+
+model SignatureRecipient {
+  collectionId String
+  collection   SignatureCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  memberId     Int
+  member       Member              @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, memberId])
+  @@map("signature_recipients")
+}
+
+model SignatureSubmission {
+  id           String    @id @default(cuid())
+  collectionId String
+  collection   SignatureCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  receivedAt   DateTime  @default(now())
+  size         String
+  digest       String
+  fileUrl      String?   @db.Text // Só enquanto aguarda conferência. A pasta guarda o original aprovado.
+  status       String    @default("waiting")
+  reviewer     String    @default("")
+  reviewedAt   DateTime?
+  reason       String    @default("")
+  memberId     Int?
+  documentId   Int?      @unique
+  document     MemberDocument? @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, digest])
+  @@unique([collectionId, memberId])
+  @@index([collectionId, receivedAt])
+  @@map("signature_submissions")
 }
 
 model MemberFeedback {
@@ -144,6 +200,7 @@ model Event {
   title        String
   day          String
   month        String
+  year         Int?
   timeLocation String
   tag          String
   isUrgent     Boolean  @default(false)
@@ -184,6 +241,7 @@ model RepositoryDoc {
   linkUrl     String?  @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  collections SignatureCollection[]
 
   @@map("repository_docs")
 }
@@ -213,4 +271,45 @@ model ProcessoArea {
   updatedAt   DateTime @updatedAt
 
   @@map("processo_areas")
+}
+
+// Cada vaga tem suas próprias inscrições. Uma área pode existir sem vaga.
+model Vacancy {
+  id           Int                      @id @default(autoincrement())
+  title        String                   @db.VarChar(100)
+  area         String                   @default("") @db.VarChar(80)
+  description  String                   @db.Text
+  groupUrl     String                   @default("") @db.VarChar(500)
+  open         Boolean                  @default(false)
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  applications RecruitmentApplication[]
+
+  @@map("vacancies")
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+model RecruitmentApplication {
+  id           Int               @id @default(autoincrement())
+  vacancyId    Int
+  vacancy      Vacancy           @relation(fields: [vacancyId], references: [id], onDelete: Restrict)
+  name         String            @db.VarChar(100)
+  email        String            @db.VarChar(254)
+  phone        String            @db.VarChar(11)
+  course       String            @db.VarChar(120)
+  motivation   String            @default("") @db.VarChar(1000)
+  consentAt    DateTime          @default(now())
+  status       ApplicationStatus @default(PENDING)
+  reviewedAt   DateTime?
+  reviewerId   String?
+  reviewer     User?             @relation(fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@unique([vacancyId, email])
+  @@index([status, consentAt])
+  @@map("recruitment_applications")
 }

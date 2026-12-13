@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./style.css";
 @import "./refinements.css";
+@import "./motion.css";
 
 html,
 body {

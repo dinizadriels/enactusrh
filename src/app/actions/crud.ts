@@ -3,19 +3,19 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireStaffAccess } from "@/lib/staff-access";
+import { areaErrors, areaIcons, areaName, type AreaDraft } from "@/lib/area-fields";
+import { memberStatus } from "@/lib/member-status";
+import { eventData, eventErrors, type EventFields } from "@/lib/event-fields";
+import { listCollections } from "@/lib/signature-collections";
 import {
   Member,
   DocumentItem,
-  FeedbackItem,
-  AttendanceInfo,
   Comunicado,
   EventItem,
-  POPItem,
   RepositoryDocItem,
-  ProcessoEtapaItem,
   ProcessoAreaItem,
   DepartmentType,
-  MemberStatus,
+  memberStatuses,
   ComunicadoCategory,
   ComunicadoPriority,
 } from "@/lib/types";
@@ -62,8 +62,68 @@ function formatCPF(cpf?: string | null): string {
 }
 
 
+// O painel carrega os PDFs de cada integrante somente ao abrir o anexo.
+async function memberDocuments() {
+  const rows = await prisma.$queryRaw<(DocumentItem & { memberId: number })[]>`
+    SELECT d.id, d."memberId", d.name, d.type, d.date, d.size, s.id IS NOT NULL AS signed,
+      CASE WHEN d."fileUrl" IS NULL OR d."fileUrl" = '' THEN NULL
+           WHEN d."fileUrl" ~* '^https?://' THEN d."fileUrl"
+           ELSE 'pdf:member:' || d.id END AS "fileUrl"
+    FROM member_documents d LEFT JOIN signature_submissions s ON s."documentId" = d.id
+    ORDER BY d.id DESC
+  `;
+  const index = new Map<number, DocumentItem[]>();
+  for (const { memberId, ...row } of rows) {
+    const list = index.get(memberId) ?? [];
+    list.push({ ...row, fileUrl: row.fileUrl || undefined });
+    index.set(memberId, list);
+  }
+  return index;
+}
+
+async function libraryDocuments(): Promise<RepositoryDocItem[]> {
+  type Row = Omit<RepositoryDocItem, "updatedAt"> & { updatedAt: Date };
+  const rows = await prisma.$queryRaw<Row[]>`
+    SELECT id, title, description, meta, icon, "fileType", "linkUrl", "updatedAt",
+      CASE WHEN "fileUrl" IS NULL OR "fileUrl" = '' THEN NULL
+           WHEN "fileUrl" ~* '^https?://' THEN "fileUrl"
+           ELSE 'pdf:library:' || id END AS "fileUrl"
+    FROM repository_docs ORDER BY id
+  `;
+  return rows.map(row => ({ ...row, fileUrl: row.fileUrl || undefined, linkUrl: row.linkUrl || undefined,
+    updatedAt: row.updatedAt.toISOString() }));
+}
+
+export async function getPdfAction(reference: string): Promise<string | null> {
+  try {
+    await requireStaffAccess();
+    if (typeof reference !== "string") return null;
+    const signature = /^pdf:(collection|submission):([a-z0-9]{12,40})$/.exec(reference);
+    if (signature) {
+      const where = { id: signature[2] };
+      if (signature[1] === "collection") {
+        const template = await prisma.signatureCollection.findUnique({ where, select: { fileUrl: true } });
+        return template?.fileUrl ?? null;
+      }
+      const submission = await prisma.signatureSubmission.findUnique({
+        where, select: { fileUrl: true, document: { select: { fileUrl: true } } },
+      });
+      return submission?.document?.fileUrl || submission?.fileUrl || null;
+    }
+    const match = /^pdf:(member|library):([1-9]\d{0,9})$/.exec(reference);
+    if (!match || Number(match[2]) > 2147483647) return null;
+    const query = { where: { id: Number(match[2]) }, select: { fileUrl: true } } as const;
+    const attachment = match[1] === "member"
+      ? await prisma.memberDocument.findUnique(query)
+      : await prisma.repositoryDoc.findUnique(query);
+    return attachment?.fileUrl || null;
+  } catch {
+    return null;
+  }
+}
+
 // ============================================================
-// CARREGAR DADOS COMPLETOS DO BANCO POSTGRESQL
+// CARREGAR DADOS DO PAINEL
 // ============================================================
 export async function getDatabaseDataAction() {
   try {
@@ -72,17 +132,13 @@ export async function getDatabaseDataAction() {
       dbMembers,
       dbComunicados,
       dbEvents,
-      dbPops,
-      dbRepoDocs,
-      dbEtapas,
+      repositoryDocs,
       dbAreas,
+      vacancies,
+      documents,
+      collections,
     ] = await Promise.all([
       prisma.member.findMany({
-        include: {
-          documents: true,
-          feedbacks: true,
-          attendance: true,
-        },
         orderBy: { id: "asc" },
       }),
       prisma.comunicado.findMany({
@@ -91,18 +147,19 @@ export async function getDatabaseDataAction() {
       prisma.event.findMany({
         orderBy: { id: "asc" },
       }),
-      prisma.pOP.findMany({
-        orderBy: { code: "asc" },
-      }),
-      prisma.repositoryDoc.findMany({
-        orderBy: { id: "asc" },
-      }),
-      prisma.processoEtapa.findMany({
-        orderBy: { order: "asc" },
-      }),
+      libraryDocuments(),
       prisma.processoArea.findMany({
-        orderBy: { order: "asc" },
+        orderBy: [{ order: "asc" }, { id: "asc" }],
       }),
+      prisma.vacancy.findMany({
+        select: {
+          id: true, title: true, area: true, open: true,
+          _count: { select: { applications: { where: { status: "PENDING" } } } },
+        },
+        orderBy: { id: "desc" },
+      }),
+      memberDocuments(),
+      listCollections(),
     ]);
 
     // Mapear membros para o formato da interface
@@ -125,40 +182,12 @@ export async function getDatabaseDataAction() {
       deficiencia: (m as any).deficiencia || "",
       hobby: m.hobby,
       curiosity: m.curiosity,
-      status: m.status as MemberStatus,
+      status: memberStatus(m.status),
       email: m.email,
       phone: m.phone,
       linkedin: m.linkedin,
       avatarClass: m.avatarClass || undefined,
-      documents: m.documents.map((d: any) => ({
-        id: d.id,
-        name: d.name,
-        type: d.type,
-        date: d.date,
-        size: d.size,
-        fileUrl: d.fileUrl || undefined,
-      })),
-      feedbacks: m.feedbacks.map((f) => ({
-        id: f.id,
-        date: f.date,
-        author: f.author,
-        text: f.text,
-      })),
-      attendance: m.attendance
-        ? {
-            percentage: m.attendance.percentage,
-            present: m.attendance.present,
-            total: m.attendance.total,
-            courses: (m.attendance as any).courses ?? 0,
-            notes: m.attendance.notes,
-          }
-        : {
-            percentage: "100%",
-            present: 12,
-            total: 12,
-            courses: 0,
-            notes: "Frequência regular.",
-          },
+      documents: documents.get(m.id) ?? [],
     }));
 
     const comunicados: Comunicado[] = dbComunicados.map((c) => ({
@@ -179,39 +208,11 @@ export async function getDatabaseDataAction() {
       title: e.title,
       day: e.day,
       month: e.month,
+      year: e.year,
       timeLocation: e.timeLocation,
       tag: e.tag,
       isUrgent: e.isUrgent,
       description: e.description,
-    }));
-
-    const pops: POPItem[] = dbPops.map((p) => ({
-      id: p.id,
-      code: p.code,
-      title: p.title,
-      responsible: p.responsible,
-      objective: p.objective,
-      steps: p.steps,
-      documents: p.documents,
-    }));
-
-    const repositoryDocs: RepositoryDocItem[] = dbRepoDocs.map((d: any) => ({
-      id: d.id,
-      title: d.title,
-      description: d.description,
-      meta: d.meta,
-      icon: d.icon,
-      fileType: d.fileType,
-      fileUrl: d.fileUrl || undefined,
-      linkUrl: d.linkUrl || undefined,
-    }));
-
-    const processoEtapas: ProcessoEtapaItem[] = dbEtapas.map((e) => ({
-      id: e.id,
-      stepNumber: e.stepNumber,
-      title: e.title,
-      description: e.description,
-      order: e.order,
     }));
 
     const processoAreas: ProcessoAreaItem[] = dbAreas.map((a) => ({
@@ -228,11 +229,10 @@ export async function getDatabaseDataAction() {
         members,
         comunicados,
         events,
-        pops,
-        repoDocs: repositoryDocs,
         repositoryDocs,
-        processoEtapas,
+        collections,
         processoAreas,
+        vacancies: vacancies.map(({ _count, ...vacancy }) => ({ ...vacancy, pending: _count.applications })),
       },
     };
   } catch (error) {
@@ -247,94 +247,40 @@ export async function getDatabaseDataAction() {
 export async function saveMemberAction(memberData: Partial<Member> & { name: string; role: string }) {
   try {
     await requireStaffAccess();
-    let resultId: number;
-    let existing = null;
-    if (memberData.id && memberData.id < 1000000000) {
-      existing = await prisma.member.findUnique({ where: { id: memberData.id } });
+    if (!memberData.name.trim() || !memberData.role.trim() || !memberData.department) {
+      return { success: false, error: "Informe nome, cargo e área." };
     }
-
-    if (existing) {
-      // Atualizar existente
-      const updated = await prisma.member.update({
-        where: { id: memberData.id },
-        data: {
-          name: memberData.name,
-          role: memberData.role,
-          department: memberData.department || "rh",
-          departmentName: memberData.departmentName || "Recursos Humanos",
-          course: memberData.course || "",
-          semester: memberData.semester || "",
-          entryDate: memberData.entryDate || "",
-          collegeEntryDate: memberData.collegeEntryDate || "",
-          birthDate: formatDateBR(memberData.birthDate),
-          rg: formatRG(memberData.rg),
-          cpf: formatCPF(memberData.cpf),
-          hobby: memberData.hobby || "",
-          curiosity: memberData.curiosity || "",
-          status: memberData.status || "Ativo",
-          email: memberData.email || "",
-          phone: memberData.phone || "",
-          linkedin: memberData.linkedin || "",
-          avatarClass: memberData.avatarClass || null,
-          raca: memberData.raca || "",
-          genero: memberData.genero || "",
-          orientacaoSexual: memberData.orientacaoSexual || "",
-          deficiencia: memberData.deficiencia || "",
-        } as any,
-      });
-      resultId = updated.id;
-    } else {
-      // Criar novo
-      const created = await prisma.member.create({
-        data: {
-          name: memberData.name,
-          role: memberData.role,
-          department: memberData.department || "rh",
-          departmentName: memberData.departmentName || "Recursos Humanos",
-          course: memberData.course || "UniMetrocamp",
-          semester: memberData.semester || "1º Semestre",
-          entryDate: memberData.entryDate || "2026",
-          collegeEntryDate: memberData.collegeEntryDate || "",
-          birthDate: formatDateBR(memberData.birthDate),
-          rg: formatRG(memberData.rg),
-          cpf: formatCPF(memberData.cpf),
-          raca: memberData.raca || "",
-          genero: memberData.genero || "",
-          orientacaoSexual: memberData.orientacaoSexual || "",
-          deficiencia: memberData.deficiencia || "",
-          hobby: memberData.hobby || "",
-          curiosity: memberData.curiosity || "",
-          status: memberData.status || "Ativo",
-          email: memberData.email || "",
-          phone: memberData.phone || "",
-          linkedin: memberData.linkedin || "",
-          avatarClass: memberData.avatarClass || "bg-amber-500 text-white",
-          attendance: {
-            create: {
-              percentage: "100%",
-              present: 12,
-              total: 12,
-              notes: "Novo integrante cadastrado.",
-            },
-          },
-        } as any,
-      });
-      resultId = created.id;
+    if (memberData.status !== undefined && !memberStatuses.includes(memberData.status)) {
+      return { success: false, error: "Escolha Ativo ou Desligado." };
     }
-
-    // Persistir dados de diversidade diretamente na tabela Postgres
-    try {
-      await prisma.$executeRawUnsafe(
-        `UPDATE "members" SET "raca" = $1, "genero" = $2, "orientacaoSexual" = $3, "deficiencia" = $4 WHERE "id" = $5`,
-        memberData.raca || "",
-        memberData.genero || "",
-        memberData.orientacaoSexual || "",
-        memberData.deficiencia || "",
-        resultId
-      );
-    } catch (sqlErr) {
-      console.warn("Aviso ao sincronizar campos adicionais:", sqlErr);
-    }
+    const input = {
+      name: memberData.name.trim(),
+      role: memberData.role.trim(),
+      department: memberData.department || "rh",
+      departmentName: memberData.departmentName || "Recursos Humanos",
+      course: memberData.course || "",
+      semester: memberData.semester || "",
+      entryDate: memberData.entryDate || "",
+      collegeEntryDate: memberData.collegeEntryDate || "",
+      // No Prisma, os campos omitidos mantêm o valor anterior na edição.
+      birthDate: memberData.birthDate === undefined ? undefined : formatDateBR(memberData.birthDate),
+      rg: memberData.rg === undefined ? undefined : formatRG(memberData.rg),
+      cpf: memberData.cpf === undefined ? undefined : formatCPF(memberData.cpf),
+      hobby: memberData.hobby || "",
+      curiosity: memberData.curiosity || "",
+      status: memberData.status,
+      email: memberData.email || "",
+      phone: memberData.phone || "",
+      linkedin: memberData.linkedin || "",
+      avatarClass: memberData.avatarClass || null,
+      raca: memberData.raca,
+      genero: memberData.genero,
+      orientacaoSexual: memberData.orientacaoSexual,
+      deficiencia: memberData.deficiencia,
+    };
+    const { id: resultId } = memberData.id
+      ? await prisma.member.update({ where: { id: memberData.id }, data: input, select: { id: true } })
+      : await prisma.member.create({ data: input, select: { id: true } });
 
     revalidateAll();
     return { success: true, memberId: resultId };
@@ -364,36 +310,51 @@ export async function deleteMemberAction(memberId: number) {
 }
 
 // ============================================================
-// CRUD DOCUMENTOS DE INTEGRANTES (DOSSIÊ)
+// CRUD DOCUMENTOS DE INTEGRANTES
 // ============================================================
+// Um arquivo já salvo é omitido durante a edição. A string vazia remove o anexo.
+function attachmentError(fileUrl?: string) {
+  if (!fileUrl) return;
+  const prefix = "data:application/pdf;base64,";
+  if (!fileUrl.startsWith(prefix)) return "Selecione um arquivo PDF.";
+  const bytes = Buffer.from(fileUrl.slice(prefix.length), "base64");
+  if (bytes.length > 5 * 1024 * 1024) return "O PDF ultrapassa 5 MB.";
+  if (bytes.toString("ascii", 0, 5) !== "%PDF-") return "O arquivo não contém um PDF válido.";
+}
+
 export async function saveMemberDocumentAction(
   memberId: number,
   docData: { id?: number; name: string; type: string; date?: string; size?: string; fileUrl?: string }
 ) {
   try {
     await requireStaffAccess();
+    const error = attachmentError(docData.fileUrl);
+    if (error) return { success: false, error };
+    if (!docData.id && !docData.fileUrl) return { success: false, error: "Selecione o PDF do documento." };
     let resultDoc;
     if (docData.id && docData.id < 1000000000) {
       // Atualizar existente
       resultDoc = await prisma.memberDocument.update({
-        where: { id: docData.id },
+        select: { id: true },
+        where: { id: docData.id, memberId, signature: null },
         data: {
           name: docData.name,
           type: docData.type,
           ...(docData.date ? { date: docData.date } : {}),
-          ...(docData.size ? { size: docData.size } : {}),
+          ...(docData.size !== undefined ? { size: docData.size } : {}),
           ...((docData as any).fileUrl !== undefined ? { fileUrl: docData.fileUrl } : {}),
         } as any,
       });
     } else {
       // Criar novo
       resultDoc = await prisma.memberDocument.create({
+        select: { id: true },
         data: {
           memberId,
           name: docData.name,
           type: docData.type,
           date: docData.date || new Date().toLocaleDateString("pt-BR"),
-          size: docData.size || "240 KB",
+          size: docData.size || "",
           ...((docData as any).fileUrl ? { fileUrl: docData.fileUrl } : {}),
         } as any,
       });
@@ -416,92 +377,6 @@ export async function deleteMemberDocumentAction(docId: number) {
     return { success: true };
   } catch (error) {
     console.error("Erro ao excluir documento:", error);
-    return { success: false, error: String(error) };
-  }
-}
-
-// ============================================================
-// CRUD FEEDBACKS DE INTEGRANTES (DOSSIÊ)
-// ============================================================
-export async function saveMemberFeedbackAction(
-  memberId: number,
-  fbData: { id?: number; author: string; text: string; date?: string }
-) {
-  try {
-    await requireStaffAccess();
-    let resultFb;
-    if (fbData.id && fbData.id < 1000000000) {
-      resultFb = await prisma.memberFeedback.update({
-        where: { id: fbData.id },
-        data: {
-          author: fbData.author,
-          text: fbData.text,
-          ...(fbData.date ? { date: fbData.date } : {}),
-        },
-      });
-    } else {
-      resultFb = await prisma.memberFeedback.create({
-        data: {
-          memberId,
-          author: fbData.author,
-          text: fbData.text,
-          date: fbData.date || new Date().toLocaleDateString("pt-BR"),
-        },
-      });
-    }
-    revalidateAll();
-    return { success: true, feedback: resultFb };
-  } catch (error) {
-    console.error("Erro ao salvar feedback:", error);
-    return { success: false, error: String(error) };
-  }
-}
-
-export async function deleteMemberFeedbackAction(feedbackId: number) {
-  try {
-    await requireStaffAccess();
-    await prisma.memberFeedback.delete({
-      where: { id: feedbackId },
-    });
-    revalidateAll();
-    return { success: true };
-  } catch (error) {
-    console.error("Erro ao excluir feedback:", error);
-    return { success: false, error: String(error) };
-  }
-}
-
-// ============================================================
-// CRUD PRESENÇA / ASSIDUIDADE
-// ============================================================
-export async function saveMemberAttendanceAction(
-  memberId: number,
-  attData: { present: number; total: number; courses?: number; percentage: string; notes?: string }
-) {
-  try {
-    await requireStaffAccess();
-    const updated = await prisma.memberAttendance.upsert({
-      where: { memberId },
-      update: {
-        present: attData.present,
-        total: attData.total,
-        courses: Number(attData.courses || 0),
-        percentage: attData.percentage,
-        notes: attData.notes || "",
-      } as any,
-      create: {
-        memberId,
-        present: attData.present,
-        total: attData.total,
-        courses: Number(attData.courses || 0),
-        percentage: attData.percentage,
-        notes: attData.notes || "",
-      } as any,
-    });
-    revalidateAll();
-    return { success: true, attendance: updated };
-  } catch (error) {
-    console.error("Erro ao salvar assiduidade:", error);
     return { success: false, error: String(error) };
   }
 }
@@ -571,41 +446,27 @@ export async function deleteComunicadoAction(comId: number) {
 // ============================================================
 // CRUD CRONOGRAMA / EVENTOS
 // ============================================================
-export async function saveEventAction(eventData: Partial<EventItem> & { title: string }) {
+export async function saveEventAction(fields: EventFields, id?: number) {
   try {
     await requireStaffAccess();
-    let resultEvt;
-    if (eventData.id && eventData.id < 1000000000) {
-      resultEvt = await prisma.event.update({
-        where: { id: eventData.id },
-        data: {
-          title: eventData.title,
-          day: eventData.day || "15",
-          month: eventData.month || "Out",
-          timeLocation: eventData.timeLocation || "19h30 • Online",
-          tag: eventData.tag || "RH",
-          isUrgent: eventData.isUrgent || false,
-          description: eventData.description || "",
-        },
-      });
-    } else {
-      resultEvt = await prisma.event.create({
-        data: {
-          title: eventData.title,
-          day: eventData.day || "15",
-          month: eventData.month || "Out",
-          timeLocation: eventData.timeLocation || "19h30 • Online",
-          tag: eventData.tag || "RH",
-          isUrgent: eventData.isUrgent || false,
-          description: eventData.description || "",
-        },
-      });
+    if (id !== undefined && (!Number.isInteger(id) || id < 1)) return { success: false, message: "Evento inválido." };
+    const original = id ? await prisma.event.findUnique({ where: { id } }) : undefined;
+    if (original === null) return { success: false, message: "Este evento já foi excluído." };
+    if (typeof fields.isUrgent !== "boolean" || typeof fields.allDay !== "boolean" ||
+        (fields.date !== null && typeof fields.date !== "string") ||
+        [fields.title, fields.time, fields.location, fields.link, fields.tag, fields.description].some(field => typeof field !== "string")) {
+      return { success: false, message: "Confira os dados do evento." };
     }
+    const message = Object.values(eventErrors(fields, original))[0];
+    if (message) return { success: false, message };
+    const data = eventData(fields, original);
+    const resultEvt = id
+      ? await prisma.event.update({ where: { id }, data })
+      : await prisma.event.create({ data });
     revalidateAll();
     return { success: true, event: resultEvt };
-  } catch (error) {
-    console.error("Erro ao salvar evento:", error);
-    return { success: false, error: String(error) };
+  } catch {
+    return { success: false, message: "Não foi possível salvar o evento. Tente novamente." };
   }
 }
 
@@ -627,97 +488,28 @@ export async function deleteEventAction(eventId: number) {
 }
 
 // ============================================================
-// CRUD POPS
-// ============================================================
-export async function savePopAction(popData: Partial<POPItem> & { code: string; title: string }) {
-  try {
-    await requireStaffAccess();
-    let resultPop;
-    const existing = await prisma.pOP.findUnique({
-      where: { code: popData.code },
-    });
-
-    if (existing) {
-      resultPop = await prisma.pOP.update({
-        where: { code: popData.code },
-        data: {
-          title: popData.title,
-          responsible: popData.responsible || "Diretoria de RH",
-          objective: popData.objective || "",
-          steps: popData.steps || [],
-          documents: popData.documents || "",
-        },
-      });
-    } else {
-      resultPop = await prisma.pOP.create({
-        data: {
-          code: popData.code,
-          title: popData.title,
-          responsible: popData.responsible || "Diretoria de RH",
-          objective: popData.objective || "",
-          steps: popData.steps || [],
-          documents: popData.documents || "",
-        },
-      });
-    }
-    revalidateAll();
-    return { success: true, pop: resultPop };
-  } catch (error) {
-    console.error("Erro ao salvar POP:", error);
-    return { success: false, error: String(error) };
-  }
-}
-
-export async function deletePopAction(popId: number) {
-  try {
-    await requireStaffAccess();
-    const existing = await prisma.pOP.findUnique({ where: { id: popId } });
-    if (existing) {
-      await prisma.pOP.delete({
-        where: { id: popId },
-      });
-    }
-    revalidateAll();
-    return { success: true };
-  } catch (error) {
-    console.error("Erro ao deletar POP:", error);
-    return { success: false, error: String(error) };
-  }
-}
-
-// ============================================================
 // CRUD REPOSITÓRIO OFICIAL DE MODELOS / DOCUMENTOS DE RH
 // ============================================================
-export async function saveRepositoryDocAction(docData: Partial<RepositoryDocItem> & { title: string }) {
+export async function saveRepositoryDocAction(
+  docData: Pick<RepositoryDocItem, "title" | "description" | "meta" | "fileUrl"> & { id?: number }
+) {
   try {
     await requireStaffAccess();
-    let resultDoc;
-    if (docData.id && docData.id < 1000000000) {
-      resultDoc = await prisma.repositoryDoc.update({
-        where: { id: docData.id },
-        data: {
-          title: docData.title,
-          description: docData.description || "",
-          meta: docData.meta || "PDF • Informativo",
-          icon: docData.icon || "fas fa-file-pdf",
-          fileType: docData.fileType || "PDF",
-          ...((docData as any).fileUrl !== undefined ? { fileUrl: docData.fileUrl } : {}),
-          ...((docData as any).linkUrl !== undefined ? { linkUrl: docData.linkUrl } : {}),
-        } as any,
-      });
-    } else {
-      resultDoc = await prisma.repositoryDoc.create({
-        data: {
-          title: docData.title,
-          description: docData.description || "",
-          meta: docData.meta || "PDF • Informativo",
-          icon: docData.icon || "fas fa-file-pdf",
-          fileType: docData.fileType || "PDF",
-          ...((docData as any).fileUrl ? { fileUrl: docData.fileUrl } : {}),
-          ...((docData as any).linkUrl ? { linkUrl: docData.linkUrl } : {}),
-        } as any,
-      });
+    const { id, title, description, meta, fileUrl } = docData;
+    if (!fileUrl && (!id || fileUrl !== undefined)) {
+      return { success: false, error: "Selecione o PDF do documento." };
     }
+    const error = attachmentError(fileUrl);
+    if (error) return { success: false, error };
+
+    // Editar os dados de um registro antigo não altera seu anexo nem seu endereço original.
+    const data = {
+      title, description, meta,
+      ...(fileUrl ? { fileUrl, fileType: "PDF", icon: "fas fa-file-pdf" } : {}),
+    };
+    const resultDoc = id
+      ? await prisma.repositoryDoc.update({ where: { id }, data, select: { id: true } })
+      : await prisma.repositoryDoc.create({ data, select: { id: true } });
     revalidateAll();
     return { success: true, doc: resultDoc };
   } catch (error) {
@@ -729,12 +521,15 @@ export async function saveRepositoryDocAction(docData: Partial<RepositoryDocItem
 export async function deleteRepositoryDocAction(docId: number) {
   try {
     await requireStaffAccess();
-    const existing = await prisma.repositoryDoc.findUnique({ where: { id: docId } });
-    if (existing) {
-      await prisma.repositoryDoc.delete({
-        where: { id: docId },
+    if (!Number.isSafeInteger(docId) || docId < 1) return { success: false };
+    await prisma.$transaction(async tx => {
+      // Serializa com a criação de coletas. O vínculo é desfeito pela FK ao excluir a origem.
+      await tx.$queryRaw`SELECT id FROM repository_docs WHERE id = ${docId} FOR UPDATE`;
+      await tx.signatureCollection.updateMany({
+        where: { sourceId: docId, closedAt: null }, data: { closedAt: new Date() },
       });
-    }
+      await tx.repositoryDoc.deleteMany({ where: { id: docId } });
+    });
     revalidateAll();
     return { success: true };
   } catch (error) {
@@ -743,87 +538,48 @@ export async function deleteRepositoryDocAction(docId: number) {
   }
 }
 
-// ============================================================
-// CRUD PROCESSO SELETIVO (ETAPAS E ÁREAS)
-// ============================================================
-export async function saveProcessoEtapaAction(etapaData: Partial<ProcessoEtapaItem> & { title: string }) {
+// Áreas do processo seletivo
+export async function saveProcessoAreaAction(draft: AreaDraft) {
   try {
     await requireStaffAccess();
-    let resultEtapa;
-    if (etapaData.id && etapaData.id < 1000000000) {
-      resultEtapa = await prisma.processoEtapa.update({
-        where: { id: etapaData.id },
-        data: {
-          stepNumber: etapaData.stepNumber || "01",
-          title: etapaData.title,
-          description: etapaData.description || "",
-          order: etapaData.order || 1,
-        },
-      });
-    } else {
-      resultEtapa = await prisma.processoEtapa.create({
-        data: {
-          stepNumber: etapaData.stepNumber || "01",
-          title: etapaData.title,
-          description: etapaData.description || "",
-          order: etapaData.order || 1,
-        },
-      });
+    const { id, order, icon } = draft;
+    if (typeof draft.title !== "string" || typeof draft.description !== "string" ||
+        !Number.isInteger(order) || order < 1 || (id !== undefined && (!Number.isInteger(id) || id < 1)) ||
+        !Object.hasOwn(areaIcons, icon)) {
+      return { success: false, message: "Confira os dados da área." };
     }
-    revalidateAll();
-    return { success: true, etapa: resultEtapa };
-  } catch (error) {
-    console.error("Erro ao salvar etapa do processo seletivo:", error);
-    return { success: false, error: String(error) };
-  }
-}
 
-export async function deleteProcessoEtapaAction(etapaId: number) {
-  try {
-    await requireStaffAccess();
-    const existing = await prisma.processoEtapa.findUnique({ where: { id: etapaId } });
-    if (existing) {
-      await prisma.processoEtapa.delete({
-        where: { id: etapaId },
+    const result = await prisma.$transaction(async tx => {
+      const areas = await tx.processoArea.findMany({
+        select: { id: true, title: true, order: true },
+        orderBy: [{ order: "asc" }, { id: "asc" }],
       });
-    }
-    revalidateAll();
-    return { success: true };
-  } catch (error) {
-    console.error("Erro ao deletar etapa:", error);
-    return { success: false, error: String(error) };
-  }
-}
+      const others = areas.filter(area => area.id !== id);
+      if (id !== undefined && others.length === areas.length) {
+        return { success: false, message: "Esta área foi excluída. Atualize a página." };
+      }
+      const errors = areaErrors(draft, others);
+      const message = errors.title || errors.description;
+      if (message) return { success: false, message };
 
-export async function saveProcessoAreaAction(areaData: Partial<ProcessoAreaItem> & { title: string }) {
-  try {
-    await requireStaffAccess();
-    let resultArea;
-    if (areaData.id && areaData.id < 1000000000) {
-      resultArea = await prisma.processoArea.update({
-        where: { id: areaData.id },
-        data: {
-          title: areaData.title,
-          description: areaData.description || "",
-          icon: areaData.icon || "fas fa-users",
-          order: areaData.order || 1,
-        },
-      });
-    } else {
-      resultArea = await prisma.processoArea.create({
-        data: {
-          title: areaData.title,
-          description: areaData.description || "",
-          icon: areaData.icon || "fas fa-users",
-          order: areaData.order || 1,
-        },
-      });
-    }
-    revalidateAll();
-    return { success: true, area: resultArea };
+      // A posição é relativa à lista exibida, mesmo quando há lacunas na numeração antiga.
+      const position = Math.min(order, others.length + 1);
+      for (const [index, other] of others.entries()) {
+        const next = index + 1 < position ? index + 1 : index + 2;
+        if (next !== other.order) {
+          await tx.processoArea.update({ where: { id: other.id }, data: { order: next } });
+        }
+      }
+      const data = { title: areaName(draft.title), description: draft.description.trim(), icon, order: position };
+      if (id !== undefined) await tx.processoArea.update({ where: { id }, data });
+      else await tx.processoArea.create({ data });
+      return { success: true };
+    }, { isolationLevel: "Serializable" });
+    if (result.success) revalidateAll();
+    return result;
   } catch (error) {
     console.error("Erro ao salvar área do processo seletivo:", error);
-    return { success: false, error: String(error) };
+    return { success: false, message: "Não foi possível salvar a área. Atualize a lista e tente novamente." };
   }
 }
 

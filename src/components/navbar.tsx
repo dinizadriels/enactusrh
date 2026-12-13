@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { SectionLink } from "@/components/section-link";
 import Image from "next/image";
 import { AppStorage } from "@/lib/storage";
 import {
@@ -67,7 +68,7 @@ export function Navbar() {
               </Link>
             ) : (
               <Link
-                href="/login"
+                href="/auth"
                 className="flex items-center gap-1.5 text-slate-200 hover:text-white font-medium transition-colors"
               >
                 <UserCheck className="w-3.5 h-3.5" />
@@ -96,36 +97,36 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-            <Link
-              href="/#inicio"
+            <SectionLink
+              section="inicio"
               className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#6F1476] hover:bg-purple-50/50 transition-colors"
             >
               Início
-            </Link>
-            <Link
-              href="/#comunicados"
+            </SectionLink>
+            <SectionLink
+              section="comunicados"
               className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#6F1476] hover:bg-purple-50/50 transition-colors"
             >
               Comunicados
-            </Link>
-            <Link
-              href="/#pastas"
+            </SectionLink>
+            <SectionLink
+              section="time"
               className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#6F1476] hover:bg-purple-50/50 transition-colors"
             >
               Integrantes
-            </Link>
-            <Link
-              href="/#processo-seletivo"
+            </SectionLink>
+            <SectionLink
+              section="processo-seletivo"
               className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#6F1476] hover:bg-purple-50/50 transition-colors"
             >
               Processo Seletivo
-            </Link>
-            <Link
-              href="/#calendario"
+            </SectionLink>
+            <SectionLink
+              section="calendario"
               className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#6F1476] hover:bg-purple-50/50 transition-colors"
             >
               Calendário
-            </Link>
+            </SectionLink>
           </nav>
 
           {/* Action CTA */}
@@ -140,7 +141,7 @@ export function Navbar() {
               </Link>
             ) : (
               <Link
-                href="/login"
+                href="/auth"
                 className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-bold transition-all hover:shadow-md"
               >
                 Login RH
@@ -167,45 +168,45 @@ export function Navbar() {
         {/* Mobile menu dropdown */}
         {isMobileMenuOpen && (
           <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-1 shadow-xl animate-in slide-in-from-top-2">
-            <Link
-              href="/#inicio"
+            <SectionLink
+              section="inicio"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               Início
-            </Link>
-            <Link
-              href="/#comunicados"
+            </SectionLink>
+            <SectionLink
+              section="comunicados"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Megaphone className="w-4 h-4 text-[#6F1476]" />
               Comunicados
-            </Link>
-            <Link
-              href="/#pastas"
+            </SectionLink>
+            <SectionLink
+              section="time"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Users className="w-4 h-4 text-[#6F1476]" />
               Integrantes & Pastas Digitais
-            </Link>
-            <Link
-              href="/#processo-seletivo"
+            </SectionLink>
+            <SectionLink
+              section="processo-seletivo"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Briefcase className="w-4 h-4 text-[#6F1476]" />
               Processo Seletivo
-            </Link>
-            <Link
-              href="/#calendario"
+            </SectionLink>
+            <SectionLink
+              section="calendario"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Calendar className="w-4 h-4 text-[#6F1476]" />
               Calendário de Eventos
-            </Link>
+            </SectionLink>
 
             <div className="pt-3 border-t border-slate-100">
               {isAuth ? (
@@ -219,7 +220,7 @@ export function Navbar() {
                 </Link>
               ) : (
                 <Link
-                  href="/login"
+                  href="/auth"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold text-sm"
                 >

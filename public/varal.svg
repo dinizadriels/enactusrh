@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title>Varal do time • Campinas</title>
+  <defs>
+    <pattern id="reticula" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2v2H0z" fill="#30154b" opacity=".36"/>
+    </pattern>
+    <pattern id="luzes" width="9" height="11" patternUnits="userSpaceOnUse">
+      <path d="M2 2h3v5H2z" fill="#ffe5a1"/>
+    </pattern>
+    <path id="nuvem" d="M0 14q4-4 16-4Q21 3 29 7c6-12 22-8 25 2q8-2 12 3l12 2z"/>
+    <path id="ave" d="M0 0Q8-1 12 4Q16 0 24 1Q16 2 12 8Q8 2 0 0Z"/>
+    <path id="estrela" d="M0-9Q1 0 7 0Q0 1 0 9Q-1 0-7 0Q0-1 0-9"/>
+    <path id="horizonte" d="M0 160V90h17v11h21V82h9V72h11v10h10v27h17v12h23V99h25v15h18V87h32v17h8V65h27v22h24v73z"/>
+    <path id="folha" d="M0 0C5-24 29-49 61-46L47-30l-13 2 8 3-12 8-8-1 3 4z"/>
+    <g id="janela" fill="#30154b">
+      <path d="M0 17V5a5 5 0 0 1 10 0v12z"/>
+      <path d="M5 2v15M0 6h10" stroke="#ffefce"/>
+    </g>
+  </defs>
+
+  <symbol id="pregador" viewBox="0 0 22 60">
+    <g stroke="#351848" stroke-linejoin="round" stroke-width="1.6">
+      <path fill="#d58119" d="M3 2h12l4 3v22l-2 5 2 5v20l-4 2H3z"/>
+      <path fill="#ffbf1b" d="M3 2h12v22l-2 5 2 6v24H3V35l2-6-2-6z"/>
+      <path d="M4 30h12M1 34h17v3H1z" fill="#fdf4e1"/>
+    </g>
+    <path stroke="#ffe692" stroke-width="2" d="M6 6v15m0 19v14"/>
+    <path stroke="#c8791a" d="M11 11v13m1 21v11"/>
+  </symbol>
+
+  <symbol id="estacao" viewBox="0 0 240 164">
+    <path fill="#ffca3f" d="M0 0h240v164H0z"/>
+    <circle fill="#ffdf81" cx="190" cy="106" r="40"/>
+    <g fill="#fff7df">
+      <use href="#nuvem" x="-27" y="30"/>
+      <use href="#nuvem" x="179" y="62"/>
+      <path d="M178 81h46l-20 2z"/>
+    </g>
+    <g fill="#30154b">
+      <use href="#ave" x="166" y="27"/>
+      <use href="#ave" transform="translate(194 21) scale(.62)"/>
+      <use href="#ave" transform="translate(194 39) scale(.7)"/>
+    </g>
+    <use href="#horizonte" fill="#e9a233" transform="translate(0 47) scale(1 .68)"/>
+    <g stroke="#30154b" stroke-linejoin="round" stroke-width="2.2">
+      <path fill="#9c72c4" d="M-5 110h82l24 25v32H-5z"/>
+      <path fill="#fff4d7" d="M-5 130h108v36H-5zM20 122V63h38v59z"/>
+      <path fill="#30154b" d="M39 21v22M13 65Q35 49 39 30Q45 52 65 65Z"/>
+      <path fill="#fff4d7" d="M14 65h50v5H14zM17 100h44v6H17z"/>
+      <circle fill="#ffbf1b" cx="39" cy="85" r="10"/>
+      <path fill="none" d="M39 77v8l5 3"/>
+      <path fill="#8052b8" d="M-1 134l40-28 39 28v34H-1z"/>
+      <path fill="#30154b" d="M-6 135l45-33 44 33-4 3-40-27-41 28z"/>
+    </g>
+    <path fill="#b696db" d="M24 62q10-8 15-25l-3 25z"/>
+    <path fill="#fcfaf4" d="M8 133h61v4H8zM4 142h70v20H4z"/>
+    <use href="#janela" x="12" y="144"/><use href="#janela" x="33" y="144"/><use href="#janela" x="54" y="144"/><use href="#janela" x="84" y="137"/>
+    <path fill="#8052b8" d="M91 164Q157 98 240 118v46z"/>
+    <path fill="url(#reticula)" d="M103 164Q157 98 240 118v46z"/>
+    <path fill="#30154b" d="M0 160Q72 161 125 147T240 136v28H0z"/>
+  </symbol>
+
+  <symbol id="voo" viewBox="0 0 240 164">
+    <path fill="#6732a2" d="M0 0h240v164H0z"/>
+    <g fill="#ac83dc">
+      <use href="#nuvem" x="-16" y="36"/>
+      <use href="#nuvem" x="195" y="85"/>
+      <use href="#nuvem" x="36" y="115"/>
+      <path d="M16 55h38l-22 2zM187 103h40l-35 2z"/>
+    </g>
+    <path d="M-10 74C53 77 95 126 51 126C3 126 27 79 67 108S165 137 195 63" fill="none" stroke="#fff5cc" stroke-linecap="round" stroke-width="2.4" stroke-dasharray="4 6"/>
+    <g stroke="#30154b" stroke-width="2" stroke-linejoin="round">
+      <path fill="#ffbf1b" d="M161 45l64-25-13 49-21-12z"/>
+      <path fill="#ae84d6" d="M183 54l42-34-34 37 1 19z"/>
+      <path fill="#fff7df" d="M192 76l-1-19 9 5z"/>
+    </g>
+    <g fill="#ffcf4b">
+      <use href="#estrela" x="68" y="28"/>
+      <use href="#estrela" x="153" y="104"/>
+    </g>
+    <path fill="#cfb5ed" d="M0 119q17-1 23 16 23-7 36 14 28-7 43 17H0zM240 122q-6-5-14 0-16-13-28 2-19-1-24 12-29-5-39 29h105z"/>
+    <path fill="url(#reticula)" d="M240 122q-6-5-14 0-16-13-28 2-19-1-24 12-29-5-39 29h105z"/>
+    <path fill="#fff8e9" d="M0 141q20-8 31 9 27-6 45 14H0zM240 134q-25-6-35 13-19-6-34 17h69z"/>
+  </symbol>
+
+  <symbol id="jardim" viewBox="0 0 240 164">
+    <path fill="#dac4f3" d="M0 0h240v164H0z"/>
+    <circle fill="#ffbf1b" cx="33" cy="46" r="23"/>
+    <g fill="#fff9eb">
+      <use href="#nuvem" x="-29" y="42"/>
+      <use href="#nuvem" x="145" y="27"/>
+    </g>
+    <path fill="#a476cd" d="M0 88q45 6 88 32T240 89v75H0z"/>
+    <path fill="#8151b4" d="M0 137Q51 158 145 115T240 99v65H0z"/>
+    <path fill="url(#reticula)" d="M0 137Q51 158 145 115T240 99v65H0z"/>
+    <g fill="#30154b">
+      <use href="#ave" transform="translate(161 54) scale(.61)"/>
+      <use href="#ave" transform="translate(64 26) scale(.72)"/>
+      <path d="M210 164q-13-52 12-98l4 1q-20 41-3 97z"/>
+      <use href="#folha" transform="translate(222 69) scale(-.7 .75) rotate(-18)"/>
+      <use href="#folha" transform="translate(222 69) scale(-.78 .8) rotate(38)"/>
+      <use href="#folha" transform="translate(222 69) scale(-.68 .8) rotate(84)"/>
+      <use href="#folha" transform="translate(222 69) rotate(-28)"/>
+      <use href="#folha" transform="translate(222 69) rotate(46)"/>
+      <use href="#folha" transform="translate(222 69) scale(.62 .65) rotate(112)"/>
+      <use href="#folha" transform="translate(29 164) rotate(-49)"/>
+      <use href="#folha" transform="translate(29 164) rotate(-17)"/>
+      <use href="#folha" transform="translate(25 164) rotate(17)"/>
+      <path d="M0 131Q65 148 104 150T240 118v46H0z"/>
+    </g>
+    <g fill="#ffbf1b">
+      <use href="#folha" transform="translate(8 164) scale(.5 .65)"/>
+      <use href="#folha" transform="translate(168 164) scale(-.48 .72)"/>
+      <use href="#folha" transform="translate(168 164) scale(.5 .7)"/>
+    </g>
+  </symbol>
+
+  <symbol id="cidade" viewBox="0 0 240 164">
+    <path fill="#361852" d="M0 0h240v164H0z"/>
+    <g fill="#ffcb3e">
+      <path d="M44 20a21 21 0 1 0 16 30Q31 55 44 20z"/>
+      <use href="#estrela" x="164" y="32"/>
+      <use href="#estrela" x="72" y="102"/>
+      <use href="#estrela" transform="translate(215 58) scale(.65)"/>
+    </g>
+    <g fill="#f7efdf">
+      <circle cx="17" cy="59" r="1.6"/><circle cx="68" cy="31" r="1.7"/><circle cx="182" cy="79" r="1.5"/>
+      <circle cx="31" cy="79" r="1.6"/><circle cx="101" cy="110" r="1.5"/><circle cx="207" cy="19" r="1.8"/>
+      <path d="M182 54l23-23-20 26z"/><circle cx="183" cy="55" r="2.7"/>
+    </g>
+    <use href="#horizonte" transform="translate(240 49) scale(-1 .7)" fill="#6e4096"/>
+    <path fill="#a47ccd" d="M0 164v-62h21v19h21V87h15v44h23v-12h14v14h35v-17h21v-9h21v20h30V94h39v70Z"/>
+    <path fill="#4e2383" d="M0 164v-52h26v14h27v15h64v-11h42V94h29V82h28v32h24v50Z"/>
+    <path fill="url(#luzes)" d="M3 116h17v32H3zM31 129h17v30H31zM163 98h18v26h-18zM193 86h18v48h-18zM220 120h14v28h-14z"/>
+    <path fill="#271439" d="M0 147q76 15 130-6t110 4v19H0z"/>
+    <path stroke="#271439" stroke-width="3" fill="none" d="M204 79V67M52 87V72M82 160v-33q0-10-10-10h-4"/>
+    <path fill="#ffcf46" d="M60 123q6-11 13 0z"/>
+  </symbol>
+
+  <symbol id="bicicleta" viewBox="0 0 240 164">
+    <path fill="#ffe197" d="M0 0h240v164H0z"/>
+    <circle fill="#ffb812" cx="209" cy="43" r="28"/>
+    <g fill="#fffbf1">
+      <use href="#nuvem" x="165" y="43"/>
+      <use href="#nuvem" x="-18" y="26"/>
+      <path d="M162 62h35l-12 2z"/>
+    </g>
+    <g fill="#30154b">
+      <use href="#ave" transform="translate(42 62) rotate(-8) scale(.8)"/>
+      <use href="#ave" transform="translate(26 73) rotate(-8) scale(.55)"/>
+    </g>
+    <path fill="#cbadea" d="M0 85q46 6 87 28t153-19v70H0z"/>
+    <path fill="url(#reticula)" d="M0 85q46 6 87 28t153-19v70H0z"/>
+    <path fill="#8358ac" d="M0 146Q48 98 161 112q46 5 79-37v89H0z"/>
+    <path fill="#522285" d="M0 110q77 30 240-5v59H0z"/>
+    <path fill="#fff9e6" d="M0 140q38-15 148-6t92 30H0z"/>
+    <path fill="#30154b" d="M0 146q40 5 96 7t144-29v40H0z"/>
+    <g fill="none" stroke="#30154b" stroke-width="2.6">
+      <circle cx="125" cy="131" r="14"/><circle cx="176" cy="131" r="14"/>
+    </g>
+    <g fill="none" stroke="#ffbf1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M125 131l13-19 25-2-15 21h-23m23 0-13-27m41 27-16-31h9"/>
+      <path stroke="#30154b" d="M129 103h11m19-4h10"/>
+    </g>
+    <g fill="#30154b">
+      <use href="#folha" transform="translate(240 145) scale(-.65 .7)"/>
+      <use href="#folha" transform="translate(240 145) scale(-.52 1) rotate(-17)"/>
+      <use href="#folha" transform="translate(0 154) scale(.72 .62)"/>
+      <use href="#folha" transform="translate(0 154) scale(.6 .93) rotate(-19)"/>
+    </g>
+  </symbol>
+</svg>

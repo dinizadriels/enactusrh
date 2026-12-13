@@ -5,7 +5,7 @@ import { decrypt } from "@/lib/session";
 const PROTECTED_ROUTES = ["/admin"];
 
 // Rotas que redirecionam se já autenticado
-const AUTH_ROUTES = ["/login"];
+const AUTH_ROUTES = ["/auth"];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -19,14 +19,14 @@ export async function middleware(request: NextRequest) {
   const session = await decrypt(sessionCookie);
   const isAuthenticated = !!session;
 
-  // Proteger rotas privadas — redireciona para login se não autenticado
+  // Encaminha visitantes à tela de acesso.
   if (isProtected && !isAuthenticated) {
-    const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(loginUrl);
+    const authUrl = new URL("/auth", request.url);
+    authUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(authUrl);
   }
 
-  // Redirecionar usuário logado que tenta acessar /login
+  // Quem já entrou segue direto para o painel.
   if (isAuthRoute && isAuthenticated) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
@@ -51,6 +51,6 @@ export const config = {
     /*
      * Ignora rotas internas do Next.js e arquivos estáticos
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|sw\\.js$|offline\\.html$|manifest\\.webmanifest$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

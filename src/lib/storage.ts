@@ -3,16 +3,13 @@ import {
   Member,
   Comunicado,
   EventItem,
-  POPItem,
   AuthUser,
   RepositoryDocItem,
-  ProcessoEtapaItem,
   ProcessoAreaItem,
 } from "./types";
 import {
   INITIAL_COMUNICADOS,
   INITIAL_EVENTS,
-  INITIAL_PROCESSO_ETAPAS,
   INITIAL_PROCESSO_AREAS,
 } from "@/data/seed-data";
 
@@ -20,9 +17,7 @@ const STORAGE_KEYS = {
   MEMBERS: "rh_enactus_members",
   COMUNICADOS: "rh_enactus_comunicados",
   EVENTS: "rh_enactus_events",
-  POPS: "rh_enactus_pops",
   REPO_DOCS: "rh_enactus_repo_docs",
-  PROCESSO_ETAPAS: "rh_enactus_processo_etapas",
   PROCESSO_AREAS: "rh_enactus_processo_areas",
   AUTH: "rh_auth",
   USER_NAME: "rh_user_name",
@@ -31,7 +26,6 @@ const STORAGE_KEYS = {
 };
 
 let privateMembers: Member[] = [];
-let privatePOPs: POPItem[] = [];
 let privateRepositoryDocs: RepositoryDocItem[] = [];
 
 export const AppStorage = {
@@ -82,38 +76,11 @@ export const AppStorage = {
     if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
-  getPOPs: (): POPItem[] => { clearPrivateBrowserCache(); return privatePOPs; },
-  savePOPs: (items: POPItem[], silent = false) => {
-    clearPrivateBrowserCache();
-    privatePOPs = items;
-    if (typeof window !== "undefined" && !silent) window.dispatchEvent(new Event("rh_storage_updated"));
-  },
-
   getRepositoryDocs: (): RepositoryDocItem[] => { clearPrivateBrowserCache(); return privateRepositoryDocs; },
   saveRepositoryDocs: (items: RepositoryDocItem[], silent = false) => {
     clearPrivateBrowserCache();
     privateRepositoryDocs = items;
     if (typeof window !== "undefined" && !silent) window.dispatchEvent(new Event("rh_storage_updated"));
-  },
-
-  getProcessoEtapas: (): ProcessoEtapaItem[] => {
-    if (typeof window === "undefined") return INITIAL_PROCESSO_ETAPAS;
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.PROCESSO_ETAPAS);
-      if (!data) {
-        localStorage.setItem(STORAGE_KEYS.PROCESSO_ETAPAS, JSON.stringify(INITIAL_PROCESSO_ETAPAS));
-        return INITIAL_PROCESSO_ETAPAS;
-      }
-      return JSON.parse(data);
-    } catch {
-      return INITIAL_PROCESSO_ETAPAS;
-    }
-  },
-
-  saveProcessoEtapas: (etapas: ProcessoEtapaItem[], silent = false) => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem(STORAGE_KEYS.PROCESSO_ETAPAS, JSON.stringify(etapas));
-    if (!silent) window.dispatchEvent(new Event("rh_storage_updated"));
   },
 
   getProcessoAreas: (): ProcessoAreaItem[] => {
@@ -139,7 +106,6 @@ export const AppStorage = {
   resetAll: () => {
     if (typeof window === "undefined") return;
     privateMembers = [];
-    privatePOPs = [];
     privateRepositoryDocs = [];
     clearPrivateBrowserCache();
     localStorage.setItem(STORAGE_KEYS.COMUNICADOS, JSON.stringify(INITIAL_COMUNICADOS));
@@ -208,7 +174,6 @@ export const AppStorage = {
 
   logout: () => {
     privateMembers = [];
-    privatePOPs = [];
     privateRepositoryDocs = [];
     clearPrivateBrowserCache();
     if (typeof window === "undefined") return;

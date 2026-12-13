@@ -4,10 +4,11 @@
  *
  * Popula:
  * 1. Usuários do sistema (autenticação com bcrypt)
- * 2. Membros e voluntários (com dossiês, documentos, feedbacks e presença)
+ * 2. Membros e documentos individuais
  * 3. Comunicados e avisos oficiais
  * 4. Calendário de eventos e reuniões
- * 5. POPs (Procedimentos Operacionais Padrão)
+ * 5. Modelos e documentos oficiais
+ * 6. Áreas com vagas
  */
 
 import { PrismaClient } from "@prisma/client";
@@ -16,7 +17,6 @@ import {
   INITIAL_MEMBERS,
   INITIAL_COMUNICADOS,
   INITIAL_EVENTS,
-  INITIAL_POPS,
 } from "../src/data/seed-data";
 
 const prisma = new PrismaClient();
@@ -27,7 +27,7 @@ async function main() {
   // ============================================================
   // 1. USUÁRIOS DO SISTEMA
   // ============================================================
-  console.log("👤 [1/5] Semeando Usuários do Sistema...");
+  console.log("👤 [1/6] Semeando Usuários do Sistema...");
   const users = [
     {
       email: "camilly.meira@enactus.org.br",
@@ -67,9 +67,9 @@ async function main() {
   }
 
   // ============================================================
-  // 2. MEMBROS, DOSSIÊS, DOCUMENTOS, FEEDBACKS E PRESENÇA
+  // 2. MEMBROS E DOCUMENTOS INDIVIDUAIS
   // ============================================================
-  console.log("\n📋 [2/5] Semeando Membros e Dossiês...");
+  console.log("\n📋 [2/6] Semeando Membros e Documentos...");
   try {
     await prisma.$executeRawUnsafe(`SELECT setval(pg_get_serial_sequence('members', 'id'), coalesce(max(id), 1)) FROM members;`);
   } catch {}
@@ -105,26 +105,6 @@ async function main() {
               size: doc.size,
             })),
           },
-          feedbacks: {
-            create: (m.feedbacks || []).map((fb) => ({
-              date: fb.date,
-              author: fb.author,
-              text: fb.text,
-            })),
-          },
-          ...(m.attendance
-            ? {
-                attendance: {
-                  create: {
-                    percentage: m.attendance.percentage,
-                    present: m.attendance.present,
-                    total: m.attendance.total,
-                    courses: (m.attendance as any).courses ?? 0,
-                    notes: m.attendance.notes || "",
-                  },
-                },
-              }
-            : {}),
         },
       });
       targetId = created.id;
@@ -159,7 +139,7 @@ async function main() {
   // ============================================================
   // 3. COMUNICADOS
   // ============================================================
-  console.log("\n📢 [3/5] Semeando Comunicados e Mural de Avisos...");
+  console.log("\n📢 [3/6] Semeando Comunicados e Mural de Avisos...");
   for (const c of INITIAL_COMUNICADOS) {
     const existing = await prisma.comunicado.findUnique({ where: { id: c.id } });
     if (!existing) {
@@ -186,7 +166,7 @@ async function main() {
   // ============================================================
   // 4. EVENTOS E CRONOGRAMA
   // ============================================================
-  console.log("\n📅 [4/5] Semeando Eventos e Calendário...");
+  console.log("\n📅 [4/6] Semeando Eventos e Calendário...");
   for (const ev of INITIAL_EVENTS) {
     const existing = await prisma.event.findUnique({ where: { id: ev.id } });
     if (!existing) {
@@ -209,33 +189,9 @@ async function main() {
   }
 
   // ============================================================
-  // 5. POPS (PROCEDIMENTOS OPERACIONAIS PADRÃO)
+  // 5. MODELOS E DOCUMENTOS OFICIAIS DO RH
   // ============================================================
-  console.log("\n📑 [5/8] Semeando POPs...");
-  for (const p of INITIAL_POPS) {
-    const existing = await prisma.pOP.findUnique({ where: { code: p.code } });
-    if (!existing) {
-      await prisma.pOP.create({
-        data: {
-          id: p.id,
-          code: p.code,
-          title: p.title,
-          responsible: p.responsible,
-          objective: p.objective,
-          steps: p.steps,
-          documents: p.documents || "",
-        },
-      });
-      console.log(`   ✓ POP: [${p.code}] ${p.title}`);
-    } else {
-      console.log(`   ↷ POP já existe: [${p.code}]`);
-    }
-  }
-
-  // ============================================================
-  // 6. MODELOS E DOCUMENTOS OFICIAIS DO RH
-  // ============================================================
-  console.log("\n📁 [6/8] Semeando Documentos & Modelos Oficiais...");
+  console.log("\n📁 [5/6] Semeando Documentos & Modelos Oficiais...");
   const initialDocs = [
     {
       id: 1,
@@ -298,47 +254,9 @@ async function main() {
   }
 
   // ============================================================
-  // 7. PROCESSO SELETIVO — ETAPAS
+  // 6. PROCESSO SELETIVO — ÁREAS COM VAGAS
   // ============================================================
-  console.log("\n🎯 [7/8] Semeando Etapas do Processo Seletivo...");
-  const initialEtapas = [
-    {
-      id: 1,
-      stepNumber: "01",
-      title: "Inscrições Online",
-      description: "Preenchimento da ficha cadastral e envio de minicurrículo até 30/09.",
-      order: 1,
-    },
-    {
-      id: 2,
-      stepNumber: "02",
-      title: "Entrevista Individual",
-      description: "Bate papo com o RH (07 a 10/10).",
-      order: 2,
-    },
-    {
-      id: 3,
-      stepNumber: "03",
-      title: "Onboarding Trainee",
-      description: "Imersão de capacitação e integração nos projetos do time (17/10).",
-      order: 3,
-    },
-  ];
-
-  for (const e of initialEtapas) {
-    const existing = await prisma.processoEtapa.findUnique({ where: { id: e.id } });
-    if (!existing) {
-      await prisma.processoEtapa.create({ data: e });
-      console.log(`   ✓ Etapa [${e.stepNumber}]: ${e.title}`);
-    } else {
-      console.log(`   ↷ Etapa já existe: [${e.stepNumber}]`);
-    }
-  }
-
-  // ============================================================
-  // 8. PROCESSO SELETIVO — ÁREAS COM VAGAS
-  // ============================================================
-  console.log("\n🏢 [8/8] Semeando Áreas com Vagas...");
+  console.log("\n🏢 [6/6] Semeando Áreas com Vagas...");
   const initialAreas = [
     {
       id: 1,

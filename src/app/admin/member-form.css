@@ -1,0 +1,168 @@
+.rh-dialog.enroll {
+  --pad: clamp(24px, 2.65vw, 36px);
+  width: min(1070px, 100% - 52px);
+  max-height: min(93dvh, 100% - 28px);
+}
+.enroll > .rh-dialog-head { align-items: center; padding: 20px var(--pad); }
+.enroll > .rh-dialog-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.06em; }
+.enroll > .rh-dialog-head h2 span, .enroll-star { color: var(--violet); }
+.enroll > .rh-dialog-body { padding: 0; }
+.enroll > .rh-dialog-foot { padding-inline: var(--pad); }
+.enroll > .rh-dialog-message.success { display: none; }
+.enroll-split {
+  display: grid;
+  min-height: 465px;
+  grid-template-columns: minmax(0, 1.37fr) minmax(335px, 1fr);
+}
+.enroll-split form { min-width: 0; padding: 0 var(--pad) 26px; }
+.enroll-split fieldset { margin: 0; min-width: 0; padding: 0; }
+.enroll-tabs, .enroll-tabs button, .enroll-help, .enroll-preview-header, .enroll-preview-header span,
+.enroll-status label span, .enroll-colors > div, .enroll-note { display: flex; align-items: center; }
+.enroll-tabs {
+  gap: clamp(15px, 2.1vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+.enroll-tabs button {
+  position: relative;
+  gap: 7px;
+  min-height: 60px;
+  justify-content: center;
+  padding: 0 2px;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: -.015em;
+}
+.enroll-tabs button:hover, .enroll-tabs button[aria-pressed=true] { color: var(--violet); }
+.enroll-tabs button[aria-pressed=true] { font-weight: 700; }
+.enroll-tabs button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--violet);
+  border-radius: 5px 5px 0 0;
+}
+.enroll-tabs button span { position: absolute; right: -6px; top: 16px; width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
+.enroll-fields { display: grid; gap: 19px; padding-top: 23px; }
+.enroll-fields legend { font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+.enroll-status legend { width: 100%; }
+.enroll-status legend span { display: none; float: right; color: var(--muted); font-size: 12px; font-weight: 500; }
+.enroll-fields [aria-invalid=true] { border-color: var(--red); }
+.enroll-fields select:required:invalid { color: #796e84; }
+.enroll-error { font-size: 12px; font-weight: 500; color: var(--red); }
+.enroll-warning { margin-top: -10px; font-size: 13px; color: #87510d; }
+.enroll-note, .enroll-help { font-size: 13px; color: var(--muted); gap: 8px; }
+.enroll-note svg, .enroll-help svg { flex: none; }
+.enroll-help { margin-right: auto; }
+.enroll-mobile { display: none; }
+.enroll-status > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.enroll-status label, .enroll-colors label { position: relative; cursor: pointer; }
+.enroll input[type=radio] {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.enroll-status label span {
+  min-height: 41px;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 8px;
+  border-radius: 11px;
+  border: 1px solid #dcd5e4;
+  color: var(--muted);
+}
+.enroll-status label span::before, .enroll-preview .rh-pill::before {
+  content: "";
+  background: var(--dot, #948b9f);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.enroll-status [data-status="Ativo"], .enroll-preview .green { --dot: #21956a; }
+.enroll-status label:hover span { background: #faf7fc; border-color: #beacd5; }
+.enroll-status input:checked + span { background: #f6f1fc; border-color: var(--violet); color: var(--plum); font-weight: 650; }
+.enroll-status input:focus-visible + span, .enroll-colors input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 3px; }
+.enroll-colors > div { gap: 13px; min-height: 44px; padding-left: 4px; font-size: 12px; color: var(--muted); }
+.enroll-colors .rh-avatar { width: 34px; height: 34px; font-size: 12px; }
+.enroll-colors label:hover .rh-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #a78abd; }
+.enroll-colors input:checked + .rh-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--violet); }
+.enroll-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  background: #f4effa radial-gradient(#35154b15 .85px, transparent .95px) 0 0 / 15px 15px;
+  border-left: 1px solid #e8e1ed;
+  padding: 20px 0 24px;
+  overflow: hidden;
+}
+.enroll-preview-header { width: 100%; padding-inline: var(--pad); gap: 10px; justify-content: space-between; }
+.enroll-preview-header > span:first-child { font-weight: 650; color: var(--plum); gap: 8px; }
+.enroll-preview-header .rh-pill { padding-inline: 11px; gap: 6px; }
+.enroll-preview .rh-pill.gray { background: #e7e1ed; }
+.enroll-line { text-align: center; width: 100%; padding-block: 38px 23px; position: relative; }
+.enroll-cord { position: absolute; width: 100%; height: 47px; inset: 10px 0 auto; color: #5c4273; }
+.enroll-print {
+  --tilt: -2.7deg;
+  --pin: 7deg;
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  width: min(260px, 79%);
+  margin: auto;
+}
+.enroll-print .team-print { box-shadow: 0 2px 3px #2a0a3b0d, 2px 10px 19px -8px #30124d38; }
+.enroll-print .team-art b:empty {
+  width: 21%;
+  aspect-ratio: 1;
+  background: url("/logo-enactus-brasil.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #4f2b4a99);
+}
+.enroll-preview[data-visible=false] .enroll-print { filter: grayscale(1); opacity: .68; }
+.enroll-preview > p { max-width: 37ch; text-align: center; font-size: 13px; color: #665575; padding-inline: 12px; text-wrap: pretty; }
+.enroll-preview > p strong { color: var(--plum); font-weight: 650; }
+@media (max-width: 995px) {
+  .enroll-tabs { gap: 10px; justify-content: space-between; }
+  .enroll-tabs button { font-size: 13px; gap: 5px; }
+  .enroll-colors > div { gap: 10px; }
+}
+@media (max-width: 865px) {
+  .rh-dialog.enroll { width: min(590px, 100% - 30px); }
+  .enroll-split { display: block; min-height: 0; }
+  .enroll:not(.is-preview) .enroll-preview, .enroll.is-preview form, .enroll-cancel { display: none; }
+  .enroll-preview { border: none; }
+  .enroll-help { flex-basis: 100%; font-size: 12px; }
+  .enroll-mobile { display: inline-flex; margin-right: auto; }
+  .enroll-status legend span { display: inline; }
+  .enroll > .rh-dialog-foot { padding-top: 12px; }
+}
+@media (max-width: 600px) {
+  .rh-dialog.enroll { --pad: 18px; margin: 0; width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .enroll > .rh-dialog-head { padding-block: 16px; }
+  .enroll > .rh-dialog-head h2 { font-size: 21px; }
+  .enroll > .rh-dialog-body { flex: 1; }
+  .enroll-tabs { position: sticky; top: 0; background: #fff; z-index: 1; gap: 3px; }
+  .enroll-tabs button { flex: 1; flex-direction: column; min-height: 62px; gap: 3px; font-size: 12px; }
+  .enroll-tabs button span { right: 15%; top: 10px; }
+  .enroll-fields { gap: 15px; padding-top: 18px; }
+  .enroll-fields .rh-pair { gap: 15px; }
+  .enroll-status > div { gap: 9px; }
+  .enroll-split :is(input, select, textarea) { scroll-margin: 76px 0 12px; }
+  .enroll-colors > div { gap: 14px; }
+  .enroll > .rh-dialog-foot .rh-btn { padding-inline: 14px; }
+  .enroll.is-preview .enroll-split { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .enroll-preview { justify-content: flex-start; }
+  .enroll-line { margin-block: auto; }
+  .enroll-print { width: min(290px, 83%); }
+}
+@media (max-width: 370px) {
+  .enroll > .rh-dialog-foot .rh-btn { font-size: 13px; padding-inline: 11px; }
+  .enroll-tabs button { font-size: 11px; }
+}

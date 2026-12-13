@@ -1,0 +1,141 @@
+.rh-desk { --rail: 238px; --space: clamp(25px, 3.4vw, 58px); padding-left: var(--rail); }
+.desk-sidebar { position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 20; }
+.desk-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-height: 100dvh;
+  background: var(--plum);
+  color: var(--paper);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 17px;
+}
+.desk-brand { display: flex; justify-content: space-between; align-items: center; padding-inline: 8px; min-height: 90px; }
+.desk-brand a, .desk-brand .rh-wordmark, .desk-small-brand .rh-wordmark { display: inline-flex; align-items: baseline; color: inherit; }
+.desk-brand .rh-wordmark { font-size: 25px; }
+.rh-desk .rh-wordmark img { width: 1.23em; transform: rotate(-4deg); align-self: center; margin-right: .28em; }
+.rh-desk .rh-wordmark > span { color: var(--sun); }
+.desk-side nav { display: grid; gap: clamp(19px,3.8vh,37px); margin: 14px 0 26px; }
+.desk-group { display: grid; gap: 4px; }
+.desk-group p {
+  font: 700 10px/1.5 var(--font-heading);
+  letter-spacing: .13em;
+  color: #c9afd9;
+  text-transform: uppercase;
+  margin: 0 0 6px 15px;
+}
+.desk-group a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  color: #f6edfc;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+  border-radius: 12px;
+  position: relative;
+  isolation: isolate;
+}
+.desk-group a svg { color: #d4bced; }
+.desk-group a:hover { background: #ffffff11; color: white; }
+.desk-group a[aria-current] { background: none; color: var(--plum); font-weight: 700; }
+.desk-group a[aria-current] svg { color: currentColor; }
+.desk-group a[aria-current]::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 2px 0;
+  background: var(--sun);
+  transform: rotate(-1.2deg);
+  clip-path: polygon(1% 0,39% 1%,67% 2%,100% 0,99% 14%,100% 29%,99% 42%,100% 54%,99% 72%,100% 86%,99% 100%,60% 98%,19% 100%,0 99%,1% 85%,0 70%,1% 57%,0 44%,1% 29%,0 15%);
+}
+.rh-desk .desk-side :focus-visible { outline-color: var(--sun); }
+.desk-user { border-top: 1px solid #ffffff30; margin-top: auto; display: flex; align-items: center; gap: 10px; padding-block: 19px; }
+.desk-user > div { flex: 1; min-width: 0; }
+.desk-user strong { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 650; }
+.desk-user div span { font-size: 12px; color: #d5bde7; }
+.desk-user .rh-avatar { background: #e8d7fa; width: 38px; height: 38px; }
+.desk-user button, .desk-brand button { display: grid; place-items: center; height: 40px; width: 36px; border-radius: 10px; }
+.desk-user button:hover, .desk-brand button:hover { color: var(--sun); background: #ffffff10; }
+.desk-topbar, .desk-main { width: min(100%, 1210px + 2 * var(--space)); margin-inline: auto; padding-inline: var(--space); }
+.desk-topbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 85px;
+  justify-content: space-between;
+}
+.desk-main { padding-top: 23px; padding-bottom: 50px; outline: none; }
+.desk-main:has(.dash-hello) { padding-top: 8px; }
+.desk-lookup, .desk-portal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 43px;
+  color: var(--plum);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  gap: 9px;
+}
+.desk-lookup {
+  width: min(43%, 380px);
+  padding: 9px 12px 9px 16px;
+  background: #fff;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.desk-lookup kbd { margin-left: auto; font: 550 11px var(--font-body); border-radius: 6px; border: 1px solid var(--line); padding: 3px 7px; color: var(--muted); }
+.desk-lookup:hover { border-color: #baa8c9; }
+.desk-portal { padding-inline: 16px; border-radius: 30px; border: 1px solid #cbbfd4; }
+.desk-portal:hover { color: var(--plum); background: #ffe8a5; border-color: var(--sun); }
+.desk-open-menu, .desk-small-brand { display: none; }
+.desk-results { margin: 14px -7px 0; max-height: min(420px,53vh); overflow-y: auto; padding-inline: 3px; }
+.desk-results button { display: flex; align-items: center; width: 100%; gap: 12px; padding: 11px; text-align: left; border-radius: 11px; min-height: 44px; }
+.desk-results button:hover, .desk-results button[aria-selected=true] { background: var(--lilac); color: var(--violet); }
+.desk-results button span { flex: 1; font-weight: 550; }
+.desk-results small { color: var(--muted); text-align: right; max-width: 32%; }
+.desk-mobile { position: fixed; inset: 0; margin: 0; width: min(300px, 90vw); height: 100dvh; max-height: none; border: none; background: var(--plum); }
+.desk-mobile::backdrop { background: #20103265; backdrop-filter: blur(3px); }
+html:has(.desk-mobile[open]) { overflow: hidden; }
+.desk-error { display: grid; min-height: 100svh; justify-items: center; align-content: center; padding: 28px; gap: 14px; text-align: center; color: var(--plum); }
+@media (max-height: 754px) {
+  .desk-brand { min-height: 71px; }
+  .desk-side nav { gap: 15px; margin-block: 6px 18px; }
+  .desk-group a { min-height: 41px; padding-block: 9px; }
+  .desk-user { padding-block: 12px; }
+  .desk-topbar { min-height: 72px; }
+}
+@media (max-width: 1100px) {
+  .rh-desk { --rail: 220px; --space: 25px; }
+  .desk-brand .rh-wordmark { font-size: 23px; }
+}
+@media (max-width: 999px) {
+  .rh-desk { padding-left: 0; }
+  .desk-sidebar { display: none; }
+  .desk-open-menu { display: inline-grid; place-items: center; margin-left: -8px; }
+  .desk-topbar { min-height: 73px; justify-content: flex-start; gap: 9px; border-bottom: 1px solid var(--line); }
+  .desk-small-brand { display: flex; color: var(--plum); }
+  .desk-small-brand .rh-wordmark { font-size: 22px; }
+  .desk-lookup { margin-left: auto; }
+  .desk-main:has(.dash-hello) { padding-top: 22px; }
+}
+@media (max-width: 760px) {
+  .rh-desk { --space: 18px; }
+  .desk-main { max-width: 640px; }
+  .desk-topbar { gap: 5px; min-height: 66px; }
+  .desk-small-brand .rh-wordmark { font-size: 20px; }
+  .desk-lookup, .desk-portal { width: 40px; min-height: 40px; padding: 0; justify-content: center; color: var(--plum); }
+  .desk-portal { background: var(--plum); color: white; }
+  .desk-lookup span, .desk-lookup kbd, .desk-portal span { display: none; }
+  .desk-main:has(.dash-hello) { padding-top: 15px; }
+}
+@media (max-width: 365px) {
+  .rh-desk { --space: 13px; }
+  .desk-small-brand .rh-wordmark { font-size: 18px; }
+}

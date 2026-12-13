@@ -7,9 +7,7 @@ import { PrismaClient } from "@prisma/client";
 import {
   INITIAL_COMUNICADOS,
   INITIAL_EVENTS,
-  INITIAL_POPS,
   INITIAL_PROCESSO_AREAS,
-  INITIAL_PROCESSO_ETAPAS,
   INITIAL_REPOSITORY_DOCS,
 } from "../src/data/seed-data";
 import type { Member } from "../src/lib/types";
@@ -18,11 +16,11 @@ const prisma = new PrismaClient();
 const demoPrefix = "Exemplo · ";
 
 const demoMembers: Omit<Member, "id">[] = [
-  { name: "Ana Exemplo", role: "Coordenação de Projetos", department: "projetos", departmentName: "Projetos", course: "Administração", semester: "4º semestre", entryDate: "Fev / 2026", hobby: "Leitura e atividades ao ar livre", curiosity: "Gosta de transformar ideias em projetos", status: "Ativo", email: "", phone: "", linkedin: "", documents: [{ id: 1, name: "Exemplo de documento.pdf", type: "Demonstração", date: "01/01/2026", size: "0 KB" }], feedbacks: [{ date: "01/01/2026", author: "Equipe de demonstração", text: "Registro fictício para visualizar o funcionamento dos feedbacks." }], attendance: { percentage: "90%", present: 9, total: 10, courses: 2, notes: "Dados fictícios para demonstração." } },
-  { name: "Bruno Exemplo", role: "Integrante de Comunicação", department: "marketing", departmentName: "Marketing", course: "Publicidade e Propaganda", semester: "3º semestre", entryDate: "Mar / 2026", hobby: "Fotografia e música", curiosity: "Está aprendendo edição de vídeo", status: "Ativo", email: "", phone: "", linkedin: "", documents: [], feedbacks: [], attendance: { percentage: "80%", present: 8, total: 10, courses: 1, notes: "Dados fictícios para demonstração." } },
-  { name: "Camila Exemplo", role: "Apoio de Recursos Humanos", department: "rh", departmentName: "Recursos Humanos", course: "Psicologia", semester: "5º semestre", entryDate: "Abr / 2026", hobby: "Café e livros", curiosity: "Interesse em desenvolvimento de equipes", status: "Ativo", email: "", phone: "", linkedin: "", documents: [], feedbacks: [], attendance: { percentage: "100%", present: 10, total: 10, courses: 3, notes: "Dados fictícios para demonstração." } },
-  { name: "Diego Exemplo", role: "Integrante de Finanças", department: "financeiro", departmentName: "Financeiro", course: "Ciências Contábeis", semester: "2º semestre", entryDate: "Mai / 2026", hobby: "Esportes e jogos de tabuleiro", curiosity: "Gosta de organizar planilhas", status: "Trainee", email: "", phone: "", linkedin: "", documents: [], feedbacks: [], attendance: { percentage: "80%", present: 8, total: 10, courses: 1, notes: "Dados fictícios para demonstração." } },
-  { name: "Lia Exemplo", role: "Integrante de Projetos", department: "projetos", departmentName: "Projetos", course: "Engenharia Ambiental", semester: "6º semestre", entryDate: "Jun / 2026", hobby: "Jardinagem e cinema", curiosity: "Tem interesse em sustentabilidade", status: "Ativo", email: "", phone: "", linkedin: "", documents: [], feedbacks: [], attendance: { percentage: "90%", present: 9, total: 10, courses: 2, notes: "Dados fictícios para demonstração." } },
+  { name: "Ana Exemplo", role: "Coordenação de Projetos", department: "projetos", departmentName: "Projetos", course: "Administração", semester: "4º semestre", entryDate: "Fev / 2026", hobby: "Leitura e atividades ao ar livre", curiosity: "Gosta de transformar ideias em projetos", status: "Ativo", email: "", phone: "", linkedin: "", documents: [{ id: 1, name: "Exemplo de documento.pdf", type: "Demonstração", date: "01/01/2026", size: "0 KB" }] },
+  { name: "Bruno Exemplo", role: "Integrante de Comunicação", department: "marketing", departmentName: "Marketing", course: "Publicidade e Propaganda", semester: "3º semestre", entryDate: "Mar / 2026", hobby: "Fotografia e música", curiosity: "Está aprendendo edição de vídeo", status: "Ativo", email: "", phone: "", linkedin: "", documents: [] },
+  { name: "Camila Exemplo", role: "Apoio de Recursos Humanos", department: "rh", departmentName: "Recursos Humanos", course: "Psicologia", semester: "5º semestre", entryDate: "Abr / 2026", hobby: "Café e livros", curiosity: "Interesse em desenvolvimento de equipes", status: "Ativo", email: "", phone: "", linkedin: "", documents: [] },
+  { name: "Diego Exemplo", role: "Integrante de Finanças", department: "financeiro", departmentName: "Financeiro", course: "Ciências Contábeis", semester: "2º semestre", entryDate: "Mai / 2026", hobby: "Esportes e jogos de tabuleiro", curiosity: "Gosta de organizar planilhas", status: "Ativo", email: "", phone: "", linkedin: "", documents: [] },
+  { name: "Lia Exemplo", role: "Integrante de Projetos", department: "projetos", departmentName: "Projetos", course: "Engenharia Ambiental", semester: "6º semestre", entryDate: "Jun / 2026", hobby: "Jardinagem e cinema", curiosity: "Tem interesse em sustentabilidade", status: "Ativo", email: "", phone: "", linkedin: "", documents: [] },
 ];
 
 function displayDate(date: Date) {
@@ -40,13 +38,11 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     if (await tx.member.count() === 0) {
-      for (const { documents, feedbacks, attendance, ...member } of demoMembers) {
+      for (const { documents, ...member } of demoMembers) {
         await tx.member.create({
           data: {
             ...member,
             documents: { create: documents.map(({ id: _id, ...doc }) => doc) },
-            feedbacks: { create: feedbacks },
-            attendance: { create: attendance },
           },
         });
         created.members = (created.members ?? 0) + 1;
@@ -88,20 +84,6 @@ async function main() {
       }
     }
 
-    if (await tx.pOP.count() === 0) {
-      for (const item of INITIAL_POPS) {
-        await tx.pOP.create({ data: {
-          code: item.code,
-          title: `${demoPrefix}${item.title}`,
-          responsible: "Equipe de demonstração",
-          objective: `Procedimento fictício para pré-visualização. ${item.objective}`,
-          steps: item.steps,
-          documents: "Nenhum documento real está associado a este exemplo.",
-        } });
-        created.pops = (created.pops ?? 0) + 1;
-      }
-    }
-
     if (await tx.repositoryDoc.count() === 0) {
       for (const item of INITIAL_REPOSITORY_DOCS) {
         await tx.repositoryDoc.create({ data: {
@@ -112,18 +94,6 @@ async function main() {
           fileType: item.fileType,
         } });
         created.repositoryDocs = (created.repositoryDocs ?? 0) + 1;
-      }
-    }
-
-    if (await tx.processoEtapa.count() === 0) {
-      for (const item of INITIAL_PROCESSO_ETAPAS) {
-        await tx.processoEtapa.create({ data: {
-          stepNumber: item.stepNumber,
-          title: `${demoPrefix}${item.title}`,
-          description: `Etapa fictícia para pré-visualização. ${item.description}`,
-          order: item.order,
-        } });
-        created.processoEtapas = (created.processoEtapas ?? 0) + 1;
       }
     }
 
@@ -142,11 +112,10 @@ async function main() {
 
   const totals = await Promise.all([
     prisma.member.count(), prisma.comunicado.count(), prisma.event.count(),
-    prisma.pOP.count(), prisma.repositoryDoc.count(),
-    prisma.processoEtapa.count(), prisma.processoArea.count(), prisma.user.count(),
+    prisma.repositoryDoc.count(), prisma.processoArea.count(), prisma.user.count(),
   ]);
   console.log(JSON.stringify({ created, totals: Object.fromEntries(
-    ["members", "comunicados", "events", "pops", "repositoryDocs", "processoEtapas", "processoAreas", "users"].map((key, i) => [key, totals[i]])
+    ["members", "comunicados", "events", "repositoryDocs", "processoAreas", "users"].map((key, i) => [key, totals[i]])
   ) }));
 }
 

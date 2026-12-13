@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 212" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="pontos" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".95" fill="#30154b"/>
+      <circle cx="4.5" cy="4.5" r=".95" fill="#30154b"/>
+    </pattern>
+    <path id="brilho" d="M0-16Q1.5-2 13 0 1.5 2 0 16-1.5 2-13 0-1.5-2 0-16Z"/>
+  </defs>
+
+  <path fill="#ddcaef" d="M25 187c4-10 87-16 136-15 73-2 130 4 133 11 3 9-54 15-125 16-84 1-147-5-144-12Z"/>
+  <path fill="#b68bda" d="M44 186q31-10 207-11l23 9q-50 8-196 9Z"/>
+  <path fill="#30154b" d="m64 187 172-18 12 8q-53 8-184 10Z"/>
+
+  <g stroke="#30154b" stroke-width="3.5">
+    <!-- Pasta e folhas soltas -->
+    <g transform="rotate(-5 155 124)">
+      <path fill="#efa01e" d="M46 48h53q7 0 11 7l7 11h122q9 0 9 10l-6 94q-1 11-10 11H70q-10 0-12-11L36 60q-2-12 10-12Z"/>
+      <path fill="url(#pontos)" stroke="none" opacity=".6" d="m41 69 202 5-7 101H64Z"/>
+      <path stroke="#ffe391" stroke-width="4" d="M46 56h30"/>
+      <g transform="rotate(-8 126 80)">
+        <path fill="#d9bdf0" d="M65 41h119v110H65Z"/>
+        <path fill="#fff8e7" d="M72 36h122v112H72Z"/>
+        <path stroke="#9864c4" stroke-width="2.7" d="M82 50h39M82 60h32M82 70h29M82 80h24"/>
+      </g>
+    </g>
+
+    <!-- Certificado -->
+    <g transform="rotate(7 173 78)">
+      <path fill="#c5a1e6" d="M95 34q0-5 5-5h128v113H95Z"/>
+      <path fill="#fff9e9" d="M102 22q0-5 5-5h119l22 21v95H102Z"/>
+      <path stroke="#bf93db" stroke-width="2.4" d="M112 113V37q10-1 10-10h94m21 21v67"/>
+      <path fill="#e3cdf5" d="M226 17v21h22Z"/>
+      <path stroke="#65269a" stroke-width="5" d="M144 42q27-2 55-1"/>
+      <path stroke="#8343b2" stroke-width="2.6" d="M127 56h66m-65 10h54m-54 10h43"/>
+      <path stroke="#30154b" stroke-width="2.4" d="M143 92c13-6 18-15 14-13s-10 15 2 9q7-5 8-1 4-3 9-2"/>
+    </g>
+
+    <!-- Aba dianteira -->
+    <g transform="rotate(-5 155 124)">
+      <path fill="#ffbf1b" d="M69 92h48q6 0 10 5l9 9h125q10 0 8 11l-16 57q-2 8-11 8H68q-10 0-10-11l1-69q0-10 10-10Z"/>
+      <path fill="#ffda71" d="m65 100 49-1 12 11-50 3-12 48Z" stroke="none"/>
+      <path fill="#ec9819" d="M259 108h3q7 0 5 8l-16 58q-1 6-10 6H89q114-5 170-72Z" stroke="none"/>
+      <path fill="url(#pontos)" d="m265 119-14 55q-2 6-10 6H132q77-8 133-61Z" opacity=".57" stroke="none"/>
+      <path d="M70 102h21m11 0h4M68 119v17" stroke="#fff4c3" stroke-width="4.3"/>
+      <path d="M76 170q21-2 39-1" stroke="#dd8417" stroke-width="2.6"/>
+
+      <!-- Presilha -->
+      <path d="M95 90v-4c0-14-20-14-20 0v42c0 11 14 11 14 0v-23" stroke-width="6.5"/>
+      <path d="M95 89v-3c0-14-20-14-20 0v42c0 11 14 11 14 0v-23" stroke="#c9a8eb" stroke-width="2.3"/>
+    </g>
+  </g>
+
+  <!-- Selo com fitas -->
+  <g transform="translate(214 87) rotate(12)" stroke="#30154b" stroke-width="3.2">
+    <path stroke="none" fill="#c97a14" opacity=".68" d="m-13 17 33-3 17 39-16-6-5 11L4 34l-8 26-7-10-15 6Z"/>
+    <path fill="#9b65ce" d="M-17 12 0 18l-9 39-8-12-13 5Z"/>
+    <path fill="#7b43b7" d="M-3 20 14 10l18 38-14-5-6 12Z"/>
+    <path d="m-13 22-4 13m26-11 5 11" stroke="#e1c5f9" stroke-width="2.5"/>
+    <path fill="#b98ae2" d="M-7-25q7-10 14 0 12-4 13 8 12 2 6 14 10 8-1 14 2 11-10 12-5 11-15 4-10 7-15-4-12-1-10-12-11-6-1-14-6-12 6-14 1-12 13-8Z"/>
+    <circle r="19" fill="#612198" stroke-width="2.6"/>
+    <path fill="#ffcf48" stroke="none" d="M-3-12 13 4H7l2-3-12 12-9-9h8l1 9Z"/>
+  </g>
+
+  <g fill="#ffbf1b">
+    <use href="#brilho" transform="translate(38 30) rotate(-9) scale(1.12)"/>
+    <use href="#brilho" transform="translate(60 13) scale(.52)"/>
+    <use href="#brilho" transform="translate(284 76) rotate(10)"/>
+  </g>
+  <use href="#brilho" transform="translate(283 148) scale(.65)" fill="#8a51c0"/>
+  <g stroke="#602496" stroke-width="3.2">
+    <path d="m27 103-12-8m13 21-16 1m21 11-10 6"/>
+    <path d="m227 15 5-9m7 14 11-8"/>
+  </g>
+</svg>

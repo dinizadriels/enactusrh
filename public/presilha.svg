@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" stroke="#30154b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="#c8b0e0">
+  <title>Presilha do crachá</title>
+  <!-- Fenda no cartão -->
+  <rect x="12" y="84" width="88" height="12" rx="6" fill="#42275e" stroke="none"/>
+  <path d="M15 93h82" stroke="#ac8dcb" stroke-width="4"/>
+  <!-- Argola e fecho -->
+  <path d="M44 39v9a12 12 0 0 0 24 0v-9h-6v9a6 6 0 0 1-12 0v-9Z"/>
+  <path d="M52 54h8v16h-8z"/>
+  <rect x="50" y="57" width="12" height="8" rx="3" fill="#f8f2ff"/>
+  <path d="M48 91q-4-4-4-9V70a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v12q0 6-5 9Z"/>
+  <path d="M49 82V71q0-2 2-2h11" fill="none" stroke="#fff"/>
+  <path d="M45 83h22" stroke-width="2"/>
+  <circle cx="56" cy="75" r="3" fill="#fcfaf4" stroke-width="2"/>
+  <!-- Passador da fita -->
+  <path d="M37 8h38v29a5 5 0 0 1-5 5H42a5 5 0 0 1-5-5Z"/>
+  <path d="M39 9h6v30h-6z" fill="#f7efff" stroke="none"/>
+  <rect x="34" y="7" width="44" height="7" rx="2" fill="#f7efff"/>
+  <path d="M41 21h30M41 26h30" stroke-width="1.7" stroke="#8057a3"/>
+  <path d="M41 34h30" stroke-width="2"/>
+</svg>
